@@ -132,14 +132,18 @@ def fetch_quote(company):
         prev_close = history[-2][1] if len(history) >= 2 else meta.get("chartPreviousClose")
         change_pct = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
 
-        # Если текущая внутридневная цена отличается от последней точки — обновим хвост графика
-        if price is not None:
+        # Если текущая внутридневная цена отличается от последней точки — аккуратно обновим хвост графика
+        # Ориентируемся на regularMarketTime с биржи (а не системное время), чтобы после закрытия
+        # европейских бирж и в выходные не добавлялась лишняя дублирующая точка
+        if price is not None and history:
             rounded_price = round(float(price), 4)
-            now_ts = int(time.time())
-            if history and abs(now_ts - history[-1][0]) < 43200:
+            market_ts = int(meta.get("regularMarketTime") or history[-1][0])
+            last_day = datetime.fromtimestamp(history[-1][0], tz=TIMEZONE).date()
+            market_day = datetime.fromtimestamp(market_ts, tz=TIMEZONE).date()
+            if market_day <= last_day:
                 history[-1][1] = rounded_price
-            elif history:
-                history.append([now_ts, rounded_price])
+            else:
+                history.append([market_ts, rounded_price])
 
         sparkline = [pt[1] for pt in history[-6:]]
         raw_exchange = meta.get("fullExchangeName") or meta.get("exchangeName") or ""

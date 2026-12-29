@@ -896,6 +896,38 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .move-alert-card {
+      background: linear-gradient(155deg, rgba(248, 113, 113, 0.08), rgba(16, 18, 24, 0.96) 65%);
+      border: 1px solid rgba(248, 113, 113, 0.24);
+      border-left: 2.5px solid var(--risk);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .move-alert-card.up {
+      background: linear-gradient(155deg, rgba(52, 211, 153, 0.08), rgba(16, 18, 24, 0.96) 65%);
+      border-color: rgba(52, 211, 153, 0.24);
+      border-left-color: var(--pos);
+    }
+
+    .move-alert-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .move-alert-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+
     .dossier-card {
       background: linear-gradient(155deg, rgba(214, 184, 124, 0.07), rgba(16, 18, 24, 0.96) 60%);
       border: 1px solid var(--border);
@@ -1161,6 +1193,11 @@
           <button class="range-btn active" data-range="1M" type="button">1М</button>
           <button class="range-btn" data-range="3M" type="button">3М</button>
         </div>
+      </div>
+
+      <div class="move-alert-card" id="asset-move-alert" style="display:none;">
+        <div class="move-alert-title" id="asset-move-alert-title"></div>
+        <p class="move-alert-text" id="asset-move-alert-text"></p>
       </div>
 
       <div class="range52-card" id="asset-52w-card" style="display:none;">
@@ -1578,6 +1615,32 @@
         .concat(state.data.noise || [])
         .filter((item) => item.ticker === asset.ticker)
         .sort((a, b) => (b.published_ts || 0) - (a.published_ts || 0));
+
+      // Плашка сильного дневного движения (±5% и более) при отсутствии новостей за 24 часа
+      const moveAlertEl = document.getElementById("asset-move-alert");
+      const nowSec = Math.max(Math.floor(Date.now() / 1000), state.data.updated_ts || 0);
+      const hasFreshNews24h = companyNews.some(
+        (item) => item.published_ts && (nowSec - item.published_ts) <= 86400
+      );
+      const absDayChange = asset.change_pct !== null && asset.change_pct !== undefined
+        ? Math.abs(Number(asset.change_pct))
+        : 0;
+
+      if (absDayChange >= 5 && !hasFreshNews24h) {
+        const dayPctObj = formatPct(asset.change_pct);
+        const isJumpUp = Number(asset.change_pct) > 0;
+        moveAlertEl.className = `move-alert-card${isJumpUp ? " up" : ""}`;
+        moveAlertEl.style.display = "block";
+        document.getElementById("asset-move-alert-title").textContent =
+          `⚡ Движение за день ${dayPctObj.text} без свежих новостей`;
+        const latestRel = companyNews.length && companyNews[0].published_ts
+          ? ` Последняя новость в ленте ниже вышла ${formatRelativeTime(companyNews[0].published_ts)}.`
+          : "";
+        document.getElementById("asset-move-alert-text").textContent =
+          `За последние 24 часа по ${asset.name} не выходило свежих новостей. Сильное колебание цены может быть связано с общим рынком, фиксацией позиций или низкой ликвидностью бумаги.${latestRel}`;
+      } else {
+        moveAlertEl.style.display = "none";
+      }
 
       document.getElementById("asset-news-heading").textContent = `Новости ${asset.name} (${companyNews.length})`;
       const listEl = document.getElementById("asset-news-list");
