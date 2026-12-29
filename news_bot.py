@@ -16,6 +16,8 @@ from ai_orchestrator import summarize_news
 from companies import COMPANIES
 
 SEEN_FILE = "seen.json"
+WEBAPP_DATA_FILE = os.path.join("docs", "data.json")
+DEFAULT_WEBAPP_URL = "https://emznfryw.github.io/dad_vectornews/"
 MAX_SEEN_ITEMS = 1000
 CANDIDATES_PER_COMPANY = 5  # Сколько свежих новостей даём ИИ на разбор по каждой компании
 TIMEZONE = ZoneInfo("Europe/Stockholm")
@@ -43,6 +45,112 @@ TONE_DOTS = {
     "нейтрально": "⚪",
     "риск": "🔴",
 }
+
+GROUP_ICONS = {
+    "Авиация и космос": "✈️",
+    "Дроны, роботы и ИИ": "🤖",
+    "Технологии и телеком": "💻",
+    "Биотех (kr)": "🧬",
+    "Аккумуляторы (€)": "🔋",
+}
+
+MONTHS_RU = {
+    1: "января",
+    2: "февраля",
+    3: "марта",
+    4: "апреля",
+    5: "мая",
+    6: "июня",
+    7: "июля",
+    8: "августа",
+    9: "сентября",
+    10: "октября",
+    11: "ноября",
+    12: "декабря",
+}
+
+
+def get_edition_info():
+    """Возвращает дату, время Стокгольма и название текущего выпуска."""
+    now = datetime.now(TIMEZONE)
+    date_str = f"{now.day} {MONTHS_RU[now.month]}"
+    time_str = now.strftime("%H:%M")
+
+    hour = now.hour
+    if 6 <= hour < 11 or (hour == 11 and now.minute < 30):
+        edition = "Утренний брифинг"
+    elif hour < 14 or (hour == 14 and now.minute < 30):
+        edition = "Дневной брифинг"
+    elif hour < 18:
+        edition = "Перед открытием США"
+    elif hour < 23:
+        edition = "Вечерний брифинг"
+    else:
+        edition = "Ночной брифинг"
+
+    return date_str, time_str, edition
+
+
+def save_webapp_data(date_str, time_str, edition, top_items, important_flat, noise_entries):
+    """Сохраняем структурированную сводку в docs/data.json для Telegram Mini App."""
+    os.makedirs(os.path.dirname(WEBAPP_DATA_FILE), exist_ok=True)
+
+    def to_card(idx, picked, ai_data, is_noise):
+        company = picked["company"]
+        item = picked["item"]
+        return {
+            "id": f"n{idx}",
+            "company": company["name"],
+            "ticker": company["ticker"],
+            "currency": company.get("currency", ""),
+            "group": company["group"],
+            "tone": (ai_data.get("tone") if ai_data else "Нейтрально"),
+            "is_noise": is_noise,
+            "short_line": (ai_data.get("short_line") if ai_data else item["title"]),
+            "summary": (ai_data.get("summary") if ai_data else item["title"]),
+            "source": item.get("source") or "Источник",
+            "link": item["link"],
+        }
+
+    important_cards = []
+    id_by_news_key = {}
+    for idx, (picked, ai_data) in enumerate(important_flat):
+        card = to_card(idx, picked, ai_data, False)
+        important_cards.append(card)
+        id_by_news_key[picked["news_id"]] = card["id"]
+
+    noise_cards = [
+        to_card(1000 + idx, picked, ai_data, True)
+        for idx, (picked, ai_data) in enumerate(noise_entries)
+    ]
+
+    top_cards = []
+    for picked, ai_data in top_items:
+        card_id = id_by_news_key.get(picked["news_id"], "n0")
+        top_cards.append(
+            {
+                "id": card_id,
+                "company": picked["company"]["name"],
+                "ticker": picked["company"]["ticker"],
+                "tone": (ai_data.get("tone") if ai_data else "Нейтрально"),
+                "short_line": (
+                    (ai_data.get("short_line") or ai_data.get("summary", "").split(".")[0])
+                    if ai_data
+                    else picked["item"]["title"]
+                ),
+            }
+        )
+
+    payload = {
+        "date": date_str,
+        "time": time_str,
+        "edition": edition,
+        "top": top_cards,
+        "important": important_cards,
+        "noise": noise_cards,
+    }
+    with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
+        json.dump(payload, file, ensure_ascii=False, indent=2)
 
 
 def load_env():
@@ -147,18 +255,33 @@ def fetch_news(company):
     return news
 
 
-def send_telegram(token, chat_id, text):
-    """Отправляем сообщение в Telegram (делим на части и повторяем при сбое сети)."""
+def send_telegram(token, chat_id, blocks, webapp_url=None):
+    """Отправляем сообщение в Telegram (с опциональной кнопкой Mini App под последним блоком)."""
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    for chunk in split_text(text, 3500):
-        payload = urllib.parse.urlencode(
-            {
-                "chat_id": chat_id,
-                "text": chunk,
-                "parse_mode": "HTML",
-                "disable_web_page_preview": "true",
-            }
-        ).encode("utf-8")
+    chunks = pack_blocks(blocks, 3500)
+    for idx, chunk in enumerate(chunks):
+        body = {
+            "chat_id": chat_id,
+            "text": chunk,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": "true",
+        }
+        if webapp_url and idx == len(chunks) - 1:
+            body["reply_markup"] = json.dumps(
+                {
+                    "inline_keyboard": [
+                        [
+                            {
+                                "text": "◆ Открыть VectorNews",
+                                "web_app": {"url": webapp_url},
+                            }
+                        ]
+                    ]
+                },
+                ensure_ascii=False,
+            )
+
+        payload = urllib.parse.urlencode(body).encode("utf-8")
         for attempt in range(3):
             try:
                 request = urllib.request.Request(url, data=payload)
@@ -172,11 +295,11 @@ def send_telegram(token, chat_id, text):
                 raise
 
 
-def split_text(text, limit):
-    """Аккуратно режем длинный текст по абзацам, чтобы не превысить лимит Telegram."""
+def pack_blocks(blocks, limit):
+    """Склеиваем блоки в сообщения длиной до limit символов, не разрывая блок пополам."""
     parts = []
     current = ""
-    for block in text.split("\n\n"):
+    for block in blocks:
         if len(current) + len(block) + 2 > limit and current:
             parts.append(current)
             current = block
@@ -318,74 +441,60 @@ def main():
         print("Новых новостей для отправки нет.")
         return
 
-    lines = ["📰 <b>Сводка новостей по компаниям</b>"]
+    date_str, time_str, edition = get_edition_info()
 
-    # 1. Верхний блок «⚡ Главное сегодня» (до 3 самых важных событий)
+    # Выбираем до 3 самых важных событий дня для блока «Ключевое сегодня»
     top_items = [pair for pair in important_flat if pair[1] and pair[1].get("is_top")]
     if not top_items:
         top_items = important_flat[:3]
     else:
         top_items = top_items[:3]
 
-    if top_items and used_model is not None:
-        top_lines = ["⚡ <b>Главное сегодня</b>"]
+    # Сохраняем полный выпуск для красивого Telegram Mini App
+    save_webapp_data(date_str, time_str, edition, top_items, important_flat, noise_entries)
+
+    # Считаем баланс тональности для короткого анонса в чате
+    pos_c = neu_c = risk_c = 0
+    for _, ai_data in important_flat + noise_entries:
+        dot = format_tone_dot(ai_data["tone"] if ai_data else "")
+        if dot == "🟢":
+            pos_c += 1
+        elif dot == "🔴":
+            risk_c += 1
+        else:
+            neu_c += 1
+
+    # Лаконичное, дорогое сообщение в чате Telegram + кнопка открытия Mini App
+    blocks = [
+        f"<b>VECTORNEWS · {date_str.upper()}</b>\n"
+        f"<i>{edition} · {time_str} (Стокгольм)</i>"
+    ]
+
+    if top_items:
+        top_lines = ["<b>Ключевое сегодня</b>"]
         for picked, ai_data in top_items:
             company = picked["company"]
-            dot = format_tone_dot(ai_data["tone"])
-            short = ai_data.get("short_line") or ai_data.get("summary", "").split(".")[0]
+            dot = format_tone_dot(ai_data["tone"] if ai_data else "")
+            short = (
+                (ai_data.get("short_line") or ai_data.get("summary", "").split(".")[0])
+                if ai_data
+                else picked["item"]["title"]
+            )
             top_lines.append(
-                f"• <b>{company['name']} ({company['ticker']})</b> {dot} — {html.escape(short)}"
+                f"{dot} <code>{company['ticker']}</code> — {html.escape(short)}"
             )
-        lines.append("\n".join(top_lines))
+        blocks.append("<blockquote>" + "\n".join(top_lines) + "</blockquote>")
 
-    # 2. Подробные важные новости по 5 группам
-    for group, entries in important_by_group.items():
-        lines.append(f"\n<b>— {html.escape(group)} —</b>")
-        for picked, ai_data in entries:
-            company = picked["company"]
-            item = picked["item"]
-            link = html.escape(item["link"], quote=True)
-            source = html.escape(item["source"] or "Источник")
-
-            if ai_data and ai_data.get("summary"):
-                tone_label = format_tone(ai_data["tone"])
-                summary_text = html.escape(ai_data["summary"])
-                lines.append(
-                    f"<b>{company['name']} ({company['ticker']})</b> — {tone_label}\n"
-                    f"{summary_text}\n"
-                    f'🔗 <a href="{link}">{source}</a>'
-                )
-            else:
-                title = html.escape(item["title"])
-                lines.append(
-                    f"<b>{company['name']} ({company['ticker']})</b>\n"
-                    f"{title}\n"
-                    f'🔗 <a href="{link}">{source}</a>'
-                )
-
-    # 3. Рыночный шум — отдельным блоком в самом низу
-    if noise_entries:
-        lines.append("\n<b>— 🔇 Рыночный фон (ШУМ) —</b>")
-        for picked, ai_data in noise_entries:
-            company = picked["company"]
-            item = picked["item"]
-            link = html.escape(item["link"], quote=True)
-            source = html.escape(item["source"] or "Источник")
-            tone_label = format_tone(ai_data["tone"])
-            summary_text = html.escape(ai_data["summary"])
-            lines.append(
-                f"<b>{company['name']} ({company['ticker']})</b> — {tone_label} · <b>(ШУМ)</b>\n"
-                f"{summary_text}\n"
-                f'🔗 <a href="{link}">{source}</a>'
-            )
-
-    lines.append(
-        "<i>ℹ️ Сводка носит информационный характер и не является финансовым советом.</i>"
+    summary_line = (
+        f"Событий в выпуске: <b>{len(important_flat)}</b>"
+        + (f" · рыночный фон: {len(noise_entries)}" if noise_entries else "")
+        + f"\n🟢 {pos_c}  ·  ⚪ {neu_c}  ·  🔴 {risk_c}"
     )
+    blocks.append(summary_line)
 
-    message = "\n\n".join(lines)
+    webapp_url = env.get("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or None
     for chat_id in chat_ids:
-        send_telegram(token, chat_id, message)
+        send_telegram(token, chat_id, blocks, webapp_url=webapp_url)
 
     if not test_mode:
         save_seen(seen)

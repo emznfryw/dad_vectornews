@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>VectorNews · Private Briefing</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #111319;
+      --surface-elevated: #171a22;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-gold: rgba(212, 180, 117, 0.28);
+      --gold: #d4b475;
+      --gold-soft: rgba(212, 180, 117, 0.12);
+      --text: #f4f5f7;
+      --text-secondary: #98a0b0;
+      --text-muted: #5d6575;
+      --pos: #34d399;
+      --pos-bg: rgba(52, 211, 153, 0.12);
+      --neu: #9ca3af;
+      --neu-bg: rgba(156, 163, 175, 0.12);
+      --risk: #f87171;
+      --risk-bg: rgba(248, 113, 113, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 85% 320px at 50% -60px, rgba(212, 180, 117, 0.11), transparent 70%),
+        radial-gradient(circle at 85% 18%, rgba(52, 211, 153, 0.04), transparent 40%);
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Top brand bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(212, 180, 117, 0.25), rgba(212, 180, 117, 0.05));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 13px;
+      box-shadow: 0 0 20px rgba(212, 180, 117, 0.12);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pos);
+      box-shadow: 0 0 8px var(--pos);
+    }
+
+    /* Hero / Edition title */
+    .hero {
+      margin-bottom: 18px;
+    }
+
+    .edition-title {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .edition-meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Sentiment Pulse Card */
+    .pulse-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pulse-bar {
+      display: flex;
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .pulse-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .pulse-seg.pos { background: var(--pos); }
+    .pulse-seg.neu { background: var(--neu); }
+    .pulse-seg.risk { background: var(--risk); }
+
+    .pulse-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: inherit;
+    }
+
+    .stat-btn.active {
+      border-color: var(--border-gold);
+      background: var(--gold-soft);
+    }
+
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.pos { background: var(--pos); }
+    .dot.neu { background: var(--neu); }
+    .dot.risk { background: var(--risk); }
+
+    .stat-value {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Executive Brief (Top Highlights) */
+    .brief-card {
+      background: linear-gradient(160deg, rgba(212, 180, 117, 0.09) 0%, rgba(17, 19, 25, 0.96) 55%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .brief-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brief-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(8, 9, 12, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .brief-item:active {
+      transform: scale(0.99);
+    }
+
+    .brief-item:hover {
+      border-color: var(--border-gold);
+    }
+
+    .brief-ticker {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .brief-text {
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--text);
+      flex: 1;
+    }
+
+    /* Segmented toggle: Important vs Noise */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(212, 180, 117, 0.25);
+    }
+
+    .mode-count {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--gold);
+      margin-left: 4px;
+    }
+
+    /* Group filter chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 14px;
+      margin: 0 -16px;
+      padding-left: 16px;
+      padding-right: 16px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0b0c0f;
+      font-weight: 600;
+    }
+
+    /* News Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card.highlight {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 0 28px rgba(212, 180, 117, 0.22);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .company-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .company-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticker-badge {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+      border: 1px solid rgba(212, 180, 117, 0.18);
+      white-space: nowrap;
+    }
+
+    .tone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tone-pill.pos { color: var(--pos); background: var(--pos-bg); }
+    .tone-pill.neu { color: var(--neu); background: var(--neu-bg); }
+    .tone-pill.risk { color: var(--risk); background: var(--risk-bg); }
+
+    .card-summary {
+      margin: 0 0 13px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #dfe3eb;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 10px;
+    }
+
+    .card-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(212, 180, 117, 0.08);
+      transition: background 0.2s ease;
+    }
+
+    .source-link:hover {
+      background: rgba(212, 180, 117, 0.16);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">◆</div>
+        <div class="brand-text">
+          <span class="brand-name">VectorNews</span>
+          <span class="brand-sub">Private Briefing</span>
+        </div>
+      </div>
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span id="updated-time">--:-- CET</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 class="edition-title" id="edition-title">Загрузка сводки…</h1>
+      <p class="edition-meta" id="edition-meta">Синхронизация последних событий портфеля</p>
+    </section>
+
+    <section class="pulse-card" id="pulse-card" style="display:none;">
+      <div class="pulse-bar">
+        <div class="pulse-seg pos" id="bar-pos" style="width:0%"></div>
+        <div class="pulse-seg neu" id="bar-neu" style="width:0%"></div>
+        <div class="pulse-seg risk" id="bar-risk" style="width:0%"></div>
+      </div>
+      <div class="pulse-stats">
+        <button class="stat-btn" data-tone="pos" type="button">
+          <div class="stat-label"><span class="dot pos"></span>Позитив</div>
+          <div class="stat-value" id="stat-pos">0</div>
+        </button>
+        <button class="stat-btn" data-tone="neu" type="button">
+          <div class="stat-label"><span class="dot neu"></span>Нейтрально</div>
+          <div class="stat-value" id="stat-neu">0</div>
+        </button>
+        <button class="stat-btn" data-tone="risk" type="button">
+          <div class="stat-label"><span class="dot risk"></span>Риск</div>
+          <div class="stat-value" id="stat-risk">0</div>
+        </button>
+      </div>
+    </section>
+
+    <section class="brief-card" id="brief-card" style="display:none;">
+      <div class="section-eyebrow">
+        <span>Ключевое сегодня</span>
+        <span id="brief-count">TOP 3</span>
+      </div>
+      <div class="brief-list" id="brief-list"></div>
+    </section>
+
+    <div class="mode-switch" id="mode-switch" style="display:none;">
+      <button class="mode-btn active" data-mode="important" type="button">
+        События <span class="mode-count" id="count-important">0</span>
+      </button>
+      <button class="mode-btn" data-mode="noise" type="button">
+        Рыночный фон <span class="mode-count" id="count-noise">0</span>
+      </button>
+    </div>
+
+    <div class="chips" id="group-chips"></div>
+
+    <main class="cards" id="cards-list"></main>
+
+    <footer class="footer">
+      VectorNews · Персональный аналитический брифинг (14 компаний)<br />
+      Сводки носят информационный характер и не являются финансовой рекомендацией.
+    </footer>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      try {
+        tg.setHeaderColor("#08090c");
+        tg.setBackgroundColor("#08090c");
+      } catch (_) {}
+    }
+
+    function haptic() {
+      try {
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      } catch (_) {}
+    }
+
+    function openExternal(url, event) {
+      if (event) event.preventDefault();
+      if (tg && tg.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function normalizeTone(tone) {
+      const low = (tone || "").toLowerCase();
+      if (low.includes("позитив")) return { key: "pos", label: "Позитив" };
+      if (low.includes("риск")) return { key: "risk", label: "Риск" };
+      return { key: "neu", label: "Нейтрально" };
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const state = {
+      data: null,
+      mode: "important",
+      group: "Все",
+      tone: null,
+    };
+
+    function getActiveList() {
+      if (!state.data) return [];
+      return state.mode === "noise" ? (state.data.noise || []) : (state.data.important || []);
+    }
+
+    function renderPulse() {
+      const all = (state.data.important || []).concat(state.data.noise || []);
+      let pos = 0, neu = 0, risk = 0;
+      all.forEach((item) => {
+        const k = normalizeTone(item.tone).key;
+        if (k === "pos") pos++;
+        else if (k === "risk") risk++;
+        else neu++;
+      });
+      const total = Math.max(all.length, 1);
+      document.getElementById("bar-pos").style.width = `${(pos / total) * 100}%`;
+      document.getElementById("bar-neu").style.width = `${(neu / total) * 100}%`;
+      document.getElementById("bar-risk").style.width = `${(risk / total) * 100}%`;
+      document.getElementById("stat-pos").textContent = pos;
+      document.getElementById("stat-neu").textContent = neu;
+      document.getElementById("stat-risk").textContent = risk;
+      document.getElementById("pulse-card").style.display = "block";
+    }
+
+    function renderBrief() {
+      const top = state.data.top || [];
+      const card = document.getElementById("brief-card");
+      const list = document.getElementById("brief-list");
+      if (!top.length) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      document.getElementById("brief-count").textContent = `TOP ${top.length}`;
+      list.innerHTML = top
+        .map((item) => {
+          const t = normalizeTone(item.tone);
+          return `
+            <div class="brief-item" data-jump="${escapeHtml(item.id)}">
+              <span class="dot ${t.key}" style="margin-top:6px;flex-shrink:0;"></span>
+              <span class="brief-ticker">${escapeHtml(item.ticker)}</span>
+              <div class="brief-text">${escapeHtml(item.short_line || item.summary)}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      list.querySelectorAll(".brief-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          haptic();
+          const targetId = el.getAttribute("data-jump");
+          state.mode = "important";
+          state.group = "Все";
+          state.tone = null;
+          syncControls();
+          renderChips();
+          renderCards();
+          const cardEl = document.getElementById(`card-${targetId}`);
+          if (cardEl) {
+            cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            cardEl.classList.add("highlight");
+            setTimeout(() => cardEl.classList.remove("highlight"), 1600);
+          }
+        });
+      });
+    }
+
+    function renderChips() {
+      const list = getActiveList();
+      const groups = ["Все"];
+      list.forEach((item) => {
+        if (item.group && !groups.includes(item.group)) groups.push(item.group);
+      });
+      if (!groups.includes(state.group)) state.group = "Все";
+
+      const container = document.getElementById("group-chips");
+      container.innerHTML = groups
+        .map((g) => {
+          const count = g === "Все" ? list.length : list.filter((i) => i.group === g).length;
+          return `<button class="chip ${state.group === g ? "active" : ""}" data-group="${escapeHtml(g)}" type="button">${escapeHtml(g)} · ${count}</button>`;
+        })
+        .join("");
+
+      container.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic();
+          state.group = btn.getAttribute("data-group");
+          renderChips();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      let list = getActiveList();
+      if (state.group !== "Все") {
+        list = list.filter((i) => i.group === state.group);
+      }
+      if (state.tone) {
+        list = list.filter((i) => normalizeTone(i.tone).key === state.tone);
+      }
+
+      const container = document.getElementById("cards-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">По выбранному фильтру пока нет новостей.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((item) => {
+          const t = normalizeTone(item.tone);
+          const currency = item.currency ? ` · ${escapeHtml(item.currency)}` : "";
+          const noiseLabel = item.is_noise ? " · ШУМ" : "";
+          return `
+            <article class="card" id="card-${escapeHtml(item.id)}">
+              <div class="card-head">
+                <div class="company-wrap">
+                  <span class="company-name">${escapeHtml(item.company)}</span>
+                  <span class="ticker-badge">${escapeHtml(item.ticker)}${currency}</span>
+                </div>
+                <span class="tone-pill ${t.key}">
+                  <span class="dot ${t.key}"></span>${t.label}${noiseLabel}
+                </span>
+              </div>
+              <p class="card-summary">${escapeHtml(item.summary)}</p>
+              <div class="card-foot">
+                <span class="card-meta">${escapeHtml(item.group)} · ${escapeHtml(item.source || "Источник")}</span>
+                <a class="source-link" href="${escapeHtml(item.link)}" data-url="${escapeHtml(item.link)}" target="_blank" rel="noopener">
+                  Источник ↗
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".source-link").forEach((link) => {
+        link.addEventListener("click", (e) => openExternal(link.getAttribute("data-url"), e));
+      });
+    }
+
+    function syncControls() {
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-mode") === state.mode);
+      });
+      document.querySelectorAll(".stat-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tone") === state.tone);
+      });
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Файл сводки пока не создан");
+        state.data = await res.json();
+
+        document.getElementById("updated-time").textContent = `${state.data.time || "--:--"} CET`;
+        document.getElementById("edition-title").textContent = state.data.edition || "Дневной брифинг";
+        document.getElementById("edition-meta").textContent = `${state.data.date || ""} · Стокгольм · 14 компаний под наблюдением`;
+
+        document.getElementById("count-important").textContent = (state.data.important || []).length;
+        document.getElementById("count-noise").textContent = (state.data.noise || []).length;
+        document.getElementById("mode-switch").style.display = "grid";
+
+        renderPulse();
+        renderBrief();
+        syncControls();
+        renderChips();
+        renderCards();
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            haptic();
+            state.mode = btn.getAttribute("data-mode");
+            state.group = "Все";
+            syncControls();
+            renderChips();
+            renderCards();
+          });
+        });
+
+        document.querySelectorAll(".stat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            haptic();
+            const toneKey = btn.getAttribute("data-tone");
+            state.tone = state.tone === toneKey ? null : toneKey;
+            syncControls();
+            renderCards();
+          });
+        });
+      } catch (err) {
+        document.getElementById("edition-title").textContent = "Сводка готовится";
+        document.getElementById("edition-meta").textContent = "Первые данные появятся сразу после ближайшего запуска бота.";
+        document.getElementById("cards-list").innerHTML =
+          `<div class="empty-state">Как только бот соберёт свежие новости, здесь появятся карточки компаний.</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
