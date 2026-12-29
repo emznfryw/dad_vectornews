@@ -1,32 +1,48 @@
 {
   "date": "29 декабря",
-  "time": "20:27",
+  "time": "21:11",
   "edition": "Вечерний брифинг",
-  "updated_ts": 1798572425,
+  "updated_ts": 1798575065,
   "top": [
     {
-      "id": "n1798571593_10",
-      "company": "Oracle",
-      "ticker": "ORCL",
+      "id": "n1798575065_2",
+      "company": "Boeing",
+      "ticker": "BA",
+      "tone": "Позитив",
+      "short_line": "EVA Air одобрила покупку 16 лайнеров Boeing 787-9"
+    },
+    {
+      "id": "n1798575065_7",
+      "company": "XTEND AI Robotics",
+      "ticker": "XTND",
+      "tone": "Нейтрально",
+      "short_line": "Раскрытие информации о пассивном владении долей свыше 5%"
+    },
+    {
+      "id": "n1798575065_8",
+      "company": "AT&T",
+      "ticker": "T",
       "tone": "Риск",
-      "short_line": "Oracle ожидает давление из-за налоговых продаж акций"
-    },
-    {
-      "id": "n1798571593_6",
-      "company": "SpaceX",
-      "ticker": "SPCX",
-      "tone": "Позитив",
-      "short_line": "SpaceX совершила первый двойной захват Starship"
-    },
-    {
-      "id": "n1798571593_13",
-      "company": "CATL",
-      "ticker": "CATL",
-      "tone": "Позитив",
-      "short_line": "CATL планирует ускорить внедрение натрий-ионных батарей в Европе."
+      "short_line": "Штат Оклахома получил компенсацию за утечку данных AT&T"
     }
   ],
   "important": [
+    {
+      "id": "n1798575065_0",
+      "news_key": "ACHR:air taxi company wisk aero to lay off hundreds following archer takeover - los angeles times",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "short_line": "Сокращения персонала в Wisk Aero после поглощения",
+      "summary": "Компания Wisk Aero проводит масштабные увольнения сотен сотрудников после перехода под контроль Archer. Это указывает на структурную оптимизацию и возможные издержки интеграции активов.",
+      "source": "Los Angeles Times",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOUlwVnZ3V0FQV0tPVE5CNkROX2lqd1VfWDJXZ0FtOGk3MG1DbTJDcjgwakE4blF1c3BMQ1VJWGpSZzJoc2QtTTFFLWVNc2M5OXNxdmU4aHVLQVVpQmsxMlN3NjNZd1E2ZkpBbV91bi1xMTkxZW95WTdCOTNiUHVpSkFMcnFURWlKbEhZM1FCTWlxMGZNdkFVd2tEVU5OZUVPNXlud0lYRERrX3d0YXh5eXNma21xanlvSzVtQjFhZw?oc=5",
+      "published_ts": 1798571572,
+      "edition_date": "29 декабря"
+    },
     {
       "id": "n1798571593_10",
       "news_key": "ORCL:oracle will be hit by tax loss selling - yahoo finance",
@@ -76,7 +92,7 @@
       "edition_date": "29 декабря"
     },
     {
-      "id": "n1798571593_13",
+      "id": "n1798575065_9",
       "news_key": "CATL:global battery leader catl wants to speed sodium-ion adoption in europe - power magazine",
       "company": "CATL",
       "ticker": "CATL",
@@ -84,15 +100,15 @@
       "group": "Аккумуляторы (€)",
       "tone": "Позитив",
       "is_noise": false,
-      "short_line": "CATL планирует ускорить внедрение натрий-ионных батарей в Европе.",
-      "summary": "Крупнейший производитель аккумуляторов объявил о планах по ускорению внедрения натрий-ионных технологий на европейском рынке. Это расширяет продуктовую линейку компании и укрепляет ее позиции в регионе.",
+      "short_line": "CATL и Entech разворачивают хранилища на натрий-ионных батареях в Европе",
+      "summary": "Компания CATL объединяет усилия с Entech для масштабного развертывания систем хранения энергии на натрий-ионных батареях в Европе. Это расширяет присутствие компании на европейском рынке накопителей энергии и укрепляет позиции альтернативных технологий.",
       "source": "POWER Magazine",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNT2JjT0o2SDNZd2xWei1PTTFOVjZldjR0dEpwN2VleUtZa01nWXJpU2FJaDlYZFBpT2tnQTFNbkFXem9FTmFXRlRlQVltWWtvVkZmVGRBV3JEWVRnVE8wdEFXZlZwdGEybW5Tc0h3dWVQNnJxaHdrazlTMzZzVzlUQ2dsUHB1ZXVzSE1raDZJQktXNy1UVkExdlNVTzd0dw?oc=5",
       "published_ts": 1798566578,
       "edition_date": "29 декабря"
     },
     {
-      "id": "n1798571593_7",
+      "id": "n1798575065_5",
       "news_key": "SPCX:spacex seeks us approval for lunarlink satellite network around moon - reuters",
       "company": "SpaceX",
       "ticker": "SPCX",
@@ -100,15 +116,15 @@
       "group": "Авиация и космос",
       "tone": "Позитив",
       "is_noise": false,
-      "short_line": "SpaceX запросила одобрение спутниковой сети Lunarlink",
-      "summary": "Компания обратилась к регуляторам США за разрешением на развертывание спутниковой сети Lunarlink вокруг Луны. Проект открывает новые рынки космической связи для будущих лунных миссий.",
+      "short_line": "SpaceX запросила одобрение сети Lunarlink для Луны",
+      "summary": "SpaceX подала заявку на получение разрешения США для развертывания спутниковой сети Lunarlink из 605 аппаратов вокруг Луны. Проект открывает для компании новые перспективы внеземной космической инфраструктуры.",
       "source": "Reuters",
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNTRSMnZlZkt2WGdEMkVpQ25yWkVxUUQ4emtZRE9IUF8xTmllR1BHOGZjVUdXcVVNZGFOby1qWEp3RHhWWFVTV1hmUVVtWm1OLTZfTFBuMmRLZVExQ25TU2NDeHh5cndkWFVjNjBkUlh5MFFmN0ZlWUtOZFh2a2sxRzI5aW9KbE1PWHhEWk5fZmMxM25HOFpSdW5CZ2lhSVpnZzJBVjY3emZaQQ?oc=5",
       "published_ts": 1798566487,
       "edition_date": "29 декабря"
     },
     {
-      "id": "n1798571593_2",
+      "id": "n1798575065_1",
       "news_key": "BA:faa mandates boeing 757 wing inspections - avweb",
       "company": "Boeing",
       "ticker": "BA",
@@ -116,15 +132,31 @@
       "group": "Авиация и космос",
       "tone": "Риск",
       "is_noise": false,
-      "short_line": "ФАА обязала проверить крылья Boeing 757",
-      "summary": "Федеральное авиационное управление США потребовало провести обязательные инспекции крыльев самолетов Boeing 757. Дополнительные проверки могут увеличить операционные расходы авиакомпаний и нагрузку на сервис.",
+      "short_line": "ФАА обязало провести проверки крыльев Boeing 757",
+      "summary": "Федеральное авиационное управление США потребовало провести обязательные инспекции крыльев самолетов Boeing 757. Новые требования безопасности могут увеличить операционные расходы эксплуатантов.",
       "source": "AVweb",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9qeUdqdmd6T1VfRnViQ3ZDeW9MMFh6TzFGWUZVblFxa0hIR2s2YlNYSkZwN0NLcEtBWkk5b3RrY3dOV3JsQmo5eEhsLVBZdlZGVWZYQmxfeUZCMkluZjV6aWh6ZER2QUNLeTRxV2xXQ01YQQ?oc=5",
       "published_ts": 1798565340,
       "edition_date": "29 декабря"
     },
     {
-      "id": "n1798571593_3",
+      "id": "n1798575065_6",
+      "news_key": "SPCX:bessent: 4 million more trump accounts to receive spacex shares wednesday. how to claim them. - yahoo finance",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Нейтрально",
+      "is_noise": false,
+      "short_line": "Распределение акций SpaceX среди владельцев счетов",
+      "summary": "Официальные лица сообщили о передаче акций SpaceX еще на 4 миллиона счетов в среду. Расширение круга бенефициаров влияет на структуру владения капиталом компании.",
+      "source": "Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNdlBuLWpyZEJtUlZJZ1B1M21NYmdFUHMzaVpkajhSZjNzWkVyX1RiY3VVdlRWLUY5RTFYYUVwd1IxcnFlNTBXU1pyVEYtSHBKaUVHMUxmZzJ6dmFtcVZxdDZMUmZzNVZMenI0MjItdThCZjFuQ2ItSlN3SlRfaDY1NE5jSFBiaFpyd2Rvd2dCQWNHZlpYYThrWmhCVW1xeHFmaUdMSjRiSzN5ekN4b2E5UmU0YlhZYkc0NkFUN09HSkEydGE2RWNfcDJjX29TRmh5SjNuX2pUSHpBUjBkekdnRnI3TlU1bzlBRTBzNXUwWkMydWRCZndabVJB?oc=5",
+      "published_ts": 1798559991,
+      "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798575065_2",
       "news_key": "BA:eva air approves the purchase of 16 additional boeing 787-9s - le journal de l’aviation",
       "company": "Boeing",
       "ticker": "BA",
@@ -132,15 +164,15 @@
       "group": "Авиация и космос",
       "tone": "Позитив",
       "is_noise": false,
-      "short_line": "EVA Air заказала 16 самолетов Boeing 787-9",
-      "summary": "Авиакомпания EVA Air одобрила покупку 16 дополнительных широкофюзеляжных лайнеров Boeing 787-9. Новый крупный заказ поддерживает загрузку производственных линий и денежный поток концерна.",
+      "short_line": "EVA Air одобрила покупку 16 лайнеров Boeing 787-9",
+      "summary": "Авиакомпания EVA Air официально утвердила заказ на приобретение 16 дополнительных самолетов Boeing 787-9. Крупный коммерческий заказ укрепляет портфель заказов производителя и поддерживает будущие доходы.",
       "source": "Le Journal de l’Aviation",
       "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZFBuN3l0ZnU3Q0g2MkE4V1R3ZF9FRWtvZGF4R21YMGw2RE5JTVVHUHFDTm1HT2VOa0lfR1BQTjIxSVg3Uy1FY2UxaU5zb1pfTkNEMmctUjdNU0JsTEZRTVZEazk1bGhXOTBKTkltSGhFVGxFMVRRNmVRYzVpV3hWVjhXWkxzLU5vYklQcmE1Q1ZtWktKWWR3Mm4waXp1LWdpOU1BQXUtM3Fsd2lzUTBiczhVZFJMdXhVb0VrNVNTeXRqZlNRQTVaUk5lMUFyMjFVQmVvWA?oc=5",
       "published_ts": 1798558377,
       "edition_date": "29 декабря"
     },
     {
-      "id": "n1798571593_14",
+      "id": "n1798575065_10",
       "news_key": "CATL:chinese catl supplier scraps eur 58.7 million investment - hungary today",
       "company": "CATL",
       "ticker": "CATL",
@@ -148,8 +180,8 @@
       "group": "Аккумуляторы (€)",
       "tone": "Риск",
       "is_noise": false,
-      "short_line": "Поставщик CATL отменил инвестиции в Венгрии на 58.7 млн евро.",
-      "summary": "Один из китайских поставщиков компании отказался от инвестиционного проекта в Венгрии на сумму 58.7 миллиона евро. Это может отразиться на темпах расширения производственной цепочки поставок.",
+      "short_line": "Поставщик CATL в Венгрии отменил инвестиции на 58,7 млн евро",
+      "summary": "Один из китайских поставщиков CATL отменил запланированные инвестиции в Венгрии на сумму 58,7 миллиона евро. Это может повлиять на локальную цепочку поставок и логистику для европейских проектов.",
       "source": "Hungary Today",
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYktka2ZHMmNrQm11NTVRWEFYNE1xTy1YUWYwc2xsdDNoTHJ1WE1oZTdxRkpBbXZ5NmtWTW1NQjBmeVVaSGVPYmZFajJ2TjhsRXUwUTFMS3pZN19rNmt4WTg4YVdHRE1OX190eER5OWpIclp0TFJLNG14WmZZeFlzMVNEVFk5WXAt?oc=5",
       "published_ts": 1798558179,
@@ -188,6 +220,38 @@
       "edition_date": "29 декабря"
     },
     {
+      "id": "n1798575065_4",
+      "news_key": "SPCE:virgin galactic's spaceshiptwo nears tourism goal with first solo flight from spaceport america - mashable",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "short_line": "SpaceShipTwo выполнил первый сольный полет",
+      "summary": "Аппарат SpaceShipTwo совершил первый сольный полет из космопорта Америка в рамках подготовки к туристическим запускам. Успешные испытания приближают компанию к началу регулярных коммерческих перевозок.",
+      "source": "Mashable",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPd2tXSlo2c0dDcEtXYW94YnRNeHYyWkI5NjFlM1Z1MDZDS19xVFlva2V1M0xiOHJ3dGJRc1NPb21pemdBNnFIeXVRbm9pMXJBckZoOG9zZjJleUtjSEFYYUFoaXF5aHg3cDF3bU5peWlfWGNscUZCTjd5NlZ5ZE8xbFUzQVdESG5RMHNQMjZRbS1GZw?oc=5",
+      "published_ts": 1798538400,
+      "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798575065_11",
+      "news_key": "CATL:china's tinci falls despite landing long-term order for lithium battery materials from catl - yicai global",
+      "company": "CATL",
+      "ticker": "CATL",
+      "currency": "€",
+      "group": "Аккумуляторы (€)",
+      "tone": "Позитив",
+      "is_noise": false,
+      "short_line": "CATL заключила долгосрочный контракт на поставку литиевых материалов",
+      "summary": "Компания Tinci получила долгосрочный заказ от CATL на поставку материалов для литиевых батарей. Данная сделка обеспечивает CATL стабильную сырьевую базу для поддержания объемов производства.",
+      "source": "Yicai Global",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVjIyLWUxZTc3RFhQZDlWbzh2elhPZUotaDVGYWduQkZDYko4ZllrTVY2WXJ5dVpPamNhQkNmNU55T044VTRMS1EwX0ttdTJmaXpTbDA0Y25KVXdyT3kwTzZkenZjNTA3bGxBWV8wWklWdlhWMFdBYVRJM19POVlyTkd5dWFvaTF3cmxaSm9UYmZqZ2JmVUVfNGVxM3JMWnMxYlZZMDI3QkNMRzAtQmJLQVFPby1xbkwxbnJYMGpTZXM?oc=5",
+      "published_ts": 1798522956,
+      "edition_date": "29 декабря"
+    },
+    {
       "id": "n1798571593_5",
       "news_key": "SPCE:virgin galactic (spce) sold 45m shares at $3.22; then $1.14 - fourweekmba",
       "company": "Virgin Galactic",
@@ -217,6 +281,22 @@
       "source": "Cache Valley Daily",
       "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPcWRYOWdJTi1scjUtcEVIUFFqQmtEVGk1eU5tUUFicVZGNDJhR2RpNFc2SzFvOHhua2lRcmtrNlJUUkFGZ0paZUFhZFlpd3ZieTRpWGJfYTF2VHpOZlZOZjhnN0R0VmI2SlFjU3ZoTEFObzJVYVNiWWw4d1ZWc3JaRWJGc0M5T3dmaWRvaEp5T0RHajlRaVF5elU5bEtVNVU1T2RlUjJReHZmM2ZzSTcwNUZLQ3ppRTN1OWJwYjVKNE5hVUVGZ3RJZnBjU3NMUkNzbk9UVTBjTVNYNlBneXRMd2pWTldRWDFnSlZXckQzMA?oc=5",
       "published_ts": 1798493266,
+      "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798575065_8",
+      "news_key": "T:oklahoma secures nearly $1m from at&t data breach settlement - aol.com",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "short_line": "Штат Оклахома получил компенсацию за утечку данных AT&T",
+      "summary": "Штат Оклахома получил почти 1 миллион долларов в рамках урегулирования претензий, связанных с утечкой данных клиентов AT&T. Данный факт подчеркивает сохраняющиеся юридические и финансовые риски для компании из-за инцидентов с безопасностью информации.",
+      "source": "AOL.com",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1qdmRrQmtEZlVrMnVNODdkZU1GY2RKQkM1UzhpLTZpeFdsaXc4NlREZUdidmlFQnRfOW9kWWhXWndfTm1XeFlNNzZYVV9fUUt5TkxsdkZCeVp1WmVFWGQwZUZ5YnQtbnd2d0ZpeUZ0RkYxUlN5Si1SWi1vbzM?oc=5",
+      "published_ts": 1798490674,
       "edition_date": "29 декабря"
     },
     {
@@ -268,7 +348,7 @@
       "edition_date": "29 декабря"
     },
     {
-      "id": "n1798571593_4",
+      "id": "n1798575065_3",
       "news_key": "EVEX:eve air mobility completes full evtol transition to wing-borne flight - atc network",
       "company": "Eve Air Mobility",
       "ticker": "EVEX",
@@ -276,17 +356,65 @@
       "group": "Авиация и космос",
       "tone": "Позитив",
       "is_noise": false,
-      "short_line": "Eve Air Mobility завершила испытания перехода в полет",
-      "summary": "Прототип eVTOL от Eve Air Mobility успешно выполнил полный переход на крыльевой полет. Это важный технический этап в разработке электрического аэротакси к коммерческой эксплуатации.",
+      "short_line": "Eve Air Mobility завершила переход к полетам на крыле",
+      "summary": "Eve Air Mobility успешно завершила испытания полного перехода своего eVTOL в режим полета на крыле. Это важный технический этап на пути к сертификации и коммерческому запуску аппарата.",
       "source": "ATC Network",
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaEpVUm1iYUJsNWs3RmRhbUVJMjBnM1lOcFZiTDdodUQwTmJKcDNPay1oRGtEZGRQNEZTVGItd0R3UFFBS0lqYzNDa29WS0l2MWJPNXlPdXZGaDNGN1JYdVpRZjJ5VEFzdi1uS0NIdU9GcW5mWG8wY1ltYUk2M284YjFTWUEwdGpDaWEwTXhaZzdObUhTTlE5dWloZDdBZm5IUm9mWW8zZkNMWXlSVnNRVW5HSGVLZ0w0VHhuUndvS2Y?oc=5",
       "published_ts": 1798120508,
+      "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798575065_7",
+      "news_key": "XTND:xtend ai robotics, inc. passive investment disclosure (>5%) - stocktitan",
+      "company": "XTEND AI Robotics",
+      "ticker": "XTND",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Нейтрально",
+      "is_noise": false,
+      "short_line": "Раскрытие информации о пассивном владении долей свыше 5%",
+      "summary": "Компания XTEND AI Robotics опубликовала уведомление о наличии инвестора с долей более 5% в капитале. Это событие указывает на изменение структуры акционеров, что может повлиять на будущую ликвидность и корпоративное управление.",
+      "source": "StockTitan",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVzJURTgzXzdEOWdZVUJBQUtoWE5sQzZpTjM5VzNzdC1hNFY2RTRlVjNQWHRDTnR4c081VENndGdJVGJuWFRhZnVLQzQ5MEVGbENWRnlLckVhOWZLSDdvR0pWQ2JJS3VkRFRVckpmc1BkR3p1RFdoVC1DcjRNdEZ0b3E1NnpjakFka0hrN245WkIwbFRVeG5ZeUFtV2ZmcGtOcmNvTnpEdnBSQlVWUTI0VzdNeFVsYmhZSDgtRENZTjdHX2ZXUWdB?oc=5",
+      "published_ts": 1798064474,
       "edition_date": "29 декабря"
     }
   ],
   "noise": [
     {
-      "id": "n1798571593_1000",
+      "id": "n1798575065_1004",
+      "news_key": "ORCL:wall street sees 74% upside for oracle despite openai concerns - tradingview",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "short_line": "Прогнозы аналитиков и давление продаж на акции Oracle",
+      "summary": "Аналитики прогнозируют значительный потенциал роста акций Oracle, несмотря на опасения по поводу конкуренции с OpenAI и сезонные продажи для налоговой оптимизации. Разрыв между прогнозами и рыночным давлением создает неопределенность для краткосрочной динамики котировок.",
+      "source": "TradingView",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbXZwUmE5cXNONl9HSkMtNi1GZGphQkF1aG9vMTRFV2hhR1hqVjlMblFYWXQxOHRmU1IzcDFYZTBPT2N2SHk4eUMzQUk2SUcydFpRRjdneXdONFplR05VWEwzNnpKSFhfRmdsOWFLUC1KNWNEakJ2Vnd5R05WeXlhY0c1VS0xTDFTVGFtOHlYZnNoLXZ4MDBUZUJ1UTBwT0pYV0tXcy1VOUNTSVpIalM4MngxVUtINEd5MUh1cDRn?oc=5",
+      "published_ts": 1798568770,
+      "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798575065_1000",
+      "news_key": "ACHR:archer aviation is down 62% this year and 12% in the past month. can achr stock get back to $4 by 2028? - yahoo finance",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "short_line": "Акции компании упали на 62% за год",
+      "summary": "Акции Archer снизились на 62% с начала года и на 12% за последний месяц. Рыночные обсуждения сосредоточены на перспективах возврата котировок к отметке 4 доллара к 2028 году.",
+      "source": "Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcWtidXJXUmd6QTBDcU1qZ1YxQ1g4UzlOa0RoZ0VjT214YVZtMUNfdldQWUJ2WGdzNDA5bEU3Q3g3d0Jpb2JKano3YTJsRlFtSEh5eDhnT1B3Yk5QNG5TUTc5dEppenludmJXMEljUVJFVzFMSmpfaXJDMnVTUjFxODZWSmlCcGdsSnE5OVdGWFZwSERnM1E?oc=5",
+      "published_ts": 1798566868,
+      "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798575065_1001",
       "news_key": "SPCE:why are bears piling into virgin galactic (nyse:spce) with a 33.83% float short? - kalkine",
       "company": "Virgin Galactic",
       "ticker": "SPCE",
@@ -294,15 +422,15 @@
       "group": "Авиация и космос",
       "tone": "Нейтрально",
       "is_noise": true,
-      "short_line": "Высокая доля коротких позиций в Virgin Galactic",
-      "summary": "Объем коротких позиций по акциям компании достиг 33,83% от свободного обращения. Повышенный интерес медведей отражает спекулятивные риски и волатильность актива.",
+      "short_line": "Высокая доля коротких позиций по акциям",
+      "summary": "Объем коротких позиций по акциям Virgin Galactic достиг 33,83% от свободного обращения. Высокий интерес шортистов отражает сохраняющийся скептицизм рынка в отношении бизнес-модели компании.",
       "source": "Kalkine",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObzl0R0JFaVNiTzNpZnRlTVRWWGN2Y0d5UHI5d0FGWVd0SnhDajkxeXNjWWNCREUzT0haU3RkNzVVSU9vVFlyYmZMTEdkVVRNWV9kdVRHUmNRc2FmWDZreXdCVXp6VFlPQVRacm1XMHV2N3ZFYmNrUWZKQ2pqbm03WHlYRk1FdEJpbi1ERUN2b3NRMjJZejFHWnU3TGE1emhncE53RVhLUThSOWM5LTNZQmJFbk8?oc=5",
       "published_ts": 1798566060,
       "edition_date": "29 декабря"
     },
     {
-      "id": "n1798571593_1001",
+      "id": "n1798575065_1002",
       "news_key": "PLTR:michael burry just shorted palantir at $208. jpmorgan sees $262. i’m still buying - yahoo finance",
       "company": "Palantir",
       "ticker": "PLTR",
@@ -310,8 +438,8 @@
       "group": "Дроны, роботы и ИИ",
       "tone": "Нейтрально",
       "is_noise": true,
-      "short_line": "Аналитики и инвесторы спорят о перспективах акций Palantir",
-      "summary": "Аналитики JPMorgan установили целевую цену $262, в то время как Майкл Бьюрри открыл короткую позицию по цене $208. Разногласия в оценках отражают высокую волатильность и неопределенность рыночных ожиданий по бумаге.",
+      "short_line": "Разногласия аналитиков и инвесторов относительно перспектив Palantir",
+      "summary": "Аналитики и инвесторы расходятся в оценках Palantir, включая сообщения о коротких позициях Майкла Бьюрри и целевых ценах JPMorgan. Эти мнения отражают высокую волатильность ожиданий рынка относительно будущей капитализации компании.",
       "source": "Yahoo Finance",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMW1pWWdhcEg5T1JKWXVjajlESEZPUWlUU0k1ZVdpbm5mRlpnSWVPeFRSVXgxcVZicnhZNk8xUDJQVnhGX0dlODIteUlRU3p0WWMxQTlYNVR5ZEswb0EzSWdwQU9aQlZkeFlqWE1XQzNMZ2RXNzk0b29fcjZEMnRpMWYxVFhGOWxuY3NfbU9Gc2JSeGZleDRMdlpMMlczbXd1Z1E?oc=5",
       "published_ts": 1798559853,
@@ -332,6 +460,22 @@
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbkpjV1hOQW5vTUxKMllOQ3lsOWNabGZGQkdBOU9ya2VYaEhhdjBJQ2M0Vjczdm9qMWZUaG5CUGFrcVk5azNidHg4SVNtUXRuOWVsN0RoTkd6TlBjR3RmRXBDclZ6cEZ2dFhFam8ybmt2bmRsU2ZjZkFCXzMzT2lXVjJ5U2hnTEROdkcwSWVpUDMwUDc2RThxV2FLaU00M3pNaThXbUVtNDc5dw?oc=5",
       "published_ts": 1798539660,
       "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798575065_1003",
+      "news_key": "UMAC:unusual machines (nyseamerican:umac) stock jumps 5.8% - here's why - marketbeat",
+      "company": "Unusual Machines",
+      "ticker": "UMAC",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "short_line": "Колебания котировок акций Unusual Machines",
+      "summary": "Акции Unusual Machines демонстрируют разнонаправленную динамику без фундаментальных корпоративных новостей. Изменения цены отражают текущую рыночную волатильность актива.",
+      "source": "MarketBeat",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWVVWNXIzMGc1UWNKTEQ5QUVPemJCa3pxUDVsWDA1U0RwbXFqLS1uSTZjMjJLTTlXWkJ0dWNNZTVBc09WSHEwbnZQdTNyM3dRQ29UT2J6czNDckh4NW45dUh0NVBvamJHRDRHeExHVlJ4X21pc1NVNlRERHJ6dlNDZ1gyeE5UR1NRN2xYWS1HZUdsY3NHOUtZNExqUlU1X2RXTDZEcmgtOEd0cjJoMGRQZU5xaldVQkZwWjdV?oc=5",
+      "published_ts": 1798134422,
+      "edition_date": "29 декабря"
     }
   ],
   "portfolio": [
@@ -343,8 +487,8 @@
       "profile": "Американский разработчик электрических аппаратов вертикального взлёта и посадки (аэротакси Midnight). Ключевые ориентиры: сертификация FAA, запуск серийного производства, оборонные и авиационные контракты, а также запас наличных.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 2.785,
-      "change_pct": -1.94,
+      "price": 2.795,
+      "change_pct": -1.58,
       "low_52w": 2.57,
       "high_52w": 9.29,
       "sparkline": [
@@ -353,7 +497,7 @@
         2.93,
         2.99,
         2.84,
-        2.785
+        2.795
       ],
       "history": [
         [
@@ -610,11 +754,11 @@
         ],
         [
           1798554600,
-          2.785
+          2.795
         ]
       ],
-      "news_count": 2,
-      "noise_count": 0
+      "news_count": 3,
+      "noise_count": 1
     },
     {
       "ticker": "BA",
@@ -624,8 +768,8 @@
       "profile": "Один из двух крупнейших производителей гражданских самолётов в мире и крупный оборонно-космический подрядчик США. Для динамики бизнеса важны темпы поставок лайнеров 737/787, проверки регулятора FAA и новые заказы авиакомпаний.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 160.82,
-      "change_pct": -0.57,
+      "price": 161.015,
+      "change_pct": -0.45,
       "low_52w": 147.97,
       "high_52w": 254.35,
       "sparkline": [
@@ -634,7 +778,7 @@
         161.19,
         162.22,
         161.74,
-        160.82
+        161.015
       ],
       "history": [
         [
@@ -891,7 +1035,7 @@
         ],
         [
           1798554600,
-          160.82
+          161.015
         ]
       ],
       "news_count": 2,
@@ -905,8 +1049,8 @@
       "profile": "Дочерняя компания авиапроизводителя Embraer, создающая электрические аэротакси eVTOL и софт для управления воздушным движением. В фокусе: лётные испытания прототипа, сертификация и перевод предзаказов в твёрдые контракты.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 1.205,
-      "change_pct": -1.23,
+      "price": 1.215,
+      "change_pct": -0.41,
       "low_52w": 1.04,
       "high_52w": 4.78,
       "sparkline": [
@@ -915,7 +1059,7 @@
         1.19,
         1.34,
         1.22,
-        1.205
+        1.215
       ],
       "history": [
         [
@@ -1172,7 +1316,7 @@
         ],
         [
           1798554600,
-          1.205
+          1.215
         ]
       ],
       "news_count": 1,
@@ -1186,8 +1330,8 @@
       "profile": "Британский разработчик электрического аэротакси VX4, ориентированный на рынок Европы и США. Главные факторы для компании — успешные испытания, привлечение финансирования и сроки сертификации.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 0.2799,
-      "change_pct": -1.1,
+      "price": 0.2654,
+      "change_pct": -6.22,
       "low_52w": 0.245,
       "high_52w": 6.85,
       "sparkline": [
@@ -1196,7 +1340,7 @@
         0.288,
         0.297,
         0.283,
-        0.2799
+        0.2654
       ],
       "history": [
         [
@@ -1453,7 +1597,7 @@
         ],
         [
           1798554600,
-          0.2799
+          0.2654
         ]
       ],
       "news_count": 0,
@@ -1467,8 +1611,8 @@
       "profile": "Американская компания суборбитальных туристических полётов, строящая новое поколение космопланов класса Delta. Инвесторы следят за графиком первых полётов Delta, расходом денежных средств и дополнительными выпусками акций.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 1.07,
-      "change_pct": -4.46,
+      "price": 1.08,
+      "change_pct": -3.57,
       "low_52w": 0.927,
       "high_52w": 8.9,
       "sparkline": [
@@ -1477,7 +1621,7 @@
         1.13,
         1.14,
         1.12,
-        1.07
+        1.08
       ],
       "history": [
         [
@@ -1734,10 +1878,10 @@
         ],
         [
           1798554600,
-          1.07
+          1.08
         ]
       ],
-      "news_count": 1,
+      "news_count": 2,
       "noise_count": 1
     },
     {
@@ -1748,8 +1892,8 @@
       "profile": "Мировой лидер космических запусков (Falcon 9, сверхтяжёлая ракета Starship) и оператор спутникового интернета Starlink. Ключевые события: испытания многоразовой системы Starship, рост абонентской базы Starlink и государственные контракты.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "price": 154.845,
-      "change_pct": 0.24,
+      "price": 154.43,
+      "change_pct": -0.03,
       "low_52w": 104.83,
       "high_52w": 225.64,
       "sparkline": [
@@ -1758,7 +1902,7 @@
         154.91,
         155.15,
         154.47,
-        154.845
+        154.43
       ],
       "history": [
         [
@@ -2015,10 +2159,10 @@
         ],
         [
           1798554600,
-          154.845
+          154.43
         ]
       ],
-      "news_count": 2,
+      "news_count": 3,
       "noise_count": 0
     },
     {
@@ -2029,8 +2173,8 @@
       "profile": "Разработчик платформ анализа больших данных и корпоративного ИИ (AIP) для оборонных ведомств и крупного бизнеса. Главные ориентиры: рост коммерческого сегмента в США, крупные государственные контракты и маржинальность.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "price": 207.21,
-      "change_pct": 0.19,
+      "price": 207.43,
+      "change_pct": 0.29,
       "low_52w": 106.37,
       "high_52w": 212.94,
       "sparkline": [
@@ -2039,7 +2183,7 @@
         207.83,
         208.16,
         206.82,
-        207.21
+        207.43
       ],
       "history": [
         [
@@ -2296,7 +2440,7 @@
         ],
         [
           1798554600,
-          207.21
+          207.43
         ]
       ],
       "news_count": 0,
@@ -2310,8 +2454,8 @@
       "profile": "Американский производитель комплектующих для FPV-дронов (моторы, видеошлемы, контроллеры), делающий ставку на замещение китайских деталей в США. В фокусе: оборонные заказы, расширение производства в США и финансовая подушка.",
       "currency": "$",
       "exchange": "NYSE American",
-      "price": 11.83,
-      "change_pct": -3.98,
+      "price": 11.84,
+      "change_pct": -3.9,
       "low_52w": 7.94,
       "high_52w": 34.926,
       "sparkline": [
@@ -2320,7 +2464,7 @@
         11.63,
         12.21,
         12.32,
-        11.83
+        11.84
       ],
       "history": [
         [
@@ -2577,11 +2721,11 @@
         ],
         [
           1798554600,
-          11.83
+          11.84
         ]
       ],
       "news_count": 1,
-      "noise_count": 0
+      "noise_count": 1
     },
     {
       "ticker": "XTND",
@@ -2591,8 +2735,8 @@
       "profile": "Разработчик автономных дронов и операционной системы физического ИИ (XOS) для обороны, безопасности и сложных операций. Важны объём портфеля заказов (backlog), новые контракты с армиями и масштабирование поставок.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 2.61,
-      "change_pct": -13.86,
+      "price": 2.645,
+      "change_pct": -12.71,
       "low_52w": 0.8,
       "high_52w": 7.15,
       "sparkline": [
@@ -2601,7 +2745,7 @@
         2.6,
         2.89,
         3.03,
-        2.61
+        2.645
       ],
       "history": [
         [
@@ -2858,10 +3002,10 @@
         ],
         [
           1798554600,
-          2.61
+          2.645
         ]
       ],
-      "news_count": 1,
+      "news_count": 2,
       "noise_count": 0
     },
     {
@@ -2872,8 +3016,8 @@
       "profile": "Крупнейший поставщик корпоративных баз данных и быстрорастущей облачной инфраструктуры (OCI) для обучения ИИ-моделей. Главные драйверы: темпы роста облачного сегмента, портфель контрактов и капитальные расходы на дата-центры.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 115.5,
-      "change_pct": -1.88,
+      "price": 115.23,
+      "change_pct": -2.11,
       "low_52w": 92.27,
       "high_52w": 250.25,
       "sparkline": [
@@ -2882,7 +3026,7 @@
         117.82,
         120.04,
         117.71,
-        115.5
+        115.23
       ],
       "history": [
         [
@@ -3139,11 +3283,11 @@
         ],
         [
           1798554600,
-          115.5
+          115.23
         ]
       ],
       "news_count": 1,
-      "noise_count": 0
+      "noise_count": 1
     },
     {
       "ticker": "T",
@@ -3153,8 +3297,8 @@
       "profile": "Один из крупнейших телекоммуникационных операторов США (мобильная связь 5G и оптоволоконный интернет). Ключевые показатели: приток абонентов, свободный денежный поток, дивидендная устойчивость и судебные/регуляторные расходы.",
       "currency": "$",
       "exchange": "NYSE",
-      "price": 24.455,
-      "change_pct": -0.1,
+      "price": 24.425,
+      "change_pct": -0.22,
       "low_52w": 19.89,
       "high_52w": 29.44,
       "sparkline": [
@@ -3163,7 +3307,7 @@
         24.18,
         24.44,
         24.48,
-        24.455
+        24.425
       ],
       "history": [
         [
@@ -3420,10 +3564,10 @@
         ],
         [
           1798554600,
-          24.455
+          24.425
         ]
       ],
-      "news_count": 1,
+      "news_count": 2,
       "noise_count": 0
     },
     {
@@ -3439,11 +3583,11 @@
       "low_52w": 2.79,
       "high_52w": 9.43,
       "sparkline": [
-        2.87,
         2.83,
         2.81,
         2.83,
         2.825,
+        2.84,
         2.84
       ],
       "history": [
@@ -3702,6 +3846,10 @@
         [
           1798531200,
           2.84
+        ],
+        [
+          1798575064,
+          2.84
         ]
       ],
       "news_count": 0,
@@ -3720,11 +3868,11 @@
       "low_52w": 5.421,
       "high_52w": 20.0,
       "sparkline": [
-        11.25,
         10.75,
         11.3,
         11.6,
         11.2,
+        11.05,
         11.05
       ],
       "history": [
@@ -3982,6 +4130,10 @@
         ],
         [
           1798531200,
+          11.05
+        ],
+        [
+          1798575064,
           11.05
         ]
       ],
@@ -4266,11 +4418,11 @@
           35.8
         ],
         [
-          1798572424,
+          1798575065,
           35.8
         ]
       ],
-      "news_count": 3,
+      "news_count": 4,
       "noise_count": 1
     }
   ]
