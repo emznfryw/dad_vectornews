@@ -13,7 +13,7 @@
       --bg: #07080b;
       --surface: #101218;
       --surface-2: #161922;
-      --glass: rgba(16, 18, 24, 0.84);
+      --glass: rgba(16, 18, 24, 0.86);
       --border: rgba(255, 255, 255, 0.07);
       --border-soft: rgba(255, 255, 255, 0.045);
       --border-gold: rgba(214, 184, 124, 0.34);
@@ -75,6 +75,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
     }
 
     .brand-emblem {
@@ -142,7 +143,6 @@
     .ticker-strip-wrap {
       margin: 0 -16px 18px;
       padding: 0 16px;
-      position: relative;
     }
 
     .ticker-strip {
@@ -171,8 +171,8 @@
 
     .ticker-pill.active {
       border-color: var(--border-gold);
-      background: linear-gradient(180deg, rgba(214, 184, 124, 0.17), rgba(214, 184, 124, 0.05));
-      box-shadow: 0 4px 16px rgba(214, 184, 124, 0.12);
+      background: linear-gradient(180deg, rgba(214, 184, 124, 0.18), rgba(214, 184, 124, 0.05));
+      box-shadow: 0 4px 16px rgba(214, 184, 124, 0.14);
     }
 
     .tp-top {
@@ -208,23 +208,14 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .tp-price {
-      font-size: 11px;
-      color: var(--text-2);
-    }
-
-    .tp-pct {
-      font-size: 11px;
-      font-weight: 600;
-    }
+    .tp-price { font-size: 11px; color: var(--text-2); }
+    .tp-pct { font-size: 11px; font-weight: 600; }
     .tp-pct.up { color: var(--pos); }
     .tp-pct.down { color: var(--risk); }
     .tp-pct.flat { color: var(--neu); }
 
     /* ===== EDITORIAL HEADER ===== */
-    .hero {
-      margin-bottom: 16px;
-    }
+    .hero { margin-bottom: 16px; }
 
     .hero-eyebrow {
       font-size: 11px;
@@ -407,10 +398,7 @@
       min-width: 18px;
     }
 
-    .brief-body {
-      flex: 1;
-      min-width: 0;
-    }
+    .brief-body { flex: 1; min-width: 0; }
 
     .brief-meta {
       display: flex;
@@ -419,50 +407,9 @@
       margin-bottom: 3px;
     }
 
-    .brief-company {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .brief-ticker {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--gold);
-    }
-
-    .brief-text {
-      font-size: 13.5px;
-      line-height: 1.42;
-      color: #d8dde8;
-    }
-
-    /* ===== ACTIVE FILTER BANNER ===== */
-    .filter-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 13px;
-      margin-bottom: 12px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border-gold);
-      font-size: 12.5px;
-      color: var(--gold-bright);
-    }
-
-    .filter-clear {
-      appearance: none;
-      border: none;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+    .brief-company { font-size: 12px; font-weight: 600; color: var(--text); }
+    .brief-ticker { font-family: var(--font-mono); font-size: 10.5px; color: var(--gold); }
+    .brief-text { font-size: 13.5px; line-height: 1.42; color: #d8dde8; }
 
     /* ===== GROUP CHIPS ===== */
     .chips {
@@ -498,11 +445,7 @@
     }
 
     /* ===== NEWS CARDS ===== */
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .cards { display: flex; flex-direction: column; gap: 12px; }
 
     .card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008));
@@ -532,6 +475,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .monogram {
@@ -550,22 +494,20 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
+    .monogram.lg {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      font-size: 13px;
+    }
+
     .monogram.sec-aero { background: linear-gradient(145deg, #1b2436, #101521); color: #93c5fd; }
     .monogram.sec-ai { background: linear-gradient(145deg, #271d36, #15101f); color: #c4b5fd; }
     .monogram.sec-tech { background: linear-gradient(145deg, #182b2e, #0e191c); color: #67e8f9; }
     .monogram.sec-bio { background: linear-gradient(145deg, #1a2d24, #0f1b15); color: #6ee7b7; }
     .monogram.sec-bat { background: linear-gradient(145deg, #2f2618, #1a150d); color: var(--gold-bright); }
 
-    .card-id {
-      min-width: 0;
-    }
-
-    .company-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .card-id { min-width: 0; }
     .company-name {
       font-size: 14.5px;
       font-weight: 600;
@@ -670,9 +612,7 @@
       color: var(--text);
     }
 
-    .sector-block {
-      margin-bottom: 18px;
-    }
+    .sector-block { margin-bottom: 18px; }
 
     .sector-title {
       font-size: 11px;
@@ -683,11 +623,7 @@
       margin: 0 0 9px 2px;
     }
 
-    .asset-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .asset-list { display: flex; flex-direction: column; gap: 8px; }
 
     .asset-row {
       display: grid;
@@ -706,17 +642,8 @@
     .asset-row:active { transform: scale(0.99); }
     .asset-row:hover { border-color: var(--border-gold); }
 
-    .asset-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .asset-text {
-      min-width: 0;
-    }
-
+    .asset-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .asset-text { min-width: 0; }
     .asset-name {
       font-size: 13.5px;
       font-weight: 600;
@@ -725,7 +652,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .asset-sub {
       font-size: 11px;
       color: var(--text-3);
@@ -734,52 +660,275 @@
       text-overflow: ellipsis;
       margin-top: 2px;
     }
+    .asset-news-badge { display: inline-block; margin-top: 4px; font-size: 10px; font-weight: 600; color: var(--gold); }
+    .asset-news-quiet { display: inline-block; margin-top: 4px; font-size: 10px; color: var(--text-3); }
+    .spark-wrap { width: 68px; height: 28px; display: flex; align-items: center; justify-content: center; }
 
-    .asset-news-badge {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--gold);
-    }
-
-    .asset-news-quiet {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 10px;
-      color: var(--text-3);
-    }
-
-    .spark-wrap {
-      width: 68px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .asset-quote {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .asset-price {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .asset-pct {
-      font-size: 11.5px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
+    .asset-quote { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .asset-price { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .asset-pct { font-size: 11.5px; font-weight: 600; margin-top: 2px; }
     .asset-pct.up { color: var(--pos); }
     .asset-pct.down { color: var(--risk); }
     .asset-pct.flat { color: var(--neu); }
 
-    /* ===== ABOUT / SCHEDULE CARD ON NOISE TAB ===== */
+    /* ===== DEDICATED ASSET DETAIL SCREEN ===== */
+    .back-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .exch-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .asset-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .asset-hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .asset-hero-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+
+    .chart-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(16, 18, 24, 0.98));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .price-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .big-price {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .price-delta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .price-delta.up { color: var(--pos); background: var(--pos-bg); }
+    .price-delta.down { color: var(--risk); background: var(--risk-bg); }
+    .price-delta.flat { color: var(--neu); background: var(--neu-bg); }
+
+    .price-date-hint {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-bottom: 12px;
+      min-height: 16px;
+      font-family: var(--font-mono);
+    }
+
+    .chart-stage {
+      width: 100%;
+      height: 185px;
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+      margin-bottom: 12px;
+    }
+
+    .chart-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .range-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(7, 8, 11, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .range-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .range-btn.active {
+      background: var(--gold);
+      color: #090a0d;
+    }
+
+    /* 52-week range bar + 4 metric tiles */
+    .range52-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .r52-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .r52-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(248, 113, 113, 0.3), rgba(214, 184, 124, 0.35), rgba(52, 211, 153, 0.35));
+      margin-bottom: 8px;
+    }
+
+    .r52-marker {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 2px solid #07080b;
+      box-shadow: 0 0 10px var(--gold);
+      transform: translate(-50%, -50%);
+    }
+
+    .r52-nums {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+
+    .metric-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dossier-card {
+      background: linear-gradient(155deg, rgba(214, 184, 124, 0.07), rgba(16, 18, 24, 0.96) 60%);
+      border: 1px solid var(--border);
+      border-left: 2.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 18px;
+    }
+
+    .dossier-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin: 0 0 7px;
+    }
+
+    .dossier-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: #d8dde8;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 11px 2px;
+    }
+
+    /* ===== ABOUT CARD ===== */
     .info-card {
       margin-top: 18px;
       padding: 15px 16px;
@@ -801,7 +950,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 32px 20px;
       color: var(--text-2);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -819,7 +968,7 @@
     }
 
     /* ===== TAB PANELS ===== */
-    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -878,11 +1027,7 @@
       stroke-width: 1.8;
     }
 
-    .tab-btn span {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
+    .tab-btn span { font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; }
 
     .tab-btn.active {
       background: rgba(214, 184, 124, 0.14);
@@ -894,7 +1039,7 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <div class="brand">
+      <div class="brand" id="brand-home">
         <div class="brand-emblem">V</div>
         <div class="brand-copy">
           <span class="brand-title">VectorNews</span>
@@ -908,7 +1053,7 @@
     </header>
 
     <!-- Live Watchlist Strip -->
-    <div class="ticker-strip-wrap">
+    <div class="ticker-strip-wrap" id="ticker-strip-wrap">
       <div class="ticker-strip" id="ticker-strip"></div>
     </div>
 
@@ -917,7 +1062,7 @@
       <div class="hero">
         <div class="hero-eyebrow" id="hero-date">СТОКГОЛЬМ · ЛИЧНЫЙ БРИФИНГ</div>
         <h1 class="hero-title" id="edition-title">Загрузка сводки…</h1>
-        <p class="hero-sub" id="edition-sub">14 компаний под наблюдением · без повторов и лишнего шума</p>
+        <p class="hero-sub">14 компаний под наблюдением · без повторов и лишнего шума</p>
       </div>
 
       <div class="pulse-card" id="pulse-card" style="display:none;">
@@ -949,12 +1094,11 @@
       <div class="brief-card" id="brief-card" style="display:none;">
         <div class="brief-head">
           <span class="brief-title">Ключевое сегодня</span>
-          <span class="brief-tag" id="brief-tag">EXECUTIVE BRIEF</span>
+          <span class="brief-tag">EXECUTIVE BRIEF</span>
         </div>
         <div class="brief-list" id="brief-list"></div>
       </div>
 
-      <div id="ticker-filter-banner" style="display:none;"></div>
       <div class="chips" id="group-chips"></div>
       <div class="cards" id="important-cards"></div>
       <p class="disclaimer">Сводки носят информационный характер и не являются финансовой рекомендацией.</p>
@@ -965,7 +1109,7 @@
       <div class="hero">
         <div class="hero-eyebrow">14 КОМПАНИЙ · 5 СЕКТОРОВ</div>
         <h1 class="hero-title">Портфель</h1>
-        <p class="hero-sub">Нажми на любую компанию, чтобы открыть её новости</p>
+        <p class="hero-sub">Нажми на компанию — откроется график, досье и все её новости</p>
       </div>
 
       <div class="portfolio-summary" id="portfolio-summary"></div>
@@ -988,6 +1132,61 @@
         Сводки выходят 4 раза в день по времени Стокгольма: <b>09:30</b>, <b>12:00</b>, <b>15:00</b> и <b>20:30</b>.<br />
         С <b>22:00 до 08:30</b> действует тихий ночной режим. Если новых событий нет, бот не беспокоит зря.
       </div>
+    </section>
+
+    <!-- TAB 4: DEDICATED COMPANY DETAIL SCREEN -->
+    <section class="tab-panel" id="tab-asset">
+      <div class="back-row">
+        <button class="back-btn" id="asset-back-btn" type="button">← Назад</button>
+        <span class="exch-badge" id="asset-exch">NASDAQ · $</span>
+      </div>
+
+      <div class="asset-hero">
+        <div class="monogram lg" id="asset-monogram">SPCX</div>
+        <div>
+          <h1 class="asset-hero-title" id="asset-name">SpaceX</h1>
+          <p class="asset-hero-sub" id="asset-sector-note">Ракеты Starship и Starlink</p>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="price-display">
+          <div class="big-price" id="asset-big-price">—</div>
+          <div class="price-delta flat" id="asset-price-delta">—</div>
+        </div>
+        <div class="price-date-hint" id="asset-date-hint">Проведи по графику, чтобы увидеть цену на дату</div>
+        <div class="chart-stage" id="asset-chart-stage"></div>
+        <div class="range-tabs">
+          <button class="range-btn" data-range="1W" type="button">1Н</button>
+          <button class="range-btn active" data-range="1M" type="button">1М</button>
+          <button class="range-btn" data-range="3M" type="button">3М</button>
+        </div>
+      </div>
+
+      <div class="range52-card" id="asset-52w-card" style="display:none;">
+        <div class="r52-head">
+          <span>Диапазон за 52 недели</span>
+          <span id="r52-pos-label">—</span>
+        </div>
+        <div class="r52-track">
+          <div class="r52-marker" id="r52-marker" style="left:50%;"></div>
+        </div>
+        <div class="r52-nums">
+          <span id="r52-low">—</span>
+          <span id="r52-high">—</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid" id="asset-metrics"></div>
+
+      <div class="dossier-card" id="asset-dossier-card" style="display:none;">
+        <h2 class="dossier-title">О компании</h2>
+        <p class="dossier-text" id="asset-dossier-text"></p>
+      </div>
+
+      <h2 class="section-heading" id="asset-news-heading">Новости компании</h2>
+      <div class="cards" id="asset-news-list"></div>
+      <p class="disclaimer">Данные носят информационный характер и не являются финансовой рекомендацией.</p>
     </section>
   </div>
 
@@ -1020,19 +1219,18 @@
       } catch (_) {}
     }
 
-    function haptic() {
+    function haptic(type) {
       try {
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+        if (!tg || !tg.HapticFeedback) return;
+        if (type === "light") tg.HapticFeedback.impactOccurred("light");
+        else tg.HapticFeedback.selectionChanged();
       } catch (_) {}
     }
 
     function openExternal(url, event) {
       if (event) event.preventDefault();
-      if (tg && tg.openLink) {
-        tg.openLink(url);
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
+      if (tg && tg.openLink) tg.openLink(url);
+      else window.open(url, "_blank", "noopener,noreferrer");
     }
 
     function escapeHtml(str) {
@@ -1060,9 +1258,10 @@
     }
 
     function formatPrice(price, currency) {
-      if (price === null || price === undefined) return "—";
-      const decimals = price < 2 ? 3 : 2;
-      const formatted = Number(price).toFixed(decimals);
+      if (price === null || price === undefined || Number.isNaN(Number(price))) return "—";
+      const val = Number(price);
+      const decimals = val < 2 ? 3 : 2;
+      const formatted = val.toFixed(decimals);
       if (currency === "$") return `$${formatted}`;
       if (currency === "€") return `€${formatted}`;
       if (currency === "kr") return `${formatted} kr`;
@@ -1070,11 +1269,16 @@
     }
 
     function formatPct(pct) {
-      if (pct === null || pct === undefined) return { text: "—", cls: "flat" };
+      if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return { text: "—", cls: "flat" };
       const num = Number(pct);
       const sign = num > 0 ? "+" : "";
       const cls = num > 0.05 ? "up" : (num < -0.05 ? "down" : "flat");
       return { text: `${sign}${num.toFixed(2)}%`, cls };
+    }
+
+    function formatDateShort(ts) {
+      const d = new Date(ts * 1000);
+      return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
     }
 
     function formatRelativeTime(ts) {
@@ -1086,8 +1290,7 @@
       if (hours < 24) return `${hours} ч назад`;
       if (days === 1) return "вчера";
       if (days < 7) return `${days} дн назад`;
-      const d = new Date(ts * 1000);
-      return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+      return formatDateShort(ts);
     }
 
     function buildSparklineSvg(points, changePct) {
@@ -1116,25 +1319,278 @@
     const state = {
       data: null,
       tab: "briefing",
+      prevTab: "portfolio",
       group: "Все",
       tone: null,
-      ticker: null,
+      selectedTicker: null,
+      chartRange: "1M",
       quoteMap: {},
     };
 
+    function syncTelegramBackButton() {
+      try {
+        if (!tg || !tg.BackButton) return;
+        if (state.tab === "asset") tg.BackButton.show();
+        else tg.BackButton.hide();
+      } catch (_) {}
+    }
+
     function switchTab(tabName) {
+      if (tabName !== "asset") {
+        state.selectedTicker = null;
+      }
       state.tab = tabName;
       document.querySelectorAll(".tab-panel").forEach((el) => {
         el.classList.toggle("active", el.id === `tab-${tabName}`);
       });
       document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        const activeTab = tabName === "asset" ? state.prevTab : tabName;
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === activeTab);
       });
+      renderTickerStrip();
+      syncTelegramBackButton();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function openAssetDetail(ticker) {
+      const asset = state.quoteMap[ticker];
+      if (!asset) return;
+      if (state.tab !== "asset") state.prevTab = state.tab;
+      state.selectedTicker = ticker;
+      state.chartRange = "1M";
+      renderAssetDetail(asset);
+      switchTab("asset");
+    }
+
+    function closeAssetDetail() {
+      haptic();
+      switchTab(state.prevTab || "portfolio");
+    }
+
+    function sliceHistory(history, rangeKey) {
+      if (!history || !history.length) return [];
+      const counts = { "1W": 6, "1M": 22, "3M": history.length };
+      const take = counts[rangeKey] || 22;
+      return history.slice(-Math.min(take, history.length));
+    }
+
+    function rangeLabelRu(rangeKey) {
+      if (rangeKey === "1W") return "за неделю";
+      if (rangeKey === "1M") return "за месяц";
+      return "за 3 месяца";
+    }
+
+    function renderInteractiveChart(asset) {
+      const stage = document.getElementById("asset-chart-stage");
+      const pts = sliceHistory(asset.history || [], state.chartRange);
+
+      const bigPriceEl = document.getElementById("asset-big-price");
+      const deltaEl = document.getElementById("asset-price-delta");
+      const hintEl = document.getElementById("asset-date-hint");
+
+      const currentPrice = asset.price;
+      let periodPct = asset.change_pct;
+      if (pts.length >= 2 && pts[0][1]) {
+        const lastVal = currentPrice !== null && currentPrice !== undefined ? currentPrice : pts[pts.length - 1][1];
+        periodPct = ((lastVal - pts[0][1]) / pts[0][1]) * 100;
+      }
+
+      const defaultPriceText = formatPrice(currentPrice, asset.currency);
+      const defaultPctObj = formatPct(periodPct);
+
+      function showDefaultPrice() {
+        bigPriceEl.textContent = defaultPriceText;
+        deltaEl.textContent = `${defaultPctObj.text} ${rangeLabelRu(state.chartRange)}`;
+        deltaEl.className = `price-delta ${defaultPctObj.cls}`;
+        hintEl.textContent = pts.length >= 2
+          ? `${formatDateShort(pts[0][0])} — ${formatDateShort(pts[pts.length - 1][0])} · проведи по графику`
+          : "Нет достаточных данных за этот период";
+      }
+
+      showDefaultPrice();
+
+      // Обновляем 4 метрики под графиком
+      const prices = pts.map((p) => p[1]);
+      const pMin = prices.length ? Math.min(...prices) : null;
+      const pMax = prices.length ? Math.max(...prices) : null;
+      const dayPctObj = formatPct(asset.change_pct);
+      const totalNews = (asset.news_count || 0) + (asset.noise_count || 0);
+
+      document.getElementById("asset-metrics").innerHTML = `
+        <div class="metric-box">
+          <div class="metric-label">Мин (${state.chartRange === "1W" ? "1Н" : state.chartRange === "1M" ? "1М" : "3М"})</div>
+          <div class="metric-val">${escapeHtml(formatPrice(pMin, asset.currency))}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Макс (${state.chartRange === "1W" ? "1Н" : state.chartRange === "1M" ? "1М" : "3М"})</div>
+          <div class="metric-val">${escapeHtml(formatPrice(pMax, asset.currency))}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">За последний день</div>
+          <div class="metric-val ${dayPctObj.cls === "up" ? "tp-pct up" : (dayPctObj.cls === "down" ? "tp-pct down" : "")}">${escapeHtml(dayPctObj.text)}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">В ленте сейчас</div>
+          <div class="metric-val" style="color:var(--gold-bright);">${totalNews} ${totalNews === 1 ? "новость" : (totalNews >= 2 && totalNews <= 4 ? "новости" : "новостей")}</div>
+        </div>
+      `;
+
+      if (pts.length < 2) {
+        stage.innerHTML = `<div class="empty-state" style="padding:56px 12px;">График временно недоступен</div>`;
+        return;
+      }
+
+      const W = 320, H = 175, padTop = 14, padBottom = 14, padX = 4;
+      const minVal = Math.min(...prices);
+      const maxVal = Math.max(...prices);
+      const span = maxVal - minVal || 1;
+      const plotW = W - padX * 2;
+      const plotH = H - padTop - padBottom;
+
+      const coords = pts.map((pt, i) => {
+        const x = padX + (i / (pts.length - 1)) * plotW;
+        const y = padTop + plotH - ((pt[1] - minVal) / span) * plotH;
+        return { x, y, ts: pt[0], price: pt[1] };
+      });
+
+      const isUp = (periodPct || 0) >= 0;
+      const strokeColor = isUp ? "#34d399" : "#f87171";
+      const gradId = `grad-${asset.ticker}-${state.chartRange}`;
+      const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)},${(H - padBottom).toFixed(1)} L${coords[0].x.toFixed(1)},${(H - padBottom).toFixed(1)} Z`;
+      const baseLineY = coords[0].y.toFixed(1);
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" id="detail-svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${baseLineY}" x2="${W - padX}" y2="${baseLineY}" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 4" />
+          <path d="${areaD}" fill="url(#${gradId})" />
+          <path d="${lineD}" fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <line id="scrub-line" x1="0" y1="${padTop}" x2="0" y2="${H - padBottom}" stroke="rgba(214,184,124,0.65)" stroke-width="1.2" stroke-dasharray="2 3" style="display:none;" />
+          <circle id="scrub-dot" cx="0" cy="0" r="4.5" fill="${strokeColor}" stroke="#07080b" stroke-width="2" style="display:none;" />
+          <circle id="end-dot" cx="${coords[coords.length - 1].x.toFixed(1)}" cy="${coords[coords.length - 1].y.toFixed(1)}" r="3.5" fill="${strokeColor}" />
+        </svg>
+      `;
+
+      const scrubLine = document.getElementById("scrub-line");
+      const scrubDot = document.getElementById("scrub-dot");
+      const endDot = document.getElementById("end-dot");
+      let lastIdx = -1;
+
+      function scrubAtClientX(clientX) {
+        const rect = stage.getBoundingClientRect();
+        const rel = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const idx = Math.round(rel * (coords.length - 1));
+        const pt = coords[idx];
+        if (!pt) return;
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          haptic();
+        }
+        scrubLine.setAttribute("x1", pt.x.toFixed(1));
+        scrubLine.setAttribute("x2", pt.x.toFixed(1));
+        scrubLine.style.display = "block";
+        scrubDot.setAttribute("cx", pt.x.toFixed(1));
+        scrubDot.setAttribute("cy", pt.y.toFixed(1));
+        scrubDot.style.display = "block";
+        endDot.style.display = "none";
+
+        const diffPct = pts[0][1] ? ((pt.price - pts[0][1]) / pts[0][1]) * 100 : 0;
+        const pObj = formatPct(diffPct);
+        bigPriceEl.textContent = formatPrice(pt.price, asset.currency);
+        deltaEl.textContent = `${pObj.text} от старта`;
+        deltaEl.className = `price-delta ${pObj.cls}`;
+        hintEl.textContent = `Цена на ${formatDateShort(pt.ts)}`;
+      }
+
+      function clearScrub() {
+        lastIdx = -1;
+        scrubLine.style.display = "none";
+        scrubDot.style.display = "none";
+        endDot.style.display = "block";
+        showDefaultPrice();
+      }
+
+      stage.onpointerdown = (e) => { scrubAtClientX(e.clientX); };
+      stage.onpointermove = (e) => { if (e.buttons > 0 || e.pointerType === "touch") scrubAtClientX(e.clientX); };
+      stage.onpointerup = clearScrub;
+      stage.onpointercancel = clearScrub;
+      stage.onpointerleave = clearScrub;
+    }
+
+    function renderAssetDetail(asset) {
+      const mono = asset.ticker.length <= 4 ? asset.ticker : asset.ticker.slice(0, 4);
+      const monoEl = document.getElementById("asset-monogram");
+      monoEl.textContent = mono;
+      monoEl.className = `monogram lg ${sectorClass(asset.group)}`;
+
+      document.getElementById("asset-name").textContent = asset.name;
+      document.getElementById("asset-sector-note").textContent = `${asset.sector_note || asset.group}`;
+      document.getElementById("asset-exch").textContent = `${asset.exchange || asset.ticker} · ${asset.currency}`;
+
+      // 52-week bar
+      const r52Card = document.getElementById("asset-52w-card");
+      if (asset.low_52w !== null && asset.high_52w !== null && asset.price !== null && asset.high_52w > asset.low_52w) {
+        const pos = Math.max(0, Math.min(100, ((asset.price - asset.low_52w) / (asset.high_52w - asset.low_52w)) * 100));
+        r52Card.style.display = "block";
+        document.getElementById("r52-low").textContent = `Мин ${formatPrice(asset.low_52w, asset.currency)}`;
+        document.getElementById("r52-high").textContent = `Макс ${formatPrice(asset.high_52w, asset.currency)}`;
+        document.getElementById("r52-marker").style.left = `${pos.toFixed(1)}%`;
+        const posLabel = pos <= 20
+          ? "у годового минимума"
+          : (pos >= 80 ? "у годового максимума" : `уровень ${Math.round(pos)}%`);
+        document.getElementById("r52-pos-label").textContent = posLabel;
+      } else {
+        r52Card.style.display = "none";
+      }
+
+      // Dossier
+      const dossierCard = document.getElementById("asset-dossier-card");
+      if (asset.profile) {
+        dossierCard.style.display = "block";
+        document.getElementById("asset-dossier-text").textContent = asset.profile;
+      } else {
+        dossierCard.style.display = "none";
+      }
+
+      // Range tabs sync
+      document.querySelectorAll(".range-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-range") === state.chartRange);
+        btn.onclick = () => {
+          haptic();
+          state.chartRange = btn.getAttribute("data-range");
+          document.querySelectorAll(".range-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-range") === state.chartRange);
+          });
+          renderInteractiveChart(asset);
+        };
+      });
+
+      renderInteractiveChart(asset);
+
+      // Dedicated news list for THIS company only
+      const companyNews = (state.data.important || [])
+        .concat(state.data.noise || [])
+        .filter((item) => item.ticker === asset.ticker)
+        .sort((a, b) => (b.published_ts || 0) - (a.published_ts || 0));
+
+      document.getElementById("asset-news-heading").textContent = `Новости ${asset.name} (${companyNews.length})`;
+      const listEl = document.getElementById("asset-news-list");
+      if (!companyNews.length) {
+        listEl.innerHTML = `<div class="empty-state">За последние дни по <b>${escapeHtml(asset.name)}</b> значимых новостей не выходило. Как только появится новое событие — оно сразу окажется здесь.</div>`;
+      } else {
+        listEl.innerHTML = companyNews.map((item) => buildCardHtml(item, true)).join("");
+        bindExternalLinks(listEl);
+      }
+    }
+
     function renderTickerStrip() {
-      const portfolio = state.data.portfolio || [];
+      const portfolio = state.data ? (state.data.portfolio || []) : [];
       const container = document.getElementById("ticker-strip");
       if (!portfolio.length) {
         container.style.display = "none";
@@ -1143,7 +1599,7 @@
       container.innerHTML = portfolio
         .map((asset) => {
           const pct = formatPct(asset.change_pct);
-          const active = state.ticker === asset.ticker ? "active" : "";
+          const active = state.tab === "asset" && state.selectedTicker === asset.ticker ? "active" : "";
           const hasAnyNews = (asset.news_count || 0) + (asset.noise_count || 0) > 0;
           const newsDot = hasAnyNews ? `<span class="tp-news-dot"></span>` : "";
           return `
@@ -1163,16 +1619,13 @@
 
       container.querySelectorAll(".ticker-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
-          haptic();
+          haptic("light");
           const t = btn.getAttribute("data-ticker");
-          state.ticker = state.ticker === t ? null : t;
-          state.group = "Все";
-          state.tone = null;
-          if (state.tab !== "briefing") switchTab("briefing");
-          renderTickerStrip();
-          syncToneButtons();
-          renderChips();
-          renderImportantCards();
+          if (state.tab === "asset" && state.selectedTicker === t) {
+            closeAssetDetail();
+          } else {
+            openAssetDetail(t);
+          }
         });
       });
     }
@@ -1229,10 +1682,8 @@
         el.addEventListener("click", () => {
           haptic();
           const targetId = el.getAttribute("data-jump");
-          state.ticker = null;
           state.group = "Все";
           state.tone = null;
-          renderTickerStrip();
           syncToneButtons();
           renderChips();
           renderImportantCards();
@@ -1261,11 +1712,6 @@
       if (!groups.includes(state.group)) state.group = "Все";
 
       const container = document.getElementById("group-chips");
-      if (state.ticker) {
-        container.style.display = "none";
-        return;
-      }
-      container.style.display = "flex";
       container.innerHTML = groups
         .map((g) => {
           const count = g === "Все" ? list.length : list.filter((i) => i.group === g).length;
@@ -1283,7 +1729,7 @@
       });
     }
 
-    function buildCardHtml(item) {
+    function buildCardHtml(item, insideDetail = false) {
       const t = normalizeTone(item.tone);
       const q = state.quoteMap[item.ticker];
       const pct = q ? formatPct(q.change_pct) : null;
@@ -1295,12 +1741,10 @@
       return `
         <article class="card" id="card-${escapeHtml(item.id)}">
           <div class="card-head">
-            <div class="card-left">
+            <div class="card-left" ${insideDetail ? "" : `data-open-company="${escapeHtml(item.ticker)}"`}>
               <div class="monogram ${sectorClass(item.group)}">${escapeHtml(monoText)}</div>
               <div class="card-id">
-                <div class="company-row">
-                  <span class="company-name">${escapeHtml(item.company)}</span>
-                </div>
+                <div class="company-name">${escapeHtml(item.company)}</div>
                 <div class="quote-inline">
                   <span>${escapeHtml(item.ticker)}</span>
                   ${priceText ? `<span>·</span><span>${escapeHtml(priceText)}</span><span class="tp-pct ${pct.cls}">${escapeHtml(pct.text)}</span>` : ""}
@@ -1326,49 +1770,26 @@
       root.querySelectorAll(".source-link").forEach((link) => {
         link.addEventListener("click", (e) => openExternal(link.getAttribute("data-url"), e));
       });
+      root.querySelectorAll("[data-open-company]").forEach((el) => {
+        el.addEventListener("click", () => {
+          haptic("light");
+          openAssetDetail(el.getAttribute("data-open-company"));
+        });
+      });
     }
 
     function renderImportantCards() {
-      const banner = document.getElementById("ticker-filter-banner");
       let list = state.data.important || [];
-
-      if (state.ticker) {
-        const asset = state.quoteMap[state.ticker];
-        const label = asset ? `${asset.name} (${asset.ticker})` : state.ticker;
-        banner.style.display = "block";
-        banner.innerHTML = `
-          <div class="filter-banner">
-            <span>Показаны новости: <b>${escapeHtml(label)}</b></span>
-            <button class="filter-clear" id="clear-ticker-btn" type="button">Сбросить</button>
-          </div>
-        `;
-        document.getElementById("clear-ticker-btn").addEventListener("click", () => {
-          haptic();
-          state.ticker = null;
-          renderTickerStrip();
-          renderChips();
-          renderImportantCards();
-        });
-        // При фильтре по компании показываем и её важные, и её фоновые новости
-        list = list.concat(state.data.noise || []).filter((i) => i.ticker === state.ticker);
-      } else {
-        banner.style.display = "none";
-        if (state.group !== "Все") list = list.filter((i) => i.group === state.group);
-      }
-
-      if (state.tone) {
-        list = list.filter((i) => normalizeTone(i.tone).key === state.tone);
-      }
+      if (state.group !== "Все") list = list.filter((i) => i.group === state.group);
+      if (state.tone) list = list.filter((i) => normalizeTone(i.tone).key === state.tone);
 
       const container = document.getElementById("important-cards");
       if (!list.length) {
-        container.innerHTML = state.ticker
-          ? `<div class="empty-state">По компании <b>${escapeHtml(state.ticker)}</b> за последние дни значимых новостей не выходило.</div>`
-          : `<div class="empty-state">По выбранному фильтру пока нет новостей.</div>`;
+        container.innerHTML = `<div class="empty-state">По выбранному фильтру пока нет новостей.</div>`;
         return;
       }
 
-      container.innerHTML = list.map(buildCardHtml).join("");
+      container.innerHTML = list.map((item) => buildCardHtml(item, false)).join("");
       bindExternalLinks(container);
     }
 
@@ -1380,7 +1801,7 @@
         container.innerHTML = `<div class="empty-state">Сейчас фоновых заметок нет — все новости в выпуске касаются реальных событий компаний.</div>`;
         return;
       }
-      container.innerHTML = list.map(buildCardHtml).join("");
+      container.innerHTML = list.map((item) => buildCardHtml(item, false)).join("");
       bindExternalLinks(container);
     }
 
@@ -1458,20 +1879,25 @@
 
       container.querySelectorAll(".asset-row").forEach((row) => {
         row.addEventListener("click", () => {
-          haptic();
-          state.ticker = row.getAttribute("data-open-ticker");
-          state.group = "Все";
-          state.tone = null;
-          switchTab("briefing");
-          renderTickerStrip();
-          syncToneButtons();
-          renderChips();
-          renderImportantCards();
+          haptic("light");
+          openAssetDetail(row.getAttribute("data-open-ticker"));
         });
       });
     }
 
     async function init() {
+      document.getElementById("asset-back-btn").addEventListener("click", closeAssetDetail);
+      document.getElementById("brand-home").addEventListener("click", () => {
+        haptic();
+        switchTab("briefing");
+      });
+
+      try {
+        if (tg && tg.BackButton) {
+          tg.BackButton.onClick(closeAssetDetail);
+        }
+      } catch (_) {}
+
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           haptic();

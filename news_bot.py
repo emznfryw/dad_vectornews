@@ -91,37 +91,81 @@ def get_edition_info():
     return date_str, time_str, edition
 
 
+EXCHANGE_LABELS = {
+    "NasdaqGS": "Nasdaq",
+    "NasdaqGM": "Nasdaq",
+    "NasdaqCM": "Nasdaq",
+    "NMS": "Nasdaq",
+    "NYSE": "NYSE",
+    "NYQ": "NYSE",
+    "ASE": "NYSE American",
+    "NYSE American": "NYSE American",
+    "Stockholm": "Nasdaq Stockholm",
+    "STO": "Nasdaq Stockholm",
+    "Frankfurt": "Frankfurt",
+    "FRA": "Frankfurt",
+}
+
+
 def fetch_quote(company):
-    """Забираем актуальную цену, изменение за день (%) и 5-дневный спарклайн через Yahoo Finance."""
+    """Забираем цену, дневной %, 3-месячную историю и 52-недельный диапазон через Yahoo Finance."""
     symbol = company.get("quote_symbol") or company["ticker"]
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=5d"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=3mo"
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(request, timeout=10) as response:
+        with urllib.request.urlopen(request, timeout=12) as response:
             data = json.loads(response.read().decode("utf-8"))
         result = data["chart"]["result"][0]
         meta = result["meta"]
-        closes = [c for c in result["indicators"]["quote"][0].get("close", []) if c is not None]
+        timestamps = result.get("timestamp") or []
+        raw_closes = result["indicators"]["quote"][0].get("close") or []
+
+        history = []
+        for ts, close in zip(timestamps, raw_closes):
+            if close is not None:
+                history.append([int(ts), round(float(close), 4)])
+
         price = meta.get("regularMarketPrice")
-        if price is None and closes:
-            price = closes[-1]
-        prev_close = closes[-2] if len(closes) >= 2 else meta.get("chartPreviousClose")
+        if price is None and history:
+            price = history[-1][1]
+
+        prev_close = history[-2][1] if len(history) >= 2 else meta.get("chartPreviousClose")
         change_pct = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
-        sparkline = [round(c, 4) for c in closes]
-        if price is not None and (not sparkline or abs(sparkline[-1] - price) > 1e-6):
-            sparkline.append(round(price, 4))
+
+        # Если текущая внутридневная цена отличается от последней точки — обновим хвост графика
+        if price is not None:
+            rounded_price = round(float(price), 4)
+            now_ts = int(time.time())
+            if history and abs(now_ts - history[-1][0]) < 43200:
+                history[-1][1] = rounded_price
+            elif history:
+                history.append([now_ts, rounded_price])
+
+        sparkline = [pt[1] for pt in history[-6:]]
+        raw_exchange = meta.get("fullExchangeName") or meta.get("exchangeName") or ""
+        exchange = EXCHANGE_LABELS.get(raw_exchange, raw_exchange)
+
+        low_52w = meta.get("fiftyTwoWeekLow")
+        high_52w = meta.get("fiftyTwoWeekHigh")
+
         return {
             "price": round(float(price), 4) if price is not None else None,
             "change_pct": round(float(change_pct), 2),
-            "sparkline": sparkline[-6:],
-            "market_state": meta.get("marketState", ""),
+            "sparkline": sparkline,
+            "history": history,
+            "low_52w": round(float(low_52w), 4) if low_52w is not None else None,
+            "high_52w": round(float(high_52w), 4) if high_52w is not None else None,
+            "exchange": exchange,
         }
     except Exception:
         return {
             "price": None,
             "change_pct": None,
             "sparkline": [],
-            "market_state": "",
+            "history": [],
+            "low_52w": None,
+            "high_52w": None,
+            "exchange": "",
         }
 
 
@@ -253,10 +297,15 @@ def save_webapp_data(
                 "name": company["name"],
                 "group": company["group"],
                 "sector_note": company.get("sector_note", ""),
+                "profile": company.get("profile", ""),
                 "currency": company.get("currency", "$"),
+                "exchange": q.get("exchange", ""),
                 "price": q.get("price"),
                 "change_pct": q.get("change_pct"),
+                "low_52w": q.get("low_52w"),
+                "high_52w": q.get("high_52w"),
                 "sparkline": q.get("sparkline", []),
+                "history": q.get("history", []),
                 "news_count": news_count_by_ticker.get(ticker, 0),
                 "noise_count": noise_count_by_ticker.get(ticker, 0),
             }
@@ -451,7 +500,62 @@ def format_tone_dot(tone_raw):
     return "⚪"
 
 
+def refresh_quotes_only():
+    """Быстро обновляем только котировки, 3-месячные графики и досье в docs/data.json (0 запросов к ИИ)."""
+    if not os.path.exists(WEBAPP_DATA_FILE):
+        print("Файл docs/data.json пока не создан — запусти сначала python3 news_bot.py --test")
+        return
+    with open(WEBAPP_DATA_FILE, encoding="utf-8") as file:
+        data = json.load(file)
+
+    quotes = fetch_all_quotes()
+    news_counts = {}
+    noise_counts = {}
+    for card in data.get("important", []):
+        news_counts[card["ticker"]] = news_counts.get(card["ticker"], 0) + 1
+    for card in data.get("noise", []):
+        noise_counts[card["ticker"]] = noise_counts.get(card["ticker"], 0) + 1
+
+    portfolio = []
+    for company in COMPANIES:
+        ticker = company["ticker"]
+        q = quotes.get(ticker, {})
+        portfolio.append(
+            {
+                "ticker": ticker,
+                "name": company["name"],
+                "group": company["group"],
+                "sector_note": company.get("sector_note", ""),
+                "profile": company.get("profile", ""),
+                "currency": company.get("currency", "$"),
+                "exchange": q.get("exchange", ""),
+                "price": q.get("price"),
+                "change_pct": q.get("change_pct"),
+                "low_52w": q.get("low_52w"),
+                "high_52w": q.get("high_52w"),
+                "sparkline": q.get("sparkline", []),
+                "history": q.get("history", []),
+                "news_count": news_counts.get(ticker, 0),
+                "noise_count": noise_counts.get(ticker, 0),
+            }
+        )
+
+    date_str, time_str, _ = get_edition_info()
+    data["date"] = date_str
+    data["time"] = time_str
+    data["updated_ts"] = int(time.time())
+    data["portfolio"] = portfolio
+
+    with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+    print(f"Готово! Обновил 3-месячные графики и досье для 14 компаний в {WEBAPP_DATA_FILE}.")
+
+
 def main():
+    if "--refresh-quotes" in sys.argv:
+        refresh_quotes_only()
+        return
+
     test_mode = "--test" in sys.argv
     force_mode = "--force" in sys.argv
 
