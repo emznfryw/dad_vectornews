@@ -91,15 +91,75 @@ def get_edition_info():
     return date_str, time_str, edition
 
 
-def save_webapp_data(date_str, time_str, edition, top_items, important_flat, noise_entries):
-    """Сохраняем структурированную сводку в docs/data.json для Telegram Mini App."""
+def fetch_quote(company):
+    """Забираем актуальную цену, изменение за день (%) и 5-дневный спарклайн через Yahoo Finance."""
+    symbol = company.get("quote_symbol") or company["ticker"]
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=5d"
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        result = data["chart"]["result"][0]
+        meta = result["meta"]
+        closes = [c for c in result["indicators"]["quote"][0].get("close", []) if c is not None]
+        price = meta.get("regularMarketPrice")
+        if price is None and closes:
+            price = closes[-1]
+        prev_close = closes[-2] if len(closes) >= 2 else meta.get("chartPreviousClose")
+        change_pct = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
+        sparkline = [round(c, 4) for c in closes]
+        if price is not None and (not sparkline or abs(sparkline[-1] - price) > 1e-6):
+            sparkline.append(round(price, 4))
+        return {
+            "price": round(float(price), 4) if price is not None else None,
+            "change_pct": round(float(change_pct), 2),
+            "sparkline": sparkline[-6:],
+            "market_state": meta.get("marketState", ""),
+        }
+    except Exception:
+        return {
+            "price": None,
+            "change_pct": None,
+            "sparkline": [],
+            "market_state": "",
+        }
+
+
+def fetch_all_quotes():
+    """Собираем котировки по всем 14 бумагам портфеля."""
+    quotes = {}
+    print("Обновляю котировки по 14 компаниям...")
+    for company in COMPANIES:
+        q = fetch_quote(company)
+        quotes[company["ticker"]] = q
+        if q["price"] is not None:
+            print(f"  {company['ticker']:7}: {q['price']} {company['currency']} ({q['change_pct']:+.2f}%)")
+        else:
+            print(f"  {company['ticker']:7}: котировка временно недоступна")
+        time.sleep(0.15)
+    return quotes
+
+
+def save_webapp_data(
+    date_str,
+    time_str,
+    edition,
+    top_items,
+    important_flat,
+    noise_entries,
+    quotes,
+    merge_history=True,
+):
+    """Сохраняем структурированную сводку, котировки и портфель в docs/data.json для Mini App."""
     os.makedirs(os.path.dirname(WEBAPP_DATA_FILE), exist_ok=True)
+    now_ts = int(time.time())
 
     def to_card(idx, picked, ai_data, is_noise):
         company = picked["company"]
         item = picked["item"]
         return {
-            "id": f"n{idx}",
+            "id": f"n{now_ts}_{idx}",
+            "news_key": picked["news_id"],
             "company": company["name"],
             "ticker": company["ticker"],
             "currency": company.get("currency", ""),
@@ -110,26 +170,58 @@ def save_webapp_data(date_str, time_str, edition, top_items, important_flat, noi
             "summary": (ai_data.get("summary") if ai_data else item["title"]),
             "source": item.get("source") or "Источник",
             "link": item["link"],
+            "published_ts": int(item.get("timestamp") or now_ts),
+            "edition_date": date_str,
         }
 
-    important_cards = []
+    new_important = []
     id_by_news_key = {}
     for idx, (picked, ai_data) in enumerate(important_flat):
         card = to_card(idx, picked, ai_data, False)
-        important_cards.append(card)
+        new_important.append(card)
         id_by_news_key[picked["news_id"]] = card["id"]
 
-    noise_cards = [
+    new_noise = [
         to_card(1000 + idx, picked, ai_data, True)
         for idx, (picked, ai_data) in enumerate(noise_entries)
     ]
 
+    # В обычном режиме аккуратно сохраняем историю (последние 35 событий + 15 фона),
+    # чтобы при малом выпуске лента не пустела
+    prev_important = []
+    prev_noise = []
+    if merge_history and os.path.exists(WEBAPP_DATA_FILE):
+        try:
+            with open(WEBAPP_DATA_FILE, encoding="utf-8") as file:
+                prev_data = json.load(file)
+            prev_important = prev_data.get("important", [])
+            prev_noise = prev_data.get("noise", [])
+        except Exception:
+            pass
+
+    def merge_cards(fresh, old, limit):
+        seen_keys = set()
+        merged = []
+        for card in fresh + old:
+            key = card.get("news_key") or card.get("link") or card.get("summary")
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+            merged.append(card)
+        merged.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
+        return merged[:limit]
+
+    important_cards = merge_cards(new_important, prev_important, 35)
+    noise_cards = merge_cards(new_noise, prev_noise, 18)
+
     top_cards = []
     for picked, ai_data in top_items:
-        card_id = id_by_news_key.get(picked["news_id"], "n0")
+        card_id = id_by_news_key.get(picked["news_id"])
+        if not card_id and important_cards:
+            card_id = important_cards[0]["id"]
         top_cards.append(
             {
-                "id": card_id,
+                "id": card_id or "n0",
                 "company": picked["company"]["name"],
                 "ticker": picked["company"]["ticker"],
                 "tone": (ai_data.get("tone") if ai_data else "Нейтрально"),
@@ -141,13 +233,44 @@ def save_webapp_data(date_str, time_str, edition, top_items, important_flat, noi
             }
         )
 
+    # Полный список всех 14 активов для вкладки «Портфель»
+    news_count_by_ticker = {}
+    noise_count_by_ticker = {}
+    for card in important_cards:
+        t = card["ticker"]
+        news_count_by_ticker[t] = news_count_by_ticker.get(t, 0) + 1
+    for card in noise_cards:
+        t = card["ticker"]
+        noise_count_by_ticker[t] = noise_count_by_ticker.get(t, 0) + 1
+
+    portfolio = []
+    for company in COMPANIES:
+        ticker = company["ticker"]
+        q = quotes.get(ticker, {})
+        portfolio.append(
+            {
+                "ticker": ticker,
+                "name": company["name"],
+                "group": company["group"],
+                "sector_note": company.get("sector_note", ""),
+                "currency": company.get("currency", "$"),
+                "price": q.get("price"),
+                "change_pct": q.get("change_pct"),
+                "sparkline": q.get("sparkline", []),
+                "news_count": news_count_by_ticker.get(ticker, 0),
+                "noise_count": noise_count_by_ticker.get(ticker, 0),
+            }
+        )
+
     payload = {
         "date": date_str,
         "time": time_str,
         "edition": edition,
+        "updated_ts": now_ts,
         "top": top_cards,
         "important": important_cards,
         "noise": noise_cards,
+        "portfolio": portfolio,
     }
     with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(payload, file, ensure_ascii=False, indent=2)
@@ -442,16 +565,46 @@ def main():
         return
 
     date_str, time_str, edition = get_edition_info()
+    quotes = fetch_all_quotes()
 
-    # Выбираем до 3 самых важных событий дня для блока «Ключевое сегодня»
-    top_items = [pair for pair in important_flat if pair[1] and pair[1].get("is_top")]
-    if not top_items:
-        top_items = important_flat[:3]
-    else:
-        top_items = top_items[:3]
+    # Выбираем до 3 самых важных событий дня для блока «Ключевое сегодня» —
+    # стараемся брать из разных секторов, чтобы не было 3 новостей из одной отрасли
+    top_candidates = [pair for pair in important_flat if pair[1] and pair[1].get("is_top")]
+    if not top_candidates:
+        top_candidates = list(important_flat)
 
-    # Сохраняем полный выпуск для красивого Telegram Mini App
-    save_webapp_data(date_str, time_str, edition, top_items, important_flat, noise_entries)
+    top_items = []
+    used_groups = set()
+    used_ids = set()
+    for pair in top_candidates:
+        grp = pair[0]["company"]["group"]
+        nid = pair[0]["news_id"]
+        if grp not in used_groups:
+            top_items.append(pair)
+            used_groups.add(grp)
+            used_ids.add(nid)
+            if len(top_items) == 3:
+                break
+    if len(top_items) < 3:
+        for pair in top_candidates:
+            nid = pair[0]["news_id"]
+            if nid not in used_ids:
+                top_items.append(pair)
+                used_ids.add(nid)
+                if len(top_items) == 3:
+                    break
+
+    # Сохраняем полный выпуск + котировки + портфель для Telegram Mini App
+    save_webapp_data(
+        date_str,
+        time_str,
+        edition,
+        top_items,
+        important_flat,
+        noise_entries,
+        quotes,
+        merge_history=not test_mode,
+    )
 
     # Считаем баланс тональности для короткого анонса в чате
     pos_c = neu_c = risk_c = 0

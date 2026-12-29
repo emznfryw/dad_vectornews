@@ -7,26 +7,32 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #08090c;
-      --surface: #111319;
-      --surface-elevated: #171a22;
+      --bg: #07080b;
+      --surface: #101218;
+      --surface-2: #161922;
+      --glass: rgba(16, 18, 24, 0.84);
       --border: rgba(255, 255, 255, 0.07);
-      --border-gold: rgba(212, 180, 117, 0.28);
-      --gold: #d4b475;
-      --gold-soft: rgba(212, 180, 117, 0.12);
+      --border-soft: rgba(255, 255, 255, 0.045);
+      --border-gold: rgba(214, 184, 124, 0.34);
+      --gold: #d6b87c;
+      --gold-bright: #ebd29d;
+      --gold-soft: rgba(214, 184, 124, 0.11);
       --text: #f4f5f7;
-      --text-secondary: #98a0b0;
-      --text-muted: #5d6575;
+      --text-2: #9ba3b4;
+      --text-3: #636b7c;
       --pos: #34d399;
-      --pos-bg: rgba(52, 211, 153, 0.12);
+      --pos-bg: rgba(52, 211, 153, 0.11);
       --neu: #9ca3af;
-      --neu-bg: rgba(156, 163, 175, 0.12);
+      --neu-bg: rgba(156, 163, 175, 0.11);
       --risk: #f87171;
-      --risk-bg: rgba(248, 113, 113, 0.12);
-      --radius: 16px;
+      --risk-bg: rgba(248, 113, 113, 0.11);
+      --radius: 18px;
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
     }
 
     * {
@@ -39,16 +45,17 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     body {
       background-image:
-        radial-gradient(ellipse 85% 320px at 50% -60px, rgba(212, 180, 117, 0.11), transparent 70%),
-        radial-gradient(circle at 85% 18%, rgba(52, 211, 153, 0.04), transparent 40%);
-      padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+        radial-gradient(ellipse 95% 340px at 50% -90px, rgba(214, 184, 124, 0.13), transparent 72%),
+        radial-gradient(circle at 90% 25%, rgba(52, 211, 153, 0.045), transparent 42%);
+      padding: 14px 16px calc(94px + env(safe-area-inset-bottom, 0px));
     }
 
     .app {
@@ -56,70 +63,74 @@
       margin: 0 auto;
     }
 
-    /* Top brand bar */
+    /* ===== TOP BRAND BAR ===== */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
-    .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(212, 180, 117, 0.25), rgba(212, 180, 117, 0.05));
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(214, 184, 124, 0.24), rgba(214, 184, 124, 0.04));
       border: 1px solid var(--border-gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold);
-      font-size: 13px;
-      box-shadow: 0 0 20px rgba(212, 180, 117, 0.12);
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 4px 18px rgba(214, 184, 124, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
-    .brand-text {
+    .brand-copy {
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    .brand-name {
-      font-size: 13px;
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: var(--text);
     }
 
-    .brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.12em;
+    .brand-kicker {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
-      opacity: 0.9;
+      margin-top: 2px;
     }
 
-    .live-pill {
+    .time-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-secondary);
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
     }
 
-    .live-dot {
+    .pulse-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -127,32 +138,139 @@
       box-shadow: 0 0 8px var(--pos);
     }
 
-    /* Hero / Edition title */
-    .hero {
-      margin-bottom: 18px;
+    /* ===== LIVE WATCHLIST TICKER STRIP ===== */
+    .ticker-strip-wrap {
+      margin: 0 -16px 18px;
+      padding: 0 16px;
+      position: relative;
     }
 
-    .edition-title {
-      margin: 0 0 4px;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
+    .ticker-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+    }
+    .ticker-strip::-webkit-scrollbar { display: none; }
+
+    .ticker-pill {
+      appearance: none;
+      flex-shrink: 0;
+      min-width: 96px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .ticker-pill.active {
+      border-color: var(--border-gold);
+      background: linear-gradient(180deg, rgba(214, 184, 124, 0.17), rgba(214, 184, 124, 0.05));
+      box-shadow: 0 4px 16px rgba(214, 184, 124, 0.12);
+    }
+
+    .tp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tp-sym {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .tp-news-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold);
+    }
+
+    .tp-bottom {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tp-price {
+      font-size: 11px;
+      color: var(--text-2);
+    }
+
+    .tp-pct {
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tp-pct.up { color: var(--pos); }
+    .tp-pct.down { color: var(--risk); }
+    .tp-pct.flat { color: var(--neu); }
+
+    /* ===== EDITORIAL HEADER ===== */
+    .hero {
+      margin-bottom: 16px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .hero-title {
+      margin: 0 0 5px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
       color: var(--text);
     }
 
-    .edition-meta {
+    .hero-sub {
       margin: 0;
       font-size: 13px;
-      color: var(--text-secondary);
+      color: var(--text-2);
     }
 
-    /* Sentiment Pulse Card */
+    /* ===== SENTIMENT PULSE ===== */
     .pulse-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.012));
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 16px;
+    }
+
+    .pulse-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      font-weight: 600;
     }
 
     .pulse-bar {
@@ -160,184 +278,199 @@
       height: 5px;
       border-radius: 999px;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.06);
-      gap: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      gap: 3px;
       margin-bottom: 12px;
     }
 
     .pulse-seg {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.4s ease;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .pulse-seg.pos { background: var(--pos); }
     .pulse-seg.neu { background: var(--neu); }
     .pulse-seg.risk { background: var(--risk); }
 
-    .pulse-stats {
+    .pulse-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .stat-btn {
+    .stat-tile {
       appearance: none;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-soft);
+      background: rgba(8, 9, 12, 0.48);
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 9px 11px;
       text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
       color: inherit;
+      transition: all 0.18s ease;
     }
 
-    .stat-btn.active {
+    .stat-tile.active {
       border-color: var(--border-gold);
       background: var(--gold-soft);
     }
 
-    .stat-label {
+    .stat-name {
       display: flex;
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      color: var(--text-secondary);
-      margin-bottom: 3px;
+      color: var(--text-2);
+      margin-bottom: 4px;
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
     .dot.pos { background: var(--pos); }
     .dot.neu { background: var(--neu); }
     .dot.risk { background: var(--risk); }
 
-    .stat-value {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 18px;
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 19px;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       color: var(--text);
     }
 
-    /* Executive Brief (Top Highlights) */
+    /* ===== EXECUTIVE BRIEF ===== */
     .brief-card {
-      background: linear-gradient(160deg, rgba(212, 180, 117, 0.09) 0%, rgba(17, 19, 25, 0.96) 55%);
+      background: linear-gradient(155deg, rgba(214, 184, 124, 0.11) 0%, rgba(16, 18, 24, 0.96) 52%);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(235, 210, 157, 0.14);
     }
 
-    .section-eyebrow {
+    .brief-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .brief-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
       font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .brief-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 12px;
+      opacity: 0.85;
     }
 
     .brief-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .brief-item {
+    .brief-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: rgba(8, 9, 12, 0.55);
+      gap: 11px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(7, 8, 11, 0.56);
       border: 1px solid rgba(255, 255, 255, 0.05);
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: all 0.18s ease;
     }
 
-    .brief-item:active {
-      transform: scale(0.99);
+    .brief-row:active { transform: scale(0.99); }
+    .brief-row:hover { border-color: var(--border-gold); }
+
+    .brief-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      opacity: 0.85;
+      padding-top: 2px;
+      min-width: 18px;
     }
 
-    .brief-item:hover {
-      border-color: var(--border-gold);
+    .brief-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brief-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+
+    .brief-company {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .brief-ticker {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text);
-      white-space: nowrap;
-      margin-top: 1px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold);
     }
 
     .brief-text {
       font-size: 13.5px;
       line-height: 1.42;
-      color: var(--text);
-      flex: 1;
+      color: #d8dde8;
     }
 
-    /* Segmented toggle: Important vs Noise */
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
+    /* ===== ACTIVE FILTER BANNER ===== */
+    .filter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
       margin-bottom: 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      font-size: 12.5px;
+      color: var(--gold-bright);
     }
 
-    .mode-btn {
+    .filter-clear {
       appearance: none;
       border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 9px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--surface-elevated);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--text);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(212, 180, 117, 0.25);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
-    .mode-count {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      color: var(--gold);
-      margin-left: 4px;
-    }
-
-    /* Group filter chips */
+    /* ===== GROUP CHIPS ===== */
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 2px 0 14px;
+      padding: 2px 16px 14px;
       margin: 0 -16px;
-      padding-left: 16px;
-      padding-right: 16px;
       scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
@@ -346,25 +479,25 @@
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text-secondary);
+      color: var(--text-2);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       padding: 7px 13px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .chip.active {
       background: var(--gold);
       border-color: var(--gold);
-      color: #0b0c0f;
+      color: #090a0d;
       font-weight: 600;
     }
 
-    /* News Cards */
+    /* ===== NEWS CARDS ===== */
     .cards {
       display: flex;
       flex-direction: column;
@@ -372,8 +505,10 @@
     }
 
     .card {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008));
+      background-color: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       border-radius: var(--radius);
       padding: 15px 16px;
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -381,26 +516,58 @@
 
     .card.highlight {
       border-color: var(--gold);
-      box-shadow: 0 0 0 1px var(--gold), 0 0 28px rgba(212, 180, 117, 0.22);
+      box-shadow: 0 0 0 1px var(--gold), 0 0 30px rgba(214, 184, 124, 0.24);
     }
 
     .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 11px;
     }
 
-    .company-wrap {
+    .card-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
 
+    .monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .monogram.sec-aero { background: linear-gradient(145deg, #1b2436, #101521); color: #93c5fd; }
+    .monogram.sec-ai { background: linear-gradient(145deg, #271d36, #15101f); color: #c4b5fd; }
+    .monogram.sec-tech { background: linear-gradient(145deg, #182b2e, #0e191c); color: #67e8f9; }
+    .monogram.sec-bio { background: linear-gradient(145deg, #1a2d24, #0f1b15); color: #6ee7b7; }
+    .monogram.sec-bat { background: linear-gradient(145deg, #2f2618, #1a150d); color: var(--gold-bright); }
+
+    .card-id {
+      min-width: 0;
+    }
+
+    .company-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .company-name {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -408,27 +575,27 @@
       text-overflow: ellipsis;
     }
 
-    .ticker-badge {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+    .quote-inline {
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--gold);
-      border: 1px solid rgba(212, 180, 117, 0.18);
-      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-3);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .tone-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .tone-pill.pos { color: var(--pos); background: var(--pos-bg); }
     .tone-pill.neu { color: var(--neu); background: var(--neu-bg); }
@@ -437,22 +604,22 @@
     .card-summary {
       margin: 0 0 13px;
       font-size: 14px;
-      line-height: 1.55;
-      color: #dfe3eb;
+      line-height: 1.56;
+      color: #e2e6ef;
     }
 
     .card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 11px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
       gap: 10px;
     }
 
     .card-meta {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--text-3);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -467,34 +634,260 @@
       color: var(--gold);
       text-decoration: none;
       white-space: nowrap;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 8px;
-      background: rgba(212, 180, 117, 0.08);
-      transition: background 0.2s ease;
+      background: rgba(214, 184, 124, 0.08);
+      border: 1px solid rgba(214, 184, 124, 0.14);
     }
 
-    .source-link:hover {
-      background: rgba(212, 180, 117, 0.16);
+    /* ===== PORTFOLIO VIEW ===== */
+    .portfolio-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .ps-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .ps-label {
+      font-size: 10.5px;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .ps-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sector-block {
+      margin-bottom: 18px;
+    }
+
+    .sector-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 9px 2px;
+    }
+
+    .asset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .asset-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) 68px minmax(82px, auto);
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .asset-row:active { transform: scale(0.99); }
+    .asset-row:hover { border-color: var(--border-gold); }
+
+    .asset-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .asset-text {
+      min-width: 0;
+    }
+
+    .asset-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .asset-sub {
+      font-size: 11px;
+      color: var(--text-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .asset-news-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .asset-news-quiet {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      color: var(--text-3);
+    }
+
+    .spark-wrap {
+      width: 68px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .asset-quote {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .asset-price {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .asset-pct {
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .asset-pct.up { color: var(--pos); }
+    .asset-pct.down { color: var(--risk); }
+    .asset-pct.flat { color: var(--neu); }
+
+    /* ===== ABOUT / SCHEDULE CARD ON NOISE TAB ===== */
+    .info-card {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--gold-bright);
+      font-weight: 600;
     }
 
     .empty-state {
       text-align: center;
       padding: 36px 20px;
-      color: var(--text-secondary);
+      color: var(--text-2);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      font-size: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
     }
 
-    .footer {
-      margin-top: 26px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    .disclaimer {
+      margin-top: 22px;
       text-align: center;
       font-size: 11px;
       line-height: 1.5;
-      color: var(--text-muted);
+      color: var(--text-3);
+    }
+
+    /* ===== TAB PANELS ===== */
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== BOTTOM FROSTED GLASS TAB BAR ===== */
+    .tabbar-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0), rgba(7, 8, 11, 0.92) 32%);
+      pointer-events: none;
+    }
+
+    .tabbar {
+      max-width: 440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 5px;
+      border-radius: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      pointer-events: auto;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-family: inherit;
+      padding: 8px 6px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .tab-btn span {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-btn.active {
+      background: rgba(214, 184, 124, 0.14);
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(214, 184, 124, 0.25);
     }
   </style>
 </head>
@@ -502,71 +895,119 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">◆</div>
-        <div class="brand-text">
-          <span class="brand-name">VectorNews</span>
-          <span class="brand-sub">Private Briefing</span>
+        <div class="brand-emblem">V</div>
+        <div class="brand-copy">
+          <span class="brand-title">VectorNews</span>
+          <span class="brand-kicker">Private Briefing</span>
         </div>
       </div>
-      <div class="live-pill">
-        <span class="live-dot"></span>
+      <div class="time-badge">
+        <span class="pulse-dot"></span>
         <span id="updated-time">--:-- CET</span>
       </div>
     </header>
 
-    <section class="hero">
-      <h1 class="edition-title" id="edition-title">Загрузка сводки…</h1>
-      <p class="edition-meta" id="edition-meta">Синхронизация последних событий портфеля</p>
-    </section>
-
-    <section class="pulse-card" id="pulse-card" style="display:none;">
-      <div class="pulse-bar">
-        <div class="pulse-seg pos" id="bar-pos" style="width:0%"></div>
-        <div class="pulse-seg neu" id="bar-neu" style="width:0%"></div>
-        <div class="pulse-seg risk" id="bar-risk" style="width:0%"></div>
-      </div>
-      <div class="pulse-stats">
-        <button class="stat-btn" data-tone="pos" type="button">
-          <div class="stat-label"><span class="dot pos"></span>Позитив</div>
-          <div class="stat-value" id="stat-pos">0</div>
-        </button>
-        <button class="stat-btn" data-tone="neu" type="button">
-          <div class="stat-label"><span class="dot neu"></span>Нейтрально</div>
-          <div class="stat-value" id="stat-neu">0</div>
-        </button>
-        <button class="stat-btn" data-tone="risk" type="button">
-          <div class="stat-label"><span class="dot risk"></span>Риск</div>
-          <div class="stat-value" id="stat-risk">0</div>
-        </button>
-      </div>
-    </section>
-
-    <section class="brief-card" id="brief-card" style="display:none;">
-      <div class="section-eyebrow">
-        <span>Ключевое сегодня</span>
-        <span id="brief-count">TOP 3</span>
-      </div>
-      <div class="brief-list" id="brief-list"></div>
-    </section>
-
-    <div class="mode-switch" id="mode-switch" style="display:none;">
-      <button class="mode-btn active" data-mode="important" type="button">
-        События <span class="mode-count" id="count-important">0</span>
-      </button>
-      <button class="mode-btn" data-mode="noise" type="button">
-        Рыночный фон <span class="mode-count" id="count-noise">0</span>
-      </button>
+    <!-- Live Watchlist Strip -->
+    <div class="ticker-strip-wrap">
+      <div class="ticker-strip" id="ticker-strip"></div>
     </div>
 
-    <div class="chips" id="group-chips"></div>
+    <!-- TAB 1: BRIEFING -->
+    <section class="tab-panel active" id="tab-briefing">
+      <div class="hero">
+        <div class="hero-eyebrow" id="hero-date">СТОКГОЛЬМ · ЛИЧНЫЙ БРИФИНГ</div>
+        <h1 class="hero-title" id="edition-title">Загрузка сводки…</h1>
+        <p class="hero-sub" id="edition-sub">14 компаний под наблюдением · без повторов и лишнего шума</p>
+      </div>
 
-    <main class="cards" id="cards-list"></main>
+      <div class="pulse-card" id="pulse-card" style="display:none;">
+        <div class="pulse-header">
+          <span>Настроение выпуска</span>
+          <span id="pulse-total">0 событий</span>
+        </div>
+        <div class="pulse-bar">
+          <div class="pulse-seg pos" id="bar-pos" style="width:0%"></div>
+          <div class="pulse-seg neu" id="bar-neu" style="width:0%"></div>
+          <div class="pulse-seg risk" id="bar-risk" style="width:0%"></div>
+        </div>
+        <div class="pulse-grid">
+          <button class="stat-tile" data-tone="pos" type="button">
+            <div class="stat-name"><span class="dot pos"></span>Позитив</div>
+            <div class="stat-num" id="stat-pos">0</div>
+          </button>
+          <button class="stat-tile" data-tone="neu" type="button">
+            <div class="stat-name"><span class="dot neu"></span>Нейтрально</div>
+            <div class="stat-num" id="stat-neu">0</div>
+          </button>
+          <button class="stat-tile" data-tone="risk" type="button">
+            <div class="stat-name"><span class="dot risk"></span>Риск</div>
+            <div class="stat-num" id="stat-risk">0</div>
+          </button>
+        </div>
+      </div>
 
-    <footer class="footer">
-      VectorNews · Персональный аналитический брифинг (14 компаний)<br />
-      Сводки носят информационный характер и не являются финансовой рекомендацией.
-    </footer>
+      <div class="brief-card" id="brief-card" style="display:none;">
+        <div class="brief-head">
+          <span class="brief-title">Ключевое сегодня</span>
+          <span class="brief-tag" id="brief-tag">EXECUTIVE BRIEF</span>
+        </div>
+        <div class="brief-list" id="brief-list"></div>
+      </div>
+
+      <div id="ticker-filter-banner" style="display:none;"></div>
+      <div class="chips" id="group-chips"></div>
+      <div class="cards" id="important-cards"></div>
+      <p class="disclaimer">Сводки носят информационный характер и не являются финансовой рекомендацией.</p>
+    </section>
+
+    <!-- TAB 2: PORTFOLIO -->
+    <section class="tab-panel" id="tab-portfolio">
+      <div class="hero">
+        <div class="hero-eyebrow">14 КОМПАНИЙ · 5 СЕКТОРОВ</div>
+        <h1 class="hero-title">Портфель</h1>
+        <p class="hero-sub">Нажми на любую компанию, чтобы открыть её новости</p>
+      </div>
+
+      <div class="portfolio-summary" id="portfolio-summary"></div>
+      <div id="portfolio-sections"></div>
+      <p class="disclaimer">Котировки обновляются при каждом выпуске сводки (Yahoo Finance) и могут идти с задержкой биржи.</p>
+    </section>
+
+    <!-- TAB 3: MARKET NOISE & INFO -->
+    <section class="tab-panel" id="tab-noise">
+      <div class="hero">
+        <div class="hero-eyebrow">ВТОРОСТЕПЕННЫЙ СИГНАЛ</div>
+        <h1 class="hero-title">Рыночный фон</h1>
+        <p class="hero-sub">Котировочные заметки, мнения и короткие позиции — вынесены отдельно от важных событий</p>
+      </div>
+
+      <div class="cards" id="noise-cards"></div>
+
+      <div class="info-card">
+        <h3>Расписание брифингов</h3>
+        Сводки выходят 4 раза в день по времени Стокгольма: <b>09:30</b>, <b>12:00</b>, <b>15:00</b> и <b>20:30</b>.<br />
+        С <b>22:00 до 08:30</b> действует тихий ночной режим. Если новых событий нет, бот не беспокоит зря.
+      </div>
+    </section>
   </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tabbar-wrap">
+    <div class="tabbar">
+      <button class="tab-btn active" data-tab="briefing" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" /></svg>
+        <span>Брифинг</span>
+      </button>
+      <button class="tab-btn" data-tab="portfolio" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round" /><path d="M16 7h5v5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span>Портфель</span>
+      </button>
+      <button class="tab-btn" data-tab="noise" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span id="noise-tab-label">Фон</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
@@ -574,8 +1015,8 @@
       tg.ready();
       tg.expand();
       try {
-        tg.setHeaderColor("#08090c");
-        tg.setBackgroundColor("#08090c");
+        tg.setHeaderColor("#07080b");
+        tg.setBackgroundColor("#07080b");
       } catch (_) {}
     }
 
@@ -594,13 +1035,6 @@
       }
     }
 
-    function normalizeTone(tone) {
-      const low = (tone || "").toLowerCase();
-      if (low.includes("позитив")) return { key: "pos", label: "Позитив" };
-      if (low.includes("риск")) return { key: "risk", label: "Риск" };
-      return { key: "neu", label: "Нейтрально" };
-    }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -609,20 +1043,142 @@
         .replace(/"/g, "&quot;");
     }
 
+    function normalizeTone(tone) {
+      const low = (tone || "").toLowerCase();
+      if (low.includes("позитив")) return { key: "pos", label: "Позитив" };
+      if (low.includes("риск")) return { key: "risk", label: "Риск" };
+      return { key: "neu", label: "Нейтрально" };
+    }
+
+    function sectorClass(group) {
+      const g = (group || "").toLowerCase();
+      if (g.includes("авиац")) return "sec-aero";
+      if (g.includes("дрон") || g.includes("ии")) return "sec-ai";
+      if (g.includes("технолог")) return "sec-tech";
+      if (g.includes("биотех")) return "sec-bio";
+      return "sec-bat";
+    }
+
+    function formatPrice(price, currency) {
+      if (price === null || price === undefined) return "—";
+      const decimals = price < 2 ? 3 : 2;
+      const formatted = Number(price).toFixed(decimals);
+      if (currency === "$") return `$${formatted}`;
+      if (currency === "€") return `€${formatted}`;
+      if (currency === "kr") return `${formatted} kr`;
+      return `${formatted} ${currency || ""}`.trim();
+    }
+
+    function formatPct(pct) {
+      if (pct === null || pct === undefined) return { text: "—", cls: "flat" };
+      const num = Number(pct);
+      const sign = num > 0 ? "+" : "";
+      const cls = num > 0.05 ? "up" : (num < -0.05 ? "down" : "flat");
+      return { text: `${sign}${num.toFixed(2)}%`, cls };
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return "";
+      const diffSec = Math.max(0, Math.floor(Date.now() / 1000) - ts);
+      const hours = Math.floor(diffSec / 3600);
+      const days = Math.floor(hours / 24);
+      if (hours < 1) return "только что";
+      if (hours < 24) return `${hours} ч назад`;
+      if (days === 1) return "вчера";
+      if (days < 7) return `${days} дн назад`;
+      const d = new Date(ts * 1000);
+      return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+    }
+
+    function buildSparklineSvg(points, changePct) {
+      if (!points || points.length < 2) {
+        return `<svg width="68" height="28" viewBox="0 0 68 28"><line x1="2" y1="14" x2="66" y2="14" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="2 3"/></svg>`;
+      }
+      const min = Math.min(...points);
+      const max = Math.max(...points);
+      const span = max - min || 1;
+      const w = 64, h = 22, padX = 2, padY = 3;
+      const coords = points.map((val, i) => {
+        const x = padX + (i / (points.length - 1)) * w;
+        const y = padY + h - ((val - min) / span) * h;
+        return [x.toFixed(1), y.toFixed(1)];
+      });
+      const linePath = coords.map((p, i) => `${i === 0 ? "M" : "L"}${p[0]},${p[1]}`).join(" ");
+      const color = changePct > 0.05 ? "#34d399" : (changePct < -0.05 ? "#f87171" : "#9ca3af");
+      return `
+        <svg width="68" height="28" viewBox="0 0 68 28" aria-hidden="true">
+          <path d="${linePath}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="2.2" fill="${color}" />
+        </svg>
+      `;
+    }
+
     const state = {
       data: null,
-      mode: "important",
+      tab: "briefing",
       group: "Все",
       tone: null,
+      ticker: null,
+      quoteMap: {},
     };
 
-    function getActiveList() {
-      if (!state.data) return [];
-      return state.mode === "noise" ? (state.data.noise || []) : (state.data.important || []);
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll(".tab-panel").forEach((el) => {
+        el.classList.toggle("active", el.id === `tab-${tabName}`);
+      });
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTickerStrip() {
+      const portfolio = state.data.portfolio || [];
+      const container = document.getElementById("ticker-strip");
+      if (!portfolio.length) {
+        container.style.display = "none";
+        return;
+      }
+      container.innerHTML = portfolio
+        .map((asset) => {
+          const pct = formatPct(asset.change_pct);
+          const active = state.ticker === asset.ticker ? "active" : "";
+          const hasAnyNews = (asset.news_count || 0) + (asset.noise_count || 0) > 0;
+          const newsDot = hasAnyNews ? `<span class="tp-news-dot"></span>` : "";
+          return `
+            <button class="ticker-pill ${active}" data-ticker="${escapeHtml(asset.ticker)}" type="button">
+              <div class="tp-top">
+                <span class="tp-sym">${escapeHtml(asset.ticker)}</span>
+                ${newsDot}
+              </div>
+              <div class="tp-bottom">
+                <span class="tp-price">${escapeHtml(formatPrice(asset.price, asset.currency))}</span>
+                <span class="tp-pct ${pct.cls}">${escapeHtml(pct.text)}</span>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".ticker-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic();
+          const t = btn.getAttribute("data-ticker");
+          state.ticker = state.ticker === t ? null : t;
+          state.group = "Все";
+          state.tone = null;
+          if (state.tab !== "briefing") switchTab("briefing");
+          renderTickerStrip();
+          syncToneButtons();
+          renderChips();
+          renderImportantCards();
+        });
+      });
     }
 
     function renderPulse() {
-      const all = (state.data.important || []).concat(state.data.noise || []);
+      const all = state.data.important || [];
       let pos = 0, neu = 0, risk = 0;
       all.forEach((item) => {
         const k = normalizeTone(item.tone).key;
@@ -631,6 +1187,7 @@
         else neu++;
       });
       const total = Math.max(all.length, 1);
+      document.getElementById("pulse-total").textContent = `${all.length} событий`;
       document.getElementById("bar-pos").style.width = `${(pos / total) * 100}%`;
       document.getElementById("bar-neu").style.width = `${(neu / total) * 100}%`;
       document.getElementById("bar-risk").style.width = `${(risk / total) * 100}%`;
@@ -649,30 +1206,36 @@
         return;
       }
       card.style.display = "block";
-      document.getElementById("brief-count").textContent = `TOP ${top.length}`;
       list.innerHTML = top
-        .map((item) => {
+        .map((item, idx) => {
           const t = normalizeTone(item.tone);
           return `
-            <div class="brief-item" data-jump="${escapeHtml(item.id)}">
-              <span class="dot ${t.key}" style="margin-top:6px;flex-shrink:0;"></span>
-              <span class="brief-ticker">${escapeHtml(item.ticker)}</span>
-              <div class="brief-text">${escapeHtml(item.short_line || item.summary)}</div>
+            <div class="brief-row" data-jump="${escapeHtml(item.id)}">
+              <span class="brief-idx">0${idx + 1}</span>
+              <div class="brief-body">
+                <div class="brief-meta">
+                  <span class="dot ${t.key}"></span>
+                  <span class="brief-company">${escapeHtml(item.company)}</span>
+                  <span class="brief-ticker">${escapeHtml(item.ticker)}</span>
+                </div>
+                <div class="brief-text">${escapeHtml(item.short_line || item.summary)}</div>
+              </div>
             </div>
           `;
         })
         .join("");
 
-      list.querySelectorAll(".brief-item").forEach((el) => {
+      list.querySelectorAll(".brief-row").forEach((el) => {
         el.addEventListener("click", () => {
           haptic();
           const targetId = el.getAttribute("data-jump");
-          state.mode = "important";
+          state.ticker = null;
           state.group = "Все";
           state.tone = null;
-          syncControls();
+          renderTickerStrip();
+          syncToneButtons();
           renderChips();
-          renderCards();
+          renderImportantCards();
           const cardEl = document.getElementById(`card-${targetId}`);
           if (cardEl) {
             cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -683,8 +1246,14 @@
       });
     }
 
+    function syncToneButtons() {
+      document.querySelectorAll(".stat-tile").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tone") === state.tone);
+      });
+    }
+
     function renderChips() {
-      const list = getActiveList();
+      const list = state.data.important || [];
       const groups = ["Все"];
       list.forEach((item) => {
         if (item.group && !groups.includes(item.group)) groups.push(item.group);
@@ -692,6 +1261,11 @@
       if (!groups.includes(state.group)) state.group = "Все";
 
       const container = document.getElementById("group-chips");
+      if (state.ticker) {
+        container.style.display = "none";
+        return;
+      }
+      container.style.display = "flex";
       container.innerHTML = groups
         .map((g) => {
           const count = g === "Все" ? list.length : list.filter((i) => i.group === g).length;
@@ -704,113 +1278,242 @@
           haptic();
           state.group = btn.getAttribute("data-group");
           renderChips();
-          renderCards();
+          renderImportantCards();
         });
       });
     }
 
-    function renderCards() {
-      let list = getActiveList();
-      if (state.group !== "Все") {
-        list = list.filter((i) => i.group === state.group);
-      }
-      if (state.tone) {
-        list = list.filter((i) => normalizeTone(i.tone).key === state.tone);
-      }
+    function buildCardHtml(item) {
+      const t = normalizeTone(item.tone);
+      const q = state.quoteMap[item.ticker];
+      const pct = q ? formatPct(q.change_pct) : null;
+      const priceText = q && q.price !== null ? formatPrice(q.price, item.currency) : "";
+      const relTime = formatRelativeTime(item.published_ts);
+      const monoText = item.ticker.length <= 4 ? item.ticker : item.ticker.slice(0, 4);
+      const noiseTag = item.is_noise ? " · ШУМ" : "";
 
-      const container = document.getElementById("cards-list");
-      if (!list.length) {
-        container.innerHTML = `<div class="empty-state">По выбранному фильтру пока нет новостей.</div>`;
-        return;
-      }
-
-      container.innerHTML = list
-        .map((item) => {
-          const t = normalizeTone(item.tone);
-          const currency = item.currency ? ` · ${escapeHtml(item.currency)}` : "";
-          const noiseLabel = item.is_noise ? " · ШУМ" : "";
-          return `
-            <article class="card" id="card-${escapeHtml(item.id)}">
-              <div class="card-head">
-                <div class="company-wrap">
+      return `
+        <article class="card" id="card-${escapeHtml(item.id)}">
+          <div class="card-head">
+            <div class="card-left">
+              <div class="monogram ${sectorClass(item.group)}">${escapeHtml(monoText)}</div>
+              <div class="card-id">
+                <div class="company-row">
                   <span class="company-name">${escapeHtml(item.company)}</span>
-                  <span class="ticker-badge">${escapeHtml(item.ticker)}${currency}</span>
                 </div>
-                <span class="tone-pill ${t.key}">
-                  <span class="dot ${t.key}"></span>${t.label}${noiseLabel}
-                </span>
+                <div class="quote-inline">
+                  <span>${escapeHtml(item.ticker)}</span>
+                  ${priceText ? `<span>·</span><span>${escapeHtml(priceText)}</span><span class="tp-pct ${pct.cls}">${escapeHtml(pct.text)}</span>` : ""}
+                </div>
               </div>
-              <p class="card-summary">${escapeHtml(item.summary)}</p>
-              <div class="card-foot">
-                <span class="card-meta">${escapeHtml(item.group)} · ${escapeHtml(item.source || "Источник")}</span>
-                <a class="source-link" href="${escapeHtml(item.link)}" data-url="${escapeHtml(item.link)}" target="_blank" rel="noopener">
-                  Источник ↗
-                </a>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+            </div>
+            <span class="tone-pill ${t.key}">
+              <span class="dot ${t.key}"></span>${t.label}${noiseTag}
+            </span>
+          </div>
+          <p class="card-summary">${escapeHtml(item.summary)}</p>
+          <div class="card-foot">
+            <span class="card-meta">${relTime ? `${escapeHtml(relTime)} · ` : ""}${escapeHtml(item.source || "Источник")}</span>
+            <a class="source-link" href="${escapeHtml(item.link)}" data-url="${escapeHtml(item.link)}" target="_blank" rel="noopener">
+              Оригинал ↗
+            </a>
+          </div>
+        </article>
+      `;
+    }
 
-      container.querySelectorAll(".source-link").forEach((link) => {
+    function bindExternalLinks(root) {
+      root.querySelectorAll(".source-link").forEach((link) => {
         link.addEventListener("click", (e) => openExternal(link.getAttribute("data-url"), e));
       });
     }
 
-    function syncControls() {
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-mode") === state.mode);
+    function renderImportantCards() {
+      const banner = document.getElementById("ticker-filter-banner");
+      let list = state.data.important || [];
+
+      if (state.ticker) {
+        const asset = state.quoteMap[state.ticker];
+        const label = asset ? `${asset.name} (${asset.ticker})` : state.ticker;
+        banner.style.display = "block";
+        banner.innerHTML = `
+          <div class="filter-banner">
+            <span>Показаны новости: <b>${escapeHtml(label)}</b></span>
+            <button class="filter-clear" id="clear-ticker-btn" type="button">Сбросить</button>
+          </div>
+        `;
+        document.getElementById("clear-ticker-btn").addEventListener("click", () => {
+          haptic();
+          state.ticker = null;
+          renderTickerStrip();
+          renderChips();
+          renderImportantCards();
+        });
+        // При фильтре по компании показываем и её важные, и её фоновые новости
+        list = list.concat(state.data.noise || []).filter((i) => i.ticker === state.ticker);
+      } else {
+        banner.style.display = "none";
+        if (state.group !== "Все") list = list.filter((i) => i.group === state.group);
+      }
+
+      if (state.tone) {
+        list = list.filter((i) => normalizeTone(i.tone).key === state.tone);
+      }
+
+      const container = document.getElementById("important-cards");
+      if (!list.length) {
+        container.innerHTML = state.ticker
+          ? `<div class="empty-state">По компании <b>${escapeHtml(state.ticker)}</b> за последние дни значимых новостей не выходило.</div>`
+          : `<div class="empty-state">По выбранному фильтру пока нет новостей.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(buildCardHtml).join("");
+      bindExternalLinks(container);
+    }
+
+    function renderNoiseCards() {
+      const list = state.data.noise || [];
+      document.getElementById("noise-tab-label").textContent = list.length ? `Фон · ${list.length}` : "Фон";
+      const container = document.getElementById("noise-cards");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">Сейчас фоновых заметок нет — все новости в выпуске касаются реальных событий компаний.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(buildCardHtml).join("");
+      bindExternalLinks(container);
+    }
+
+    function renderPortfolio() {
+      const portfolio = state.data.portfolio || [];
+      const upCount = portfolio.filter((a) => (a.change_pct || 0) > 0.05).length;
+      const downCount = portfolio.filter((a) => (a.change_pct || 0) < -0.05).length;
+      const withNews = portfolio.filter((a) => (a.news_count || 0) + (a.noise_count || 0) > 0).length;
+
+      document.getElementById("portfolio-summary").innerHTML = `
+        <div class="ps-box">
+          <div class="ps-label">В плюсе</div>
+          <div class="ps-val" style="color:var(--pos);">${upCount}</div>
+        </div>
+        <div class="ps-box">
+          <div class="ps-label">В минусе</div>
+          <div class="ps-val" style="color:var(--risk);">${downCount}</div>
+        </div>
+        <div class="ps-box">
+          <div class="ps-label">С новостями</div>
+          <div class="ps-val" style="color:var(--gold-bright);">${withNews}</div>
+        </div>
+      `;
+
+      const groups = [];
+      const byGroup = {};
+      portfolio.forEach((asset) => {
+        if (!byGroup[asset.group]) {
+          byGroup[asset.group] = [];
+          groups.push(asset.group);
+        }
+        byGroup[asset.group].push(asset);
       });
-      document.querySelectorAll(".stat-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-tone") === state.tone);
+
+      const container = document.getElementById("portfolio-sections");
+      container.innerHTML = groups
+        .map((group) => {
+          const rows = byGroup[group]
+            .map((asset) => {
+              const pct = formatPct(asset.change_pct);
+              const mono = asset.ticker.length <= 4 ? asset.ticker : asset.ticker.slice(0, 4);
+              const newsStatus = asset.news_count > 0
+                ? `<span class="asset-news-badge">● Событий: ${asset.news_count} →</span>`
+                : ((asset.noise_count || 0) > 0
+                    ? `<span class="asset-news-quiet">○ Рыночный фон: ${asset.noise_count} →</span>`
+                    : `<span class="asset-news-quiet">Без свежих событий</span>`);
+              return `
+                <div class="asset-row" data-open-ticker="${escapeHtml(asset.ticker)}">
+                  <div class="asset-info">
+                    <div class="monogram ${sectorClass(asset.group)}">${escapeHtml(mono)}</div>
+                    <div class="asset-text">
+                      <div class="asset-name">${escapeHtml(asset.name)}</div>
+                      <div class="asset-sub">${escapeHtml(asset.sector_note || asset.ticker)}</div>
+                      ${newsStatus}
+                    </div>
+                  </div>
+                  <div class="spark-wrap">${buildSparklineSvg(asset.sparkline, asset.change_pct || 0)}</div>
+                  <div class="asset-quote">
+                    <div class="asset-price">${escapeHtml(formatPrice(asset.price, asset.currency))}</div>
+                    <div class="asset-pct ${pct.cls}">${escapeHtml(pct.text)}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <div class="sector-block">
+              <h2 class="sector-title">${escapeHtml(group)}</h2>
+              <div class="asset-list">${rows}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".asset-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          haptic();
+          state.ticker = row.getAttribute("data-open-ticker");
+          state.group = "Все";
+          state.tone = null;
+          switchTab("briefing");
+          renderTickerStrip();
+          syncToneButtons();
+          renderChips();
+          renderImportantCards();
+        });
       });
     }
 
     async function init() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic();
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.querySelectorAll(".stat-tile").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic();
+          const toneKey = btn.getAttribute("data-tone");
+          state.tone = state.tone === toneKey ? null : toneKey;
+          syncToneButtons();
+          renderImportantCards();
+        });
+      });
+
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("Файл сводки пока не создан");
+        if (!res.ok) throw new Error("no data");
         state.data = await res.json();
 
+        (state.data.portfolio || []).forEach((a) => {
+          state.quoteMap[a.ticker] = a;
+        });
+
         document.getElementById("updated-time").textContent = `${state.data.time || "--:--"} CET`;
+        document.getElementById("hero-date").textContent = `${(state.data.date || "").toUpperCase()} · СТОКГОЛЬМ`;
         document.getElementById("edition-title").textContent = state.data.edition || "Дневной брифинг";
-        document.getElementById("edition-meta").textContent = `${state.data.date || ""} · Стокгольм · 14 компаний под наблюдением`;
 
-        document.getElementById("count-important").textContent = (state.data.important || []).length;
-        document.getElementById("count-noise").textContent = (state.data.noise || []).length;
-        document.getElementById("mode-switch").style.display = "grid";
-
+        renderTickerStrip();
         renderPulse();
         renderBrief();
-        syncControls();
+        syncToneButtons();
         renderChips();
-        renderCards();
-
-        document.querySelectorAll(".mode-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            haptic();
-            state.mode = btn.getAttribute("data-mode");
-            state.group = "Все";
-            syncControls();
-            renderChips();
-            renderCards();
-          });
-        });
-
-        document.querySelectorAll(".stat-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            haptic();
-            const toneKey = btn.getAttribute("data-tone");
-            state.tone = state.tone === toneKey ? null : toneKey;
-            syncControls();
-            renderCards();
-          });
-        });
+        renderImportantCards();
+        renderNoiseCards();
+        renderPortfolio();
       } catch (err) {
         document.getElementById("edition-title").textContent = "Сводка готовится";
-        document.getElementById("edition-meta").textContent = "Первые данные появятся сразу после ближайшего запуска бота.";
-        document.getElementById("cards-list").innerHTML =
-          `<div class="empty-state">Как только бот соберёт свежие новости, здесь появятся карточки компаний.</div>`;
+        document.getElementById("important-cards").innerHTML =
+          `<div class="empty-state">Как только бот соберёт свежие новости, здесь откроется полный брифинг и котировки 14 компаний.</div>`;
       }
     }
 

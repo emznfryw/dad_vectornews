@@ -5,7 +5,9 @@ COMPANIES = [
     {
         "group": "Авиация и космос",
         "ticker": "ACHR",
+        "quote_symbol": "ACHR",
         "name": "Archer Aviation",
+        "sector_note": "Электрические аэротакси eVTOL",
         "currency": "$",
         "query": '"Archer Aviation"',
         "must_have": ["archer"],
@@ -13,7 +15,9 @@ COMPANIES = [
     {
         "group": "Авиация и космос",
         "ticker": "BA",
+        "quote_symbol": "BA",
         "name": "Boeing",
+        "sector_note": "Авиастроение и оборона",
         "currency": "$",
         "query": '"Boeing" stock OR aircraft OR aerospace',
         "must_have": ["boeing"],
@@ -21,7 +25,9 @@ COMPANIES = [
     {
         "group": "Авиация и космос",
         "ticker": "EVEX",
+        "quote_symbol": "EVEX",
         "name": "Eve Air Mobility",
+        "sector_note": "Городская аэромобильность",
         "currency": "$",
         "query": '"Eve Air Mobility"',
         "must_have": ["eve air", "evex"],
@@ -29,7 +35,9 @@ COMPANIES = [
     {
         "group": "Авиация и космос",
         "ticker": "EVTL",
+        "quote_symbol": "EVTL",
         "name": "Vertical Aerospace",
+        "sector_note": "Британские eVTOL-аппараты",
         "currency": "$",
         "query": '"Vertical Aerospace"',
         "must_have": ["vertical aerospace", "evtl"],
@@ -37,7 +45,9 @@ COMPANIES = [
     {
         "group": "Авиация и космос",
         "ticker": "SPCE",
+        "quote_symbol": "SPCE",
         "name": "Virgin Galactic",
+        "sector_note": "Космический туризм",
         "currency": "$",
         "query": '"Virgin Galactic"',
         "must_have": ["virgin galactic", "spce"],
@@ -45,7 +55,9 @@ COMPANIES = [
     {
         "group": "Авиация и космос",
         "ticker": "SPCX",
+        "quote_symbol": "SPCX",
         "name": "SpaceX",
+        "sector_note": "Ракеты Starship и Starlink",
         "currency": "$",
         "query": '"SpaceX"',
         "must_have": ["spacex", "spcx"],
@@ -54,7 +66,9 @@ COMPANIES = [
     {
         "group": "Дроны, роботы и ИИ",
         "ticker": "PLTR",
+        "quote_symbol": "PLTR",
         "name": "Palantir",
+        "sector_note": "ИИ-платформы и аналитика",
         "currency": "$",
         "query": '"Palantir"',
         "must_have": ["palantir", "pltr"],
@@ -62,7 +76,9 @@ COMPANIES = [
     {
         "group": "Дроны, роботы и ИИ",
         "ticker": "UMAC",
+        "quote_symbol": "UMAC",
         "name": "Unusual Machines",
+        "sector_note": "Компоненты для FPV-дронов",
         "currency": "$",
         "query": '"Unusual Machines"',
         "must_have": ["unusual machines", "umac"],
@@ -70,7 +86,9 @@ COMPANIES = [
     {
         "group": "Дроны, роботы и ИИ",
         "ticker": "XTND",
+        "quote_symbol": "XTND",
         "name": "XTEND AI Robotics",
+        "sector_note": "Автономные дроны и физический ИИ",
         "currency": "$",
         "query": '"XTEND AI Robotics" OR ("XTEND" drone OR robotics)',
         "must_have": ["xtend", "xtnd"],
@@ -79,7 +97,9 @@ COMPANIES = [
     {
         "group": "Технологии и телеком",
         "ticker": "ORCL",
+        "quote_symbol": "ORCL",
         "name": "Oracle",
+        "sector_note": "Облачная инфраструктура и ИИ",
         "currency": "$",
         "query": '"Oracle" stock OR cloud OR AI',
         "must_have": ["oracle", "orcl"],
@@ -87,7 +107,9 @@ COMPANIES = [
     {
         "group": "Технологии и телеком",
         "ticker": "T",
+        "quote_symbol": "T",
         "name": "AT&T",
+        "sector_note": "Телеком и 5G-сети США",
         "currency": "$",
         "query": '"AT&T"',
         "must_have": ["at&t"],
@@ -96,7 +118,9 @@ COMPANIES = [
     {
         "group": "Биотех (kr)",
         "ticker": "ACTI",
+        "quote_symbol": "ACTI.ST",
         "name": "Active Biotech",
+        "sector_note": "Иммунотерапия · Nasdaq Stockholm",
         "currency": "kr",
         "query": '"Active Biotech"',
         "must_have": ["active biotech"],
@@ -104,7 +128,9 @@ COMPANIES = [
     {
         "group": "Биотех (kr)",
         "ticker": "XBRANE",
+        "quote_symbol": "XBRANE.ST",
         "name": "Xbrane Biopharma",
+        "sector_note": "Биосимиляры · Nasdaq Stockholm",
         "currency": "kr",
         "query": '"Xbrane Biopharma" OR "Xbrane"',
         "must_have": ["xbrane"],
@@ -113,7 +139,9 @@ COMPANIES = [
     {
         "group": "Аккумуляторы (€)",
         "ticker": "CATL",
+        "quote_symbol": "C7A0.F",
         "name": "CATL",
+        "sector_note": "Мировой лидер EV-батарей · Frankfurt",
         "currency": "€",
         "query": '"CATL" battery OR EV',
         "must_have": ["catl", "contemporary amperex"],
