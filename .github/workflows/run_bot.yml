@@ -1,0 +1,44 @@
+name: VectorNews Bot
+
+on:
+  schedule:
+    # Время указано в UTC (зимой Стокгольм = UTC+1):
+    # 09:30, 12:00, 15:00 и 20:30 по Стокгольму
+    - cron: "30 8 * * *"
+    - cron: "0 11 * * *"
+    - cron: "0 14 * * *"
+    - cron: "30 19 * * *"
+  workflow_dispatch: # Кнопка для ручного запуска прямо на сайте GitHub
+
+permissions:
+  contents: write # Нужно, чтобы бот сам сохранял обновлённый файл памяти seen.json
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код бота
+        uses: actions/checkout@v4
+
+      - name: Настроить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Запустить сбор и отправку новостей
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 news_bot.py
+
+      - name: Сохранить память отправленных новостей (seen.json)
+        run: |
+          if [ -f seen.json ]; then
+            git config user.name "VectorNews Bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add seen.json
+            git diff --staged --quiet || (git commit -m "Update seen.json" && git push)
+          fi

@@ -1,0 +1,121 @@
+# Список всех 14 компаний, разбитых по 5 группам
+
+COMPANIES = [
+    # 1. Авиация и космос
+    {
+        "group": "Авиация и космос",
+        "ticker": "ACHR",
+        "name": "Archer Aviation",
+        "currency": "$",
+        "query": '"Archer Aviation"',
+        "must_have": ["archer"],
+    },
+    {
+        "group": "Авиация и космос",
+        "ticker": "BA",
+        "name": "Boeing",
+        "currency": "$",
+        "query": '"Boeing" stock OR aircraft OR aerospace',
+        "must_have": ["boeing"],
+    },
+    {
+        "group": "Авиация и космос",
+        "ticker": "EVEX",
+        "name": "Eve Air Mobility",
+        "currency": "$",
+        "query": '"Eve Air Mobility"',
+        "must_have": ["eve air", "evex"],
+    },
+    {
+        "group": "Авиация и космос",
+        "ticker": "EVTL",
+        "name": "Vertical Aerospace",
+        "currency": "$",
+        "query": '"Vertical Aerospace"',
+        "must_have": ["vertical aerospace", "evtl"],
+    },
+    {
+        "group": "Авиация и космос",
+        "ticker": "SPCE",
+        "name": "Virgin Galactic",
+        "currency": "$",
+        "query": '"Virgin Galactic"',
+        "must_have": ["virgin galactic", "spce"],
+    },
+    {
+        "group": "Авиация и космос",
+        "ticker": "SPCX",
+        "name": "SpaceX",
+        "currency": "$",
+        "query": '"SpaceX"',
+        "must_have": ["spacex", "spcx"],
+    },
+    # 2. Дроны, роботы и ИИ
+    {
+        "group": "Дроны, роботы и ИИ",
+        "ticker": "PLTR",
+        "name": "Palantir",
+        "currency": "$",
+        "query": '"Palantir"',
+        "must_have": ["palantir", "pltr"],
+    },
+    {
+        "group": "Дроны, роботы и ИИ",
+        "ticker": "UMAC",
+        "name": "Unusual Machines",
+        "currency": "$",
+        "query": '"Unusual Machines"',
+        "must_have": ["unusual machines", "umac"],
+    },
+    {
+        "group": "Дроны, роботы и ИИ",
+        "ticker": "XTND",
+        "name": "XTEND AI Robotics",
+        "currency": "$",
+        "query": '"XTEND AI Robotics" OR ("XTEND" drone OR robotics)',
+        "must_have": ["xtend", "xtnd"],
+    },
+    # 3. Технологии и телеком
+    {
+        "group": "Технологии и телеком",
+        "ticker": "ORCL",
+        "name": "Oracle",
+        "currency": "$",
+        "query": '"Oracle" stock OR cloud OR AI',
+        "must_have": ["oracle", "orcl"],
+    },
+    {
+        "group": "Технологии и телеком",
+        "ticker": "T",
+        "name": "AT&T",
+        "currency": "$",
+        "query": '"AT&T"',
+        "must_have": ["at&t"],
+    },
+    # 4. Биотех в кронах
+    {
+        "group": "Биотех (kr)",
+        "ticker": "ACTI",
+        "name": "Active Biotech",
+        "currency": "kr",
+        "query": '"Active Biotech"',
+        "must_have": ["active biotech"],
+    },
+    {
+        "group": "Биотех (kr)",
+        "ticker": "XBRANE",
+        "name": "Xbrane Biopharma",
+        "currency": "kr",
+        "query": '"Xbrane Biopharma" OR "Xbrane"',
+        "must_have": ["xbrane"],
+    },
+    # 5. Аккумуляторы
+    {
+        "group": "Аккумуляторы (€)",
+        "ticker": "CATL",
+        "name": "CATL",
+        "currency": "€",
+        "query": '"CATL" battery OR EV',
+        "must_have": ["catl", "contemporary amperex"],
+    },
+]
