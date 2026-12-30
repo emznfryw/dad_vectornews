@@ -24,6 +24,13 @@ TIMEZONE = ZoneInfo("Europe/Stockholm")
 QUIET_START_HOUR = 22  # С 22:00 по Стокгольму бот молчит
 QUIET_END_HOUR = 8     # До 08:30 по Стокгольму бот молчит
 QUIET_END_MINUTE = 30
+# Целевые слоты расписания по времени Стокгольма (работает круглый год: CET зимой и CEST летом)
+SCHEDULE_SLOTS_MINUTES = (
+    9 * 60 + 30,   # 09:30
+    12 * 60 + 0,   # 12:00
+    15 * 60 + 0,   # 15:00
+    20 * 60 + 30,  # 20:30
+)
 
 # Убираем только совсем пустые каталожные страницы (не новости), а рыночный шум оставляем с пометкой (ШУМ)
 SKIP_PHRASES = [
@@ -69,6 +76,23 @@ MONTHS_RU = {
     11: "ноября",
     12: "декабря",
 }
+
+
+def get_tz_label(now=None):
+    """Возвращает текущее обозначение часового пояса Стокгольма (CET зимой, CEST летом)."""
+    current = now or datetime.now(TIMEZONE)
+    return current.strftime("%Z") or "CET"
+
+
+def is_scheduled_slot(now=None):
+    """
+    Проверяем, попал ли плановый запуск GitHub Actions в нужный слот Стокгольма
+    (09:30, 12:00, 15:00, 20:30). Окно [-5, +50] мин учитывает возможную задержку
+    cron на GitHub и надёжно отсекает «чужой» сезонный слот при переходе CET ↔ CEST.
+    """
+    current = now or datetime.now(TIMEZONE)
+    now_min = current.hour * 60 + current.minute
+    return any(-5 <= (now_min - slot) <= 50 for slot in SCHEDULE_SLOTS_MINUTES)
 
 
 def get_edition_info():
@@ -156,6 +180,10 @@ def fetch_quote(company):
 
         low_52w = meta.get("fiftyTwoWeekLow")
         high_52w = meta.get("fiftyTwoWeekHigh")
+        regular_period = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+        trading_start = int(regular_period["start"]) if regular_period.get("start") else None
+        trading_end = int(regular_period["end"]) if regular_period.get("end") else None
+        last_trade_ts = int(meta["regularMarketTime"]) if meta.get("regularMarketTime") else None
 
         return {
             "price": round(float(price), 4) if price is not None else None,
@@ -165,6 +193,9 @@ def fetch_quote(company):
             "low_52w": round(float(low_52w), 4) if low_52w is not None else None,
             "high_52w": round(float(high_52w), 4) if high_52w is not None else None,
             "exchange": exchange,
+            "market_ts": last_trade_ts,
+            "trading_start": trading_start,
+            "trading_end": trading_end,
         }
     except Exception:
         return {
@@ -175,6 +206,9 @@ def fetch_quote(company):
             "low_52w": None,
             "high_52w": None,
             "exchange": "",
+            "market_ts": None,
+            "trading_start": None,
+            "trading_end": None,
         }
 
 
@@ -299,6 +333,7 @@ def save_webapp_data(
     payload = {
         "date": date_str,
         "time": time_str,
+        "tz": get_tz_label(),
         "edition": edition,
         "updated_ts": now_ts,
         "fresh_count": len(new_important),
@@ -433,6 +468,9 @@ def build_portfolio_snapshot(quotes, news_counts, noise_counts, prev_portfolio=N
                 "profile": company.get("profile", ""),
                 "currency": company.get("currency", "$"),
                 "exchange": src.get("exchange", ""),
+                "market_ts": src.get("market_ts"),
+                "trading_start": src.get("trading_start"),
+                "trading_end": src.get("trading_end"),
                 "price": src.get("price"),
                 "change_pct": src.get("change_pct"),
                 "low_52w": src.get("low_52w"),
@@ -697,6 +735,7 @@ def refresh_quotes_only():
     date_str, time_str, _ = get_edition_info()
     data["date"] = date_str
     data["time"] = time_str
+    data["tz"] = get_tz_label()
     data["updated_ts"] = int(time.time())
     data["portfolio"] = portfolio
 
@@ -712,6 +751,15 @@ def main():
 
     test_mode = "--test" in sys.argv
     force_mode = "--force" in sys.argv
+    scheduled_mode = "--scheduled" in sys.argv
+
+    if scheduled_mode and not force_mode and not is_scheduled_slot():
+        now = datetime.now(TIMEZONE)
+        print(
+            f"Сейчас в Стокгольме {now.strftime('%H:%M')} {get_tz_label(now)} — "
+            "это не целевой слот расписания (сезонный сдвиг), пропускаю запуск."
+        )
+        return
 
     if not test_mode and not force_mode and is_quiet_hours():
         now_str = datetime.now(TIMEZONE).strftime("%H:%M")

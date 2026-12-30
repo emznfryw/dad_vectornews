@@ -672,6 +672,78 @@
     .asset-pct.flat { color: var(--neu); }
 
     /* ===== DEDICATED ASSET DETAIL SCREEN ===== */
+    .sector-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 2px 9px;
+    }
+
+    .sector-head .sector-title {
+      margin: 0;
+    }
+
+    .sector-cols {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      flex-shrink: 0;
+    }
+
+    .market-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .market-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-2);
+    }
+
+    .market-pill.live {
+      color: var(--pos);
+    }
+
+    .market-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-3);
+      flex-shrink: 0;
+    }
+
+    .market-pill.live .market-dot {
+      background: var(--pos);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    }
+
+    .day-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-2);
+    }
+
+    .day-pill.up { color: var(--pos); background: var(--pos-bg); }
+    .day-pill.down { color: var(--risk); background: var(--risk-bg); }
+
     .back-row {
       display: flex;
       align-items: center;
@@ -1080,7 +1152,7 @@
       </div>
       <div class="time-badge">
         <span class="pulse-dot"></span>
-        <span id="updated-time">--:-- CET</span>
+        <span id="updated-time">--:--</span>
       </div>
     </header>
 
@@ -1182,6 +1254,13 @@
       </div>
 
       <div class="chart-card">
+        <div class="market-status-bar">
+          <span class="market-pill" id="asset-market-status">
+            <span class="market-dot"></span>
+            <span id="asset-market-status-text">Статус биржи…</span>
+          </span>
+          <span class="day-pill" id="asset-day-badge">1Д: —</span>
+        </div>
         <div class="price-display">
           <div class="big-price" id="asset-big-price">—</div>
           <div class="price-delta flat" id="asset-price-delta">—</div>
@@ -1583,6 +1662,28 @@
       document.getElementById("asset-sector-note").textContent = `${asset.sector_note || asset.group}`;
       document.getElementById("asset-exch").textContent = `${asset.exchange || asset.ticker} · ${asset.currency}`;
 
+      // Статус биржи (открыта / закрыта) и бейдж дневного движения 1Д
+      const nowLiveSec = Math.floor(Date.now() / 1000);
+      const isMarketOpen = Boolean(
+        asset.trading_start && asset.trading_end &&
+        nowLiveSec >= asset.trading_start && nowLiveSec <= asset.trading_end
+      );
+      const statusEl = document.getElementById("asset-market-status");
+      const statusTextEl = document.getElementById("asset-market-status-text");
+      statusEl.className = `market-pill${isMarketOpen ? " live" : ""}`;
+      if (isMarketOpen) {
+        statusTextEl.textContent = "Торги идут";
+      } else if (asset.market_ts) {
+        statusTextEl.textContent = `Торги закрыты · ${formatDateShort(asset.market_ts)}`;
+      } else {
+        statusTextEl.textContent = "Торги закрыты";
+      }
+
+      const dayBadgeEl = document.getElementById("asset-day-badge");
+      const dayPctForBadge = formatPct(asset.change_pct);
+      dayBadgeEl.textContent = `1Д: ${dayPctForBadge.text}`;
+      dayBadgeEl.className = `day-pill ${dayPctForBadge.cls}`;
+
       // 52-week bar
       const r52Card = document.getElementById("asset-52w-card");
       if (asset.low_52w !== null && asset.high_52w !== null && asset.price !== null && asset.high_52w > asset.low_52w) {
@@ -1951,7 +2052,10 @@
 
           return `
             <div class="sector-block">
-              <h2 class="sector-title">${escapeHtml(group)}</h2>
+              <div class="sector-head">
+                <h2 class="sector-title">${escapeHtml(group)}</h2>
+                <span class="sector-cols">1Н · цена / 1Д</span>
+              </div>
               <div class="asset-list">${rows}</div>
             </div>
           `;
@@ -2005,7 +2109,8 @@
           state.quoteMap[a.ticker] = a;
         });
 
-        document.getElementById("updated-time").textContent = `${state.data.time || "--:--"} CET`;
+        const tzLabel = state.data.tz || "CET";
+        document.getElementById("updated-time").textContent = `${state.data.time || "--:--"} ${tzLabel}`;
         document.getElementById("hero-date").textContent = `${(state.data.date || "").toUpperCase()} · СТОКГОЛЬМ`;
         document.getElementById("edition-title").textContent = state.data.edition || "Дневной брифинг";
 

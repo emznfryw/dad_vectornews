@@ -2,12 +2,12 @@ name: VectorNews Bot
 
 on:
   schedule:
-    # Время указано в UTC (зимой Стокгольм = UTC+1):
-    # 09:30, 12:00, 15:00 и 20:30 по Стокгольму
-    - cron: "30 8 * * *"
-    - cron: "0 11 * * *"
-    - cron: "0 14 * * *"
-    - cron: "30 19 * * *"
+    # Авто-переход зима (CET, UTC+1) ↔ лето (CEST, UTC+2) для 09:30, 12:00, 15:00 и 20:30 по Стокгольму.
+    # Бот с флагом --scheduled проверяет точное время Стокгольма и тихо пропускает «не свой» сезонный слот.
+    - cron: "30 7,8 * * *"
+    - cron: "0 10,11 * * *"
+    - cron: "0 13,14 * * *"
+    - cron: "30 18,19 * * *"
   workflow_dispatch: # Кнопка для ручного запуска прямо на сайте GitHub
 
 permissions:
@@ -32,7 +32,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python3 news_bot.py
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 news_bot.py --scheduled
+          else
+            python3 news_bot.py
+          fi
 
       - name: Сохранить память и данные Mini App (seen.json и docs/data.json)
         run: |
