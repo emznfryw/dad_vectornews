@@ -186,16 +186,21 @@ def fetch_quote(company):
         if price is None and history:
             price = history[-1][1]
 
-        # Сначала синхронизируем текущую/последнюю биржевую цену с хвостом графика по regularMarketTime:
-        # ночью у европейских бумаг Yahoo иногда отдаёт close=None за последний день,
-        # но правильную цену закрытия держит в regularMarketPrice — тогда добавляем этот день в history,
-        # чтобы процент за день считался ровно от предыдущего торгового дня (а не через день)
+        # Сначала синхронизируем текущую/последнюю биржевую цену с хвостом графика по regularMarketTime
+        # в часовом поясе САМОЙ БИРЖИ (America/New_York / Europe/Stockholm / Europe/Berlin),
+        # чтобы поздние сделки США после 23:00 UTC не создавали лишний календарный день в Стокгольме
+        exch_tz_name = meta.get("exchangeTimezoneName")
+        try:
+            exch_tz = ZoneInfo(exch_tz_name) if exch_tz_name else TIMEZONE
+        except Exception:
+            exch_tz = TIMEZONE
+
         if price is not None:
             rounded_price = round(float(price), 4)
             market_ts = int(meta.get("regularMarketTime") or (history[-1][0] if history else time.time()))
             if history:
-                last_day = datetime.fromtimestamp(history[-1][0], tz=TIMEZONE).date()
-                market_day = datetime.fromtimestamp(market_ts, tz=TIMEZONE).date()
+                last_day = datetime.fromtimestamp(history[-1][0], tz=exch_tz).date()
+                market_day = datetime.fromtimestamp(market_ts, tz=exch_tz).date()
                 if market_day <= last_day:
                     history[-1][1] = rounded_price
                 else:
@@ -680,7 +685,19 @@ LOW_SIGNAL_DOMAINS = {
     "simplywall.st",
     "insidermonkey.com",
     "tikr.com",
+    "stocktwits.com",
 }
+
+
+def matches_must_have(title_lower, must_have):
+    """Проверяем упоминание компании по границам слова (чтобы 'xtend' не ловил 'extend', а 'archer' — 'researcher')."""
+    for word in must_have or ():
+        w = (word or "").strip().lower()
+        if not w:
+            continue
+        if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", title_lower):
+            return True
+    return False
 
 
 def is_low_signal_url(url):
@@ -746,7 +763,7 @@ def fetch_yahoo_rss(company, max_age_days=7):
         if not title or not raw_link:
             continue
         title_lower = title.lower()
-        if not any(word in title_lower for word in company["must_have"]):
+        if not matches_must_have(title_lower, company["must_have"]):
             continue
         if any(bad in title_lower for bad in SKIP_PHRASES):
             continue
@@ -839,7 +856,7 @@ def fetch_news(company, window="when:7d"):
             snippet = clean_html(item.findtext("description"))[:180]
 
             title_lower = title.lower()
-            if not any(word in title_lower for word in company["must_have"]):
+            if not matches_must_have(title_lower, company["must_have"]):
                 continue
             if any(bad in title_lower for bad in SKIP_PHRASES):
                 continue
@@ -1569,9 +1586,10 @@ def refresh_quotes_only(force_earnings=False):
         earnings_by_ticker=earnings_map,
     )
 
-    date_str, time_str, _ = get_edition_info()
+    date_str, time_str, edition = get_edition_info()
     data["date"] = date_str
     data["time"] = time_str
+    data["edition"] = edition
     data["tz"] = get_tz_label()
     data["updated_ts"] = int(time.time())
     data["earnings_updated_date"] = earnings_updated_date

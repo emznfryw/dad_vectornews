@@ -156,20 +156,25 @@ def _extract_sec_body(raw_html, max_chars=MAX_TEXT_CHARS):
 
 
 def _try_fetch_sec_exhibit99(cik_int, acc_nodash, sec_headers, max_chars=MAX_TEXT_CHARS):
-    """Если 8-K ссылается на Exhibit 99.1 (пресс-релиз) — пробуем достать его текст."""
+    """Если 8-K ссылается на Exhibit 99.1 (пресс-релиз) — ищем сначала именно 99.1, затем остальные 99.x."""
     index_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/index.json"
     try:
         raw = _http_get_text(index_url, headers=sec_headers, timeout=10, max_bytes=131072)
         items = json.loads(raw).get("directory", {}).get("item", [])
+        candidates = []
         for entry in items:
             name = entry.get("name", "")
             low = name.lower()
             if ("99" in low or "ex99" in low) and low.endswith((".htm", ".html")):
-                ex_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/{name}"
-                ex_html = _http_get_text(ex_url, headers=sec_headers, timeout=20)
-                ex_text = _strip_html(ex_html)
-                if len(ex_text) > 200:
-                    return ex_text[:max_chars]
+                is_99_1 = bool(re.search(r"99[\-_.]?1\b|ex99[\-_.]?1", low))
+                candidates.append((0 if is_99_1 else 1, name))
+        candidates.sort()
+        for _, name in candidates:
+            ex_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/{name}"
+            ex_html = _http_get_text(ex_url, headers=sec_headers, timeout=20)
+            ex_text = _strip_html(ex_html)
+            if len(ex_text) > 200:
+                return ex_text[:max_chars]
     except Exception:
         pass
     return ""

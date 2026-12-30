@@ -2213,7 +2213,8 @@
       const statusTextEl = document.getElementById("asset-market-status-text");
       statusEl.className = `market-pill${isMarketOpen ? " live" : ""}`;
       if (isMarketOpen) {
-        statusTextEl.textContent = "Торги идут";
+        const snapTime = state.data && state.data.time ? ` · срез ${state.data.time}` : "";
+        statusTextEl.textContent = `Торги идут${snapTime}`;
       } else if (asset.market_ts) {
         statusTextEl.textContent = `Торги закрыты · ${formatDateShort(asset.market_ts)}`;
       } else {
@@ -2306,11 +2307,12 @@
         .filter((item) => item.ticker === asset.ticker)
         .sort((a, b) => (b.published_ts || 0) - (a.published_ts || 0));
 
-      // Плашка сильного дневного движения (±5% и более) при отсутствии новостей за 24 часа
+      // Плашка сильного дневного движения (±5% и более) при отсутствии новостей в ±24ч от самой торговой сессии
+      // (привязка к market_ts защищает от ложного алерта в субботу/воскресенье, если новость вышла в пятницу)
       const moveAlertEl = document.getElementById("asset-move-alert");
-      const nowSec = Math.max(Math.floor(Date.now() / 1000), state.data.updated_ts || 0);
+      const refSec = asset.market_ts || state.data.updated_ts || Math.floor(Date.now() / 1000);
       const hasFreshNews24h = companyNews.some(
-        (item) => item.published_ts && (nowSec - item.published_ts) <= 86400
+        (item) => item.published_ts && Math.abs(refSec - item.published_ts) <= 86400
       );
       const absDayChange = asset.change_pct !== null && asset.change_pct !== undefined
         ? Math.abs(Number(asset.change_pct))
