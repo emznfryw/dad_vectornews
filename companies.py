@@ -136,6 +136,10 @@ COMPANIES = [
         "currency": "kr",
         "query": '"Active Biotech"',
         "must_have": ["active biotech"],
+        "feeds": [
+            {"hl": "en-US", "gl": "US", "ceid": "US:en"},
+            {"hl": "sv", "gl": "SE", "ceid": "SE:sv"},
+        ],
     },
     {
         "group": "Биотех (kr)",
@@ -143,10 +147,14 @@ COMPANIES = [
         "quote_symbol": "XBRANE.ST",
         "name": "Xbrane Biopharma",
         "sector_note": "Биосимиляры · Nasdaq Stockholm",
-        "profile": "Шведский разработчик биосимиляров (аналогов сложных биологических лекарств после истечения патентов), флагманский продукт — Ximluci для офтальмологии. Ключевые события: одобрения регуляторов, продажи в Европе/США и партнёрские сделки.",
+        "profile": "Шведский разработчик биосимиляров (аналогов сложных биологических лекарств после истечения патентов), флагманский продукт — Ximluci (в США — Lucamzi) для офтальмологии. Ключевые события: одобрения регуляторов, продажи в Европе/США и партнёрские сделки.",
         "currency": "kr",
         "query": '"Xbrane Biopharma" OR "Xbrane"',
         "must_have": ["xbrane"],
+        "feeds": [
+            {"hl": "en-US", "gl": "US", "ceid": "US:en"},
+            {"hl": "sv", "gl": "SE", "ceid": "SE:sv"},
+        ],
     },
     # 5. Аккумуляторы
     {

@@ -28,6 +28,7 @@ QUIET_END_MINUTE = 30
 # Убираем только совсем пустые каталожные страницы (не новости), а рыночный шум оставляем с пометкой (ШУМ)
 SKIP_PHRASES = [
     "stock price and data",
+    "stock price, news, quote",
     "market cap –",
     "stock price, guru trades",
     "stock quote",
@@ -506,10 +507,10 @@ def clean_html(raw_text):
     return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
 
 
-def fetch_news(company):
-    """Ищем свежие новости по компании через Google News RSS (с повтором при 429)."""
-    query = urllib.parse.quote(company["query"] + " when:7d")
-    url = f"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
+def _fetch_google_rss_feed(query_text, hl="en-US", gl="US", ceid="US:en"):
+    """Загружаем одну ленту Google News RSS для выбранного языка/региона (с повтором при 429)."""
+    query = urllib.parse.quote(query_text)
+    url = f"https://news.google.com/rss/search?q={query}&hl={hl}&gl={gl}&ceid={ceid}"
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
 
     raw_xml = None
@@ -529,36 +530,69 @@ def fetch_news(company):
                 continue
             raise
 
-    root = ET.fromstring(raw_xml)
+    return ET.fromstring(raw_xml)
+
+
+def fetch_news(company, window="when:7d"):
+    """Ищем свежие новости по компании через Google News RSS (поддерживает EN + SE для шведских бумаг)."""
+    feeds = company.get("feeds") or [{"hl": "en-US", "gl": "US", "ceid": "US:en"}]
+    query_text = f"{company['query']} {window}".strip() if window else company["query"]
 
     news = []
-    for item in root.findall("./channel/item"):
-        title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        pub_date = (item.findtext("pubDate") or "").strip()
-        source = (item.findtext("source") or "").strip()
-        snippet = clean_html(item.findtext("description"))[:180]
+    seen_norm_keys = set()
+    last_error = None
+    ok_feeds = 0
 
-        title_lower = title.lower()
-        if not any(word in title_lower for word in company["must_have"]):
-            continue
-        if any(bad in title_lower for bad in SKIP_PHRASES):
-            continue
-
+    for idx, feed in enumerate(feeds):
+        if idx > 0:
+            time.sleep(0.35)
         try:
-            timestamp = email.utils.parsedate_to_datetime(pub_date).timestamp()
-        except Exception:
-            timestamp = 0
+            root = _fetch_google_rss_feed(
+                query_text,
+                hl=feed.get("hl", "en-US"),
+                gl=feed.get("gl", "US"),
+                ceid=feed.get("ceid", "US:en"),
+            )
+            ok_feeds += 1
+        except Exception as err:
+            last_error = err
+            continue
 
-        news.append(
-            {
-                "title": title,
-                "link": link,
-                "source": source,
-                "snippet": snippet,
-                "timestamp": timestamp,
-            }
-        )
+        for item in root.findall("./channel/item"):
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub_date = (item.findtext("pubDate") or "").strip()
+            source = (item.findtext("source") or "").strip()
+            snippet = clean_html(item.findtext("description"))[:180]
+
+            title_lower = title.lower()
+            if not any(word in title_lower for word in company["must_have"]):
+                continue
+            if any(bad in title_lower for bad in SKIP_PHRASES):
+                continue
+
+            norm_key = normalize_news_id(company["ticker"], title, source)
+            if norm_key in seen_norm_keys:
+                continue
+            seen_norm_keys.add(norm_key)
+
+            try:
+                timestamp = email.utils.parsedate_to_datetime(pub_date).timestamp()
+            except Exception:
+                timestamp = 0
+
+            news.append(
+                {
+                    "title": title,
+                    "link": link,
+                    "source": source,
+                    "snippet": snippet,
+                    "timestamp": timestamp,
+                }
+            )
+
+    if ok_feeds == 0 and last_error is not None:
+        raise last_error
 
     news.sort(key=lambda x: x["timestamp"], reverse=True)
     return news
