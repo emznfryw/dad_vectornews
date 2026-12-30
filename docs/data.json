@@ -1,38 +1,55 @@
 {
   "date": "30 декабря",
-  "time": "10:13",
+  "time": "12:31",
   "tz": "CET",
-  "edition": "Утренний брифинг",
-  "updated_ts": 1798621994,
-  "fresh_count": 9,
-  "fresh_noise_count": 4,
+  "edition": "Дневной брифинг",
+  "updated_ts": 1798630306,
+  "fresh_count": 5,
+  "fresh_noise_count": 5,
   "top": [
     {
-      "id": "n1798621994_0",
-      "news_key": "ACHR:archer aviation partners with foreflight to integrate zee ai for atc transcription",
-      "company": "Archer Aviation",
-      "ticker": "ACHR",
-      "tone": "Позитив",
-      "short_line": "Интеграция ИИ для транскрипции управления воздушным движением"
+      "id": "n1798630306_0",
+      "news_key": "BA:faa orders wing inspections on 40 u.s. boeing 757-200s with scimitar winglets after 13 crack reports",
+      "company": "Boeing",
+      "ticker": "BA",
+      "tone": "Риск",
+      "short_line": "Проверка крыльев самолетов FAA"
     },
     {
-      "id": "n1798621994_5",
-      "news_key": "ORCL:oracle borrowing up to $16 billion to buy openai's jalapeño chips, the information reports",
+      "id": "n1798630306_2",
+      "news_key": "ORCL:oracle is borrowing up to $16 billion from broadcom to buy openai's jalapeño ai chips, according to the information",
       "company": "Oracle",
       "ticker": "ORCL",
-      "tone": "Риск",
-      "short_line": "Oracle привлекает кредит до 16 миллиардов на чипы OpenAI"
+      "tone": "Нейтрально",
+      "short_line": "Oracle привлекает кредит до 16 млрд у Broadcom"
     },
     {
-      "id": "n1798621994_7",
-      "news_key": "CATL:entech and catl team up to deploy sodium-ion storage in europe",
+      "id": "n1798630306_3",
+      "news_key": "CATL:catl and entech expand partnership to sodium-ion storage",
       "company": "CATL",
       "ticker": "CATL",
       "tone": "Позитив",
-      "short_line": "CATL и Entech запускают натрий-ионные накопители энергии в Европе"
+      "short_line": "Партнерство CATL и Entech в сфере батарей"
     }
   ],
   "important": [
+    {
+      "id": "n1798630306_3",
+      "news_key": "CATL:catl and entech expand partnership to sodium-ion storage",
+      "company": "CATL",
+      "ticker": "CATL",
+      "currency": "€",
+      "group": "Аккумуляторы (€)",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Партнерство CATL и Entech в сфере батарей",
+      "summary": "CATL и Entech расширили партнерство в области систем хранения энергии на основе натрий-ионных аккумуляторов. Соглашение расширяет присутствие технологий компании на европейском рынке.",
+      "source": "TaiyangNews",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVm1OVVFVdEpTLThTVXczTWtMOUVUWVlZZnl0dlVJLXRFNVZZUVJZdEx4dUV1QXFoUDFEMUw4WDl1VEFqdmh1TTkyeHVrZFNHeS1LWHZoZnVQaXl5Z3ozT0ZUdEVKT1JRYld5Q09DZ2JKRWdXRzNrd0s3RnlsZVJkdDZ4UEZ4ZlpQMWJQNEl3MXM5TkE?oc=5",
+      "published_ts": 1798629980,
+      "edition_date": "30 декабря"
+    },
     {
       "id": "n1798621994_1",
       "news_key": "BA:faa orders boeing 757 wing crack checks after 13 reports",
@@ -153,6 +170,23 @@
       "edition_date": "30 декабря"
     },
     {
+      "id": "n1798630306_2",
+      "news_key": "ORCL:oracle is borrowing up to $16 billion from broadcom to buy openai's jalapeño ai chips, according to the information",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Нейтрально",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Oracle привлекает кредит до 16 млрд у Broadcom",
+      "summary": "Oracle планирует привлечь до 16 млрд долларов от Broadcom для закупки чипов OpenAI. Сделка направлена на расширение инфраструктуры искусственного интеллекта компании.",
+      "source": "marketscreener.com",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPYXloLXAxMUN6LW5TOTRoQnhtdlk4OThqQ00xQ056alZrWTl6UXRpWU9OVTZ4QkFjbXZOdHFZZzR5S1FidWR1UnQzRU94ZFhUNGlhb1o4bjQwX2VqY2U4OXdnOVJ6TGhIdWY0LVhfMjJjVEFiNDZuTVZmZHRkdWlMeGplZVZuMWxjNnpOOFg5RmxXVUxlamJ1R3NmRzlYMlFqVDhRMnJvMDZIakN0a1VBYWpTZFhwNGRGVXhMeXhSUll4ZmRKZGlOYVVRQ2FBU2FJUE1yOHhvQzlFaUtVZDdkVHVIWGY?oc=5",
+      "published_ts": 1798598763,
+      "edition_date": "30 декабря"
+    },
+    {
       "id": "n1798621994_2",
       "news_key": "BA:amarillo bell boeing office awarded modification to support mv-22 aircraft",
       "company": "Boeing",
@@ -235,6 +269,23 @@
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOUlwVnZ3V0FQV0tPVE5CNkROX2lqd1VfWDJXZ0FtOGk3MG1DbTJDcjgwakE4blF1c3BMQ1VJWGpSZzJoc2QtTTFFLWVNc2M5OXNxdmU4aHVLQVVpQmsxMlN3NjNZd1E2ZkpBbV91bi1xMTkxZW95WTdCOTNiUHVpSkFMcnFURWlKbEhZM1FCTWlxMGZNdkFVd2tEVU5OZUVPNXlud0lYRERrX3d0YXh5eXNma21xanlvSzVtQjFhZw?oc=5",
       "published_ts": 1798571572,
       "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798630306_0",
+      "news_key": "BA:faa orders wing inspections on 40 u.s. boeing 757-200s with scimitar winglets after 13 crack reports",
+      "company": "Boeing",
+      "ticker": "BA",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Проверка крыльев самолетов FAA",
+      "summary": "Федеральное авиационное управление США потребовало провести внеочередную инспекцию крыльев на 40 самолетах Boeing 757-200 после обнаружения трещин.",
+      "source": "Avi-Go",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBXMjExdzZKRmFXX3JjdTZmXzRLLWpadGdFZlBkYWhGZmI2YnI5OTgwYndvbG5OeVlkNW54U3IwajQtQ3lEX0NKUC1XTWRMcjJOdXdXT2FXVmtqMGNBS2RQRmVVSTVndnNwbkl1cFkxeFVVWGc?oc=5",
+      "published_ts": 1798568002,
+      "edition_date": "30 декабря"
     },
     {
       "id": "n1798571593_10",
@@ -464,6 +515,23 @@
       "edition_date": "30 декабря"
     },
     {
+      "id": "n1798630306_1",
+      "news_key": "SPCX:elon musk says spacex pays 'same price as everyone else' for nvidia chips",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Условия закупки чипов Nvidia",
+      "summary": "Генеральный директор Илон Маск заявил, что SpaceX закупает чипы Nvidia на стандартных рыночных условиях.",
+      "source": "Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPR3hkNG1kZHdIZHlrd3NXZEpnNm5HWVlSQXZzMjhDUHRXcThDZldDdXZYZUsxc0lHaTlYcUl3cTlBczJQZHlsN3RWUTRtVW5mdEpseGxMZEFZdjJOemszbmhhVExIOS1RZFNMQmdMU1JRSGhIb2ltWTIxVnFrczlLNEtJbXhEeDZIcXkwR3R1NHNRbFZMa2VlSVFleE9VZWhqeGdqSjIzOVVac0tlMXFTOTFaWjI0TXBrTGNoSHhWMWg4X3RlU09RUm9teGxoQXhq?oc=5",
+      "published_ts": 1798547818,
+      "edition_date": "30 декабря"
+    },
+    {
       "id": "n1798575065_4",
       "news_key": "SPCE:virgin galactic's spaceshiptwo nears tourism goal with first solo flight from spaceport america - mashable",
       "company": "Virgin Galactic",
@@ -544,73 +612,43 @@
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbUNSbXZNZFQ4aVU2NWlwa2MwLXZpN0NOWFY3dURwTDhJTkZoUVZKZng4b0pDN2puUVRFRjdFOTZkXzBKTDl1NUxzNGw5Smx2SFk4QzdmMng5cjBhajdwdFU5SklfU0xVbHpqUlBVb1hDdmRfMW96U0pPZ0xFS0wxWWItdHg0Z2dna0VCLU91UUwzSXJNRGlj?oc=5",
       "published_ts": 1798507761,
       "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798571593_11",
-      "news_key": "T:utah to receive $1.07 million in $59 million at&t data breach settlement - cache valley daily",
-      "company": "AT&T",
-      "ticker": "T",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Риск",
-      "is_noise": false,
-      "short_line": "AT&T выплатит $59 млн по урегулированию утечки данных",
-      "summary": "Компания участвует в урегулировании иска на сумму $59 млн, связанного с утечкой данных пользователей. Подобные судебные издержки и репутационные риски могут негативно сказаться на финансовых результатах компании.",
-      "source": "Cache Valley Daily",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPcWRYOWdJTi1scjUtcEVIUFFqQmtEVGk1eU5tUUFicVZGNDJhR2RpNFc2SzFvOHhua2lRcmtrNlJUUkFGZ0paZUFhZFlpd3ZieTRpWGJfYTF2VHpOZlZOZjhnN0R0VmI2SlFjU3ZoTEFObzJVYVNiWWw4d1ZWc3JaRWJGc0M5T3dmaWRvaEp5T0RHajlRaVF5elU5bEtVNVU1T2RlUjJReHZmM2ZzSTcwNUZLQ3ppRTN1OWJwYjVKNE5hVUVGZ3RJZnBjU3NMUkNzbk9UVTBjTVNYNlBneXRMd2pWTldRWDFnSlZXckQzMA?oc=5",
-      "published_ts": 1798493266,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798575065_8",
-      "news_key": "T:oklahoma secures nearly $1m from at&t data breach settlement - aol.com",
-      "company": "AT&T",
-      "ticker": "T",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Риск",
-      "is_noise": false,
-      "short_line": "Штат Оклахома получил компенсацию за утечку данных AT&T",
-      "summary": "Штат Оклахома получил почти 1 миллион долларов в рамках урегулирования претензий, связанных с утечкой данных клиентов AT&T. Данный факт подчеркивает сохраняющиеся юридические и финансовые риски для компании из-за инцидентов с безопасностью информации.",
-      "source": "AOL.com",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1qdmRrQmtEZlVrMnVNODdkZU1GY2RKQkM1UzhpLTZpeFdsaXc4NlREZUdidmlFQnRfOW9kWWhXWndfTm1XeFlNNzZYVV9fUUt5TkxsdkZCeVp1WmVFWGQwZUZ5YnQtbnd2d0ZpeUZ0RkYxUlN5Si1SWi1vbzM?oc=5",
-      "published_ts": 1798490674,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798571593_12",
-      "news_key": "XBRANE:q3 2026 xbrane biopharma ab earnings call transcript - gurufocus",
-      "company": "Xbrane Biopharma",
-      "ticker": "XBRANE",
-      "currency": "kr",
-      "group": "Биотех (kr)",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "short_line": "Опубликована стенограмма квартального телефонного разговора компании.",
-      "summary": "Компания представила стенограмму телефонной конференции по итогам третьего квартала 2026 года. Документ содержит текущие операционные показатели и планы руководства.",
-      "source": "GuruFocus",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ZMUtQVkNXNXY1VFFrMzU4b2VnSjZTOV8wM3ppN0lHZjRHenFvMGEzY1B3dE1Nbm9heEFaUm5ZcWNvY2g1SU5tTXRMYmV4aURKdkJYUGZqYnNLUkZxOW5WTmdnSnZ2RUtPb1Bkcw?oc=5",
-      "published_ts": 1798183170,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798571593_9",
-      "news_key": "XTND:xtend ai robotics (nyse:xtnd) penny stock jumps 11% following $100.7 million backlog milestone - kalkine.ca",
-      "company": "XTEND AI Robotics",
-      "ticker": "XTND",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Позитив",
-      "is_noise": false,
-      "short_line": "XTEND AI Robotics достигла портфеля заказов на $100,7 млн",
-      "summary": "Компания отчиталась о достижении важного рубежа в $100,7 млн по объему невыполненных заказов. Рост портфеля контрактов подтверждает высокий спрос на продукцию компании и обеспечивает видимость будущей выручки.",
-      "source": "kalkine.ca",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWHhqVDlVXzV4LVl1a1E3V1g5OEdfUDRDRGJFU1pVSDFnZVlsWUR4aTFLZ3p1TXAwNWd1MmlHNWg3aElDZWU4U0ROSURFMzNTV05yem9LLVpjRTZpcm9yVVVqOWZPWUc4Z2xXLU04RXFMeTVKSG1vLUpybnp2dU50WGxLNkpNaFZ4LTBLMFQzVU5kUUphZXg1MTZfSC1jOUpGMzd4cDhrVzFsMGJGREhZcVdtU3RCUkdsRG9YMXVwRW9SOHkxVlprR0h5TTdhRWQ1b2c?oc=5",
-      "published_ts": 1798142820,
-      "edition_date": "29 декабря"
     }
   ],
   "noise": [
+    {
+      "id": "n1798630306_1004",
+      "news_key": "T:at&t's device offers draw on your dividend's cash",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Влияние акций на дивидендные выплаты компании",
+      "summary": "Аналитический материал о влиянии текущих маркетинговых предложений устройств на денежный поток компании для выплаты дивидендов.",
+      "source": "Trefis",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQa01XdW5pV3R5bGtzdmJCaDhVTTE1NHdsMGM0NUhEY2I2RWEyUENOZmlYLV83Ni1KNDdQYVFKUVhUWDFxczVvVzh6dU5SaDhQalUzalVnb29OSE1sVlg4ajhwbXE3X1E0YUlCSGRZWkhIRFNhcHM0T1dza19kb3NKNUhFbEx2bnU4bmxCckJYQjl1Y1lheEhBcm92MHE3YkwwV24xck9WWVFyT3M?oc=5",
+      "published_ts": 1798628678,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798630306_1003",
+      "news_key": "ORCL:how much further could oracle stock fall?",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Аналитический обзор возможных рисков падения акций",
+      "summary": "Публикация аналитического материала о возможных сценариях дальнейшего падения стоимости акций компании.",
+      "source": "Trefis",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMlAxeTE0eGtJaV9FOVlhUEF5LVZ0Q0xJRUJoMXo1a194R2dfQW9JOGd2dFg4T0wza1kwYmhwTHFSTTlDM0tTUjYzcDZ5VWxGUEE5cnhRS3Z5OFktc0dXME8wTEdXSUdjQVVRNm1pa0tEOUJnQ0x5dUdsaEF3RFZIclk5OWdtSmIxNUxaaktUYzlhM1VBbHpndDBDUkhxb2h3TGJVaDB3?oc=5",
+      "published_ts": 1798623841,
+      "edition_date": "30 декабря"
+    },
     {
       "id": "n1798619148_1001",
       "news_key": "SPCE:virgin galactic ceo converts 2,272 restricted stock units",
@@ -761,6 +799,23 @@
       "edition_date": "29 декабря"
     },
     {
+      "id": "n1798630306_1002",
+      "news_key": "PLTR:why michael burry is betting against palantir stock again",
+      "company": "Palantir",
+      "ticker": "PLTR",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Риск",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Ставки против акций фонда",
+      "summary": "Инвестор Майкл Бьюрри открыл новые короткие позиции против акций компании Palantir.",
+      "source": "Barchart.com",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQS2oxdlVxOEswUjFELXdnQ2JnMXhscGJaZklqZWxHUGFzb2dRS3BOdnZ1eXJja1Z2a1NYMkVEYl9CYWIzcENkMmd0SW0yTUFHUXQyVjYxSXJqeGhkSV9vZHFPMUJKcXZrNldrYnFSNm5Rc016aHN2NFd6c3UzUGlFN0l2ZDI3UVhEdWJBQUhZMEoxSnVCXy03RzdlUm1LWW1Lc19r?oc=5",
+      "published_ts": 1798554510,
+      "edition_date": "30 декабря"
+    },
+    {
       "id": "n1798571593_1002",
       "news_key": "CATL:leapmotor denies talks with catl on battery swaps for premium evs - electric vehicles",
       "company": "CATL",
@@ -775,6 +830,40 @@
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbkpjV1hOQW5vTUxKMllOQ3lsOWNabGZGQkdBOU9ya2VYaEhhdjBJQ2M0Vjczdm9qMWZUaG5CUGFrcVk5azNidHg4SVNtUXRuOWVsN0RoTkd6TlBjR3RmRXBDclZ6cEZ2dFhFam8ybmt2bmRsU2ZjZkFCXzMzT2lXVjJ5U2hnTEROdkcwSWVpUDMwUDc2RThxV2FLaU00M3pNaThXbUVtNDc5dw?oc=5",
       "published_ts": 1798539660,
       "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798630306_1001",
+      "news_key": "SPCE:morgan stanley maintains underweight on virgin galactic, cuts target to $1.75",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Снижение целевой цены аналитиками",
+      "summary": "Аналитики Morgan Stanley сохранили рейтинг Underweight для акций Virgin Galactic и снизили целевую цену до 1.75 доллара.",
+      "source": "scanx.trade",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUUxvaWhzSDZFbDNCbW00a2ZxdlJNVUVHSTJ0Tm92QVdvamw3czV5aGRCUmhiQ2V5RnpSRmxSamFGZ19QZTNHWGZ4aWpiYzRBc2hUaHBBX2drZEdiclpMN0dkLXdQcnBpQ1Fkd3hMa3RpRzVuRFNVTlJfUXoyRE1OQVJMWDUyYnRrZWJnLUk0dGlqUC1hbTBxcVJhQWs0aVBmWXdRcm8wZWswZDVNMnFhZFJucS1OUFE?oc=5",
+      "published_ts": 1798517927,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798630306_1000",
+      "news_key": "ACHR:archer aviation oem president sells $124k in common stock",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Продажа акций инсайдером",
+      "summary": "Президент OEM-подразделения Archer Aviation продал акции компании на сумму 124 тыс. долларов.",
+      "source": "Investing.com",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOclVXT0x5anF5M01pRHUzbmp6M3M2WjM3RzlKUVlwT0k2YWpZQXpiZk5uMlM2OVZuWjZoRlJfaUw2LUVnYWt0TWstcWp5bTFwS2RRcVhVNXhUX3hjX3hPTmhqRVBHbW9iRXFPQ3VrZFRrZUQ1WFp4dnVtSTRSaDRSbHlVdXo1RlBDOXZOY04xa0cxQmlYZXQ4QkpzYkRHY18zRGp6RnVCZm8tZEk5YnJMMlZROXlMRG9zR2JvV0lR?oc=5",
+      "published_ts": 1798507996,
+      "edition_date": "30 декабря"
     },
     {
       "id": "n1798621994_1000",
@@ -825,39 +914,6 @@
       "source": "TipRanks",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CLUFuR2d1YTNwSHhtN3k0WEZucnNNRmJ2anBMN1F6TE1NWldWWnBjVXZsZDVtbUw5eXBxTE9oWDllQzRzc1o5SlZlbmhaWWoxVDZyWGV5dHU?oc=5",
       "published_ts": 1798135202,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798575065_1003",
-      "news_key": "UMAC:unusual machines (nyseamerican:umac) stock jumps 5.8% - here's why - marketbeat",
-      "company": "Unusual Machines",
-      "ticker": "UMAC",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "short_line": "Колебания котировок акций Unusual Machines",
-      "summary": "Акции Unusual Machines демонстрируют разнонаправленную динамику без фундаментальных корпоративных новостей. Изменения цены отражают текущую рыночную волатильность актива.",
-      "source": "MarketBeat",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWVVWNXIzMGc1UWNKTEQ5QUVPemJCa3pxUDVsWDA1U0RwbXFqLS1uSTZjMjJLTTlXWkJ0dWNNZTVBc09WSHEwbnZQdTNyM3dRQ29UT2J6czNDckh4NW45dUh0NVBvamJHRDRHeExHVlJ4X21pc1NVNlRERHJ6dlNDZ1gyeE5UR1NRN2xYWS1HZUdsY3NHOUtZNExqUlU1X2RXTDZEcmgtOEd0cjJoMGRQZU5xaldVQkZwWjdV?oc=5",
-      "published_ts": 1798134422,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798619148_1002",
-      "news_key": "UMAC:unusual machines (nyseamerican:umac) stock price down 4.2% - here's why",
-      "company": "Unusual Machines",
-      "ticker": "UMAC",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Риск",
-      "is_noise": true,
-      "is_top": false,
-      "short_line": "Снижение котировок акций компании на рынке",
-      "summary": "Акции Unusual Machines снизились в цене на 4.2% без появления новых корпоративных событий. Динамика обусловлена текущими рыночными колебаниями.",
-      "source": "MarketBeat",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbEl2Wnl0d1V3RmpMc1RHN1RYd2NVREJMekRCR3BVczJmdGZiS3FUb1VycF9MRzRQaHV4aXFOa09zemFKaVlPTWVhdGlnajVxVXoyMHl5RGRFSUwtLTJ0WTdtaWJZSU52c1luRTJXSHVxMHdOcXJJTnU2b0JDQU84OERTUTlsbkd0T2ZJZjFlQlNSRHlRUDk1Qi1xT2xOQ09OWWVtVU9YUnVSR3JaT2lMa1RNeTFzVlQyMlk0aXZHNnVNQQ?oc=5",
-      "published_ts": 1798047749,
       "edition_date": "30 декабря"
     }
   ],
@@ -1140,7 +1196,7 @@
         ]
       ],
       "news_count": 5,
-      "noise_count": 3
+      "noise_count": 4
     },
     {
       "ticker": "BA",
@@ -1419,7 +1475,7 @@
           160.87
         ]
       ],
-      "news_count": 5,
+      "news_count": 6,
       "noise_count": 0
     },
     {
@@ -2260,7 +2316,7 @@
         ]
       ],
       "news_count": 3,
-      "noise_count": 3
+      "noise_count": 4
     },
     {
       "ticker": "SPCX",
@@ -2539,7 +2595,7 @@
           154.5
         ]
       ],
-      "news_count": 5,
+      "news_count": 6,
       "noise_count": 0
     },
     {
@@ -2820,7 +2876,7 @@
         ]
       ],
       "news_count": 1,
-      "noise_count": 2
+      "noise_count": 3
     },
     {
       "ticker": "UMAC",
@@ -3100,7 +3156,7 @@
         ]
       ],
       "news_count": 0,
-      "noise_count": 2
+      "noise_count": 0
     },
     {
       "ticker": "XTND",
@@ -3379,7 +3435,7 @@
           2.6
         ]
       ],
-      "news_count": 1,
+      "news_count": 0,
       "noise_count": 1
     },
     {
@@ -3659,8 +3715,8 @@
           115.26
         ]
       ],
-      "news_count": 3,
-      "noise_count": 1
+      "news_count": 4,
+      "noise_count": 2
     },
     {
       "ticker": "T",
@@ -3939,8 +3995,8 @@
           24.41
         ]
       ],
-      "news_count": 3,
-      "noise_count": 1
+      "news_count": 1,
+      "noise_count": 2
     },
     {
       "ticker": "ACTI",
@@ -3950,11 +4006,11 @@
       "profile": "Шведская биотехнологическая компания из Лунда, разрабатывающая препараты для лечения онкологических и тяжёлых воспалительных заболеваний (Tasquinimod, Laquinimod). Новости выходят нечасто, но критически важны результаты клинических фаз и финансирование.",
       "currency": "kr",
       "exchange": "Nasdaq Stockholm",
-      "market_ts": 1798621686,
+      "market_ts": 1798629471,
       "trading_start": 1798617600,
       "trading_end": 1798632120,
-      "price": 2.845,
-      "change_pct": 0.18,
+      "price": 2.835,
+      "change_pct": -0.18,
       "low_52w": 2.79,
       "high_52w": 9.43,
       "sparkline": [
@@ -3963,7 +4019,7 @@
         2.83,
         2.825,
         2.84,
-        2.845
+        2.835
       ],
       "history": [
         [
@@ -4220,7 +4276,7 @@
         ],
         [
           1798617600,
-          2.845
+          2.835
         ]
       ],
       "news_count": 0,
@@ -4234,11 +4290,11 @@
       "profile": "Шведский разработчик биосимиляров (аналогов сложных биологических лекарств после истечения патентов), флагманский продукт — Ximluci (в США — Lucamzi) для офтальмологии. Ключевые события: одобрения регуляторов, продажи в Европе/США и партнёрские сделки.",
       "currency": "kr",
       "exchange": "Nasdaq Stockholm",
-      "market_ts": 1798621867,
+      "market_ts": 1798629680,
       "trading_start": 1798617600,
       "trading_end": 1798632120,
-      "price": 11.05,
-      "change_pct": 0.0,
+      "price": 10.95,
+      "change_pct": -0.9,
       "low_52w": 5.421,
       "high_52w": 20.0,
       "sparkline": [
@@ -4247,7 +4303,7 @@
         11.6,
         11.2,
         11.05,
-        11.05
+        10.95
       ],
       "history": [
         [
@@ -4504,10 +4560,10 @@
         ],
         [
           1798617600,
-          11.05
+          10.95
         ]
       ],
-      "news_count": 1,
+      "news_count": 0,
       "noise_count": 0
     },
     {
@@ -4518,11 +4574,11 @@
       "profile": "Крупнейший в мире производитель аккумуляторов для электромобилей и систем хранения энергии (поставщик Tesla, BMW и др.). В фокусе: новые поколения батарей (натрий-ионные, сверхбыстрая зарядка), европейские заводы и геополитические ограничения США.",
       "currency": "€",
       "exchange": "Frankfurt",
-      "market_ts": 1798619668,
+      "market_ts": 1798621997,
       "trading_start": 1798614000,
       "trading_end": 1798664400,
-      "price": 37.105,
-      "change_pct": 4.33,
+      "price": 37.1,
+      "change_pct": 4.32,
       "low_52w": 34.0,
       "high_52w": 86.88,
       "sparkline": [
@@ -4531,7 +4587,7 @@
         36.1,
         35.21,
         35.565,
-        37.105
+        37.1
       ],
       "history": [
         [
@@ -4788,10 +4844,10 @@
         ],
         [
           1798614000,
-          37.105
+          37.1
         ]
       ],
-      "news_count": 8,
+      "news_count": 9,
       "noise_count": 1
     }
   ]
