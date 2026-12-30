@@ -255,6 +255,8 @@ def save_webapp_data(
             "is_noise": is_noise,
             "is_official": bool(item.get("is_official")),
             "is_top": bool(ai_data and ai_data.get("is_top") and not is_noise),
+            "event_type": (ai_data.get("event_type", "news") if ai_data and not is_noise else "news"),
+            "highlights": (ai_data.get("highlights", []) if ai_data and not is_noise else []),
             "short_line": (ai_data.get("short_line") if ai_data else item["title"]),
             "summary": (ai_data.get("summary") if ai_data else item["title"]),
             "source": item.get("source") or "Источник",
@@ -377,6 +379,7 @@ def build_merged_top_cards(new_important, prev_top, important_cards, date_str, n
             "ticker": card["ticker"],
             "tone": card.get("tone", "Нейтрально"),
             "is_official": bool(card.get("is_official")),
+            "event_type": card.get("event_type", "news"),
             "short_line": short,
         }
 
@@ -546,6 +549,156 @@ def clean_html(raw_text):
     """Убираем HTML-теги из короткого описания новости."""
     no_tags = re.sub(r"<[^>]+>", " ", raw_text or "")
     return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
+
+
+DOMAIN_SOURCE_LABELS = {
+    "finance.yahoo.com": "Yahoo Finance",
+    "reuters.com": "Reuters",
+    "bloomberg.com": "Bloomberg",
+    "wsj.com": "WSJ",
+    "cnbc.com": "CNBC",
+    "barrons.com": "Barron's",
+    "marketwatch.com": "MarketWatch",
+    "fool.com": "The Motley Fool",
+    "trefis.com": "Trefis",
+    "247wallst.com": "24/7 Wall St.",
+    "investing.com": "Investing.com",
+    "seekingalpha.com": "Seeking Alpha",
+    "benzinga.com": "Benzinga",
+    "tipranks.com": "TipRanks",
+    "globenewswire.com": "GlobeNewswire",
+    "businesswire.com": "Business Wire",
+    "prnewswire.com": "PR Newswire",
+    "accesswire.com": "ACCESSWIRE",
+    "theglobeandmail.com": "The Globe and Mail",
+    "tikr.com": "TIKR",
+    "gurufocus.com": "GuruFocus",
+}
+
+
+def clean_direct_url(url):
+    """Убираем лишние RSS-параметры слежения (?.tsrc=rss, utm_*), оставляя чистую прямую ссылку."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+        if not parts.query:
+            return url
+        kept = [
+            (k, v)
+            for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=False)
+            if k.lower() not in (".tsrc", "yptr", "guccounter") and not k.lower().startswith("utm_")
+        ]
+        new_query = urllib.parse.urlencode(kept)
+        return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, new_query, parts.fragment))
+    except Exception:
+        return url
+
+
+LOW_SIGNAL_DOMAINS = {
+    "trefis.com",
+    "fool.com",
+    "247wallst.com",
+    "zacks.com",
+    "simplywall.st",
+    "insidermonkey.com",
+    "tikr.com",
+}
+
+
+def is_low_signal_url(url):
+    """Определяем блоговые/оценочные площадки (Trefis, Motley Fool и др.), чтобы не вытесняли реальные новости."""
+    try:
+        host = (urllib.parse.urlsplit(url).netloc or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        return any(host == d or host.endswith("." + d) for d in LOW_SIGNAL_DOMAINS)
+    except Exception:
+        return False
+
+
+def source_label_from_url(url):
+    """Превращаем домен прямой ссылки в аккуратное название издания."""
+    try:
+        host = (urllib.parse.urlsplit(url).netloc or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        if host in DOMAIN_SOURCE_LABELS:
+            return DOMAIN_SOURCE_LABELS[host]
+        for domain, label in DOMAIN_SOURCE_LABELS.items():
+            if host.endswith("." + domain):
+                return label
+        return host or "Источник"
+    except Exception:
+        return "Источник"
+
+
+def fetch_yahoo_rss(company, max_age_days=7):
+    """Забираем свежие новости с ПРЯМЫМИ ссылками через Yahoo Finance RSS (без редиректа Google News)."""
+    symbol = company.get("quote_symbol") or company["ticker"]
+    url = f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={urllib.parse.quote(symbol)}&region=US&lang=en-US"
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+
+    raw_xml = None
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                raw_xml = response.read()
+            break
+        except Exception:
+            if attempt == 0:
+                time.sleep(1.5)
+                continue
+            return []
+
+    try:
+        root = ET.fromstring(raw_xml)
+    except Exception:
+        return []
+
+    cutoff_ts = time.time() - max_age_days * 86400
+    news = []
+    seen_norm = set()
+
+    for item in root.findall("./channel/item"):
+        title = (item.findtext("title") or "").strip()
+        raw_link = (item.findtext("link") or "").strip()
+        pub_date = (item.findtext("pubDate") or "").strip()
+        snippet = clean_html(item.findtext("description"))[:320]
+
+        if not title or not raw_link:
+            continue
+        title_lower = title.lower()
+        if not any(word in title_lower for word in company["must_have"]):
+            continue
+        if any(bad in title_lower for bad in SKIP_PHRASES):
+            continue
+
+        try:
+            timestamp = email.utils.parsedate_to_datetime(pub_date).timestamp()
+        except Exception:
+            timestamp = 0.0
+        if timestamp < cutoff_ts:
+            continue
+
+        link = clean_direct_url(raw_link)
+        source = source_label_from_url(link)
+        norm_key = normalize_news_id(company["ticker"], title, source)
+        if norm_key in seen_norm:
+            continue
+        seen_norm.add(norm_key)
+
+        news.append(
+            {
+                "title": title,
+                "link": link,
+                "source": source,
+                "snippet": snippet or title,
+                "timestamp": timestamp,
+                "is_direct": True,
+            }
+        )
+
+    news.sort(key=lambda x: x["timestamp"], reverse=True)
+    return news
 
 
 def _fetch_google_rss_feed(query_text, hl="en-US", gl="US", ceid="US:en"):
@@ -793,20 +946,50 @@ def main():
         if index > 0:
             time.sleep(0.5)  # Маленькая пауза, чтобы Google News не ограничивал запросы
 
-        # Сначала собираем официальные первоисточники (SEC EDGAR, MFN Nasdaq Stockholm, CATL Official)
+        # 1) Официальные первоисточники (SEC EDGAR, MFN Nasdaq Stockholm, CATL Official)
         official_items = fetch_official_news(company)
 
+        # 2) Прямые ссылки через Yahoo Finance RSS (без редиректа Google News)
+        yahoo_items = fetch_yahoo_rss(company)
+
+        # 3) Google News RSS (добавляет шведскую прессу и профильные авиа/космо-издания)
         rss_items = []
         try:
             rss_items = fetch_news(company)
         except Exception as error:
             print(f"  {company['ticker']}: не удалось загрузить Google News ({error})")
 
-        if not official_items and not rss_items:
+        if not official_items and not yahoo_items and not rss_items:
             continue
 
-        # Официальные документы идут первыми — чтобы шум из СМИ не вытеснял первоисточник
-        items = official_items + rss_items
+        # Приоритет:
+        # 1) официальные документы (SEC / MFN / CATL)
+        # 2) прямые деловые новости из Yahoo RSS (без блогов Trefis/Motley Fool, чтобы не забить слоты)
+        # 3) Google News RSS (с подменой редиректа на прямую ссылку Yahoo, если заголовок совпал!)
+        # 4) блоговые статьи Yahoo — только если остались свободные слоты
+        yahoo_by_norm = {}
+        yahoo_primary = []
+        yahoo_secondary = []
+        for y_item in yahoo_items:
+            yk = normalize_news_id(company["ticker"], y_item["title"], y_item.get("source", ""))
+            yahoo_by_norm.setdefault(yk, y_item)
+            if is_low_signal_url(y_item["link"]):
+                yahoo_secondary.append(y_item)
+            else:
+                yahoo_primary.append(y_item)
+
+        # Обновляем Google News прямыми ссылками там, где статья есть в Yahoo RSS
+        for g_item in rss_items:
+            gk = normalize_news_id(company["ticker"], g_item["title"], g_item.get("source", ""))
+            matched_y = yahoo_by_norm.get(gk)
+            if matched_y:
+                g_item["link"] = matched_y["link"]
+                g_item["is_direct"] = True
+                if len(matched_y.get("snippet", "")) > len(g_item.get("snippet", "")):
+                    g_item["snippet"] = matched_y["snippet"]
+
+        # Оставляем место и для Yahoo (до 3 деловых), и для Google News (Reuters / DI / профильные СМИ)
+        items = official_items + yahoo_primary[:3] + rss_items + yahoo_primary[3:] + yahoo_secondary
         max_cands = CANDIDATES_PER_COMPANY + (1 if official_items else 0)
 
         fresh_candidates = []
@@ -833,6 +1016,8 @@ def main():
             }
             if item.get("is_official"):
                 cand_payload["is_official"] = True
+            if item.get("event_hint"):
+                cand_payload["event_hint"] = item["event_hint"]
             fresh_candidates.append(cand_payload)
             if len(fresh_candidates) >= max_cands:
                 break
@@ -984,8 +1169,10 @@ def main():
                 else picked["item"]["title"]
             )
             off_mark = "🏛 " if picked["item"].get("is_official") else ""
+            ev_type = ai_data.get("event_type", "news") if ai_data else "news"
+            ev_mark = "📊 " if ev_type == "earnings" else ("🎙 " if ev_type == "speech" else "")
             top_lines.append(
-                f"{dot} {off_mark}<code>{company['ticker']}</code> — {html.escape(short)}"
+                f"{dot} {off_mark}{ev_mark}<code>{company['ticker']}</code> — {html.escape(short)}"
             )
         blocks.append("<blockquote>" + "\n".join(top_lines) + "</blockquote>")
 

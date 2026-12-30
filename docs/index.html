@@ -478,6 +478,63 @@
       vertical-align: middle;
     }
 
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .type-badge.earnings {
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+    }
+
+    .type-badge.speech {
+      color: #d8b4fe;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+    }
+
+    .highlights-box {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(7, 8, 11, 0.56);
+      border: 1px solid var(--border-soft);
+    }
+
+    .highlights-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 6px;
+    }
+
+    .highlights-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      line-height: 1.46;
+      color: #d8dde8;
+    }
+
+    .highlights-list li::marker {
+      color: var(--gold);
+    }
+
     .card-meta-wrap {
       display: flex;
       align-items: center;
@@ -1882,6 +1939,7 @@
                   <span class="brief-company">${escapeHtml(item.company)}</span>
                   <span class="brief-ticker">${escapeHtml(item.ticker)}</span>
                   ${item.is_official ? `<span class="official-badge">🏛 Официально</span>` : ""}
+                  ${item.event_type === "earnings" ? `<span class="type-badge earnings">📊 Отчёт</span>` : (item.event_type === "speech" ? `<span class="type-badge speech">🎙 Выступление</span>` : "")}
                 </div>
                 <div class="brief-text">${escapeHtml(item.short_line || item.summary)}</div>
               </div>
@@ -1951,6 +2009,21 @@
       const noiseTag = item.is_noise ? " · ШУМ" : "";
       const isOfficial = Boolean(item.is_official);
       const officialBadge = isOfficial ? `<span class="official-badge">🏛 Официально</span>` : "";
+      const evType = item.event_type || "news";
+      const typeBadge = evType === "earnings"
+        ? `<span class="type-badge earnings">📊 Отчётность</span>`
+        : (evType === "speech" ? `<span class="type-badge speech">🎙 Выступление</span>` : "");
+      const highlights = Array.isArray(item.highlights) ? item.highlights.filter(Boolean) : [];
+      const highlightsHtml = highlights.length
+        ? `
+          <div class="highlights-box">
+            <div class="highlights-title">${evType === "earnings" ? "Ключевые цифры отчёта" : "Главные тезисы"}</div>
+            <ul class="highlights-list">
+              ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+          </div>
+        `
+        : "";
       const linkLabel = isOfficial ? "Документ ↗" : "Оригинал ↗";
 
       return `
@@ -1971,9 +2044,11 @@
             </span>
           </div>
           <p class="card-summary">${escapeHtml(item.summary)}</p>
+          ${highlightsHtml}
           <div class="card-foot">
             <div class="card-meta-wrap">
               ${officialBadge}
+              ${typeBadge}
               <span class="card-meta">${relTime ? `${escapeHtml(relTime)} · ` : ""}${escapeHtml(item.source || "Источник")}</span>
             </div>
             <a class="source-link" href="${escapeHtml(item.link)}" data-url="${escapeHtml(item.link)}" target="_blank" rel="noopener">

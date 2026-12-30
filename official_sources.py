@@ -35,6 +35,18 @@ SEC_ITEM_LABELS = {
 
 MAX_DOC_BYTES = 262144  # Читаем максимум 256 КБ HTML, чтобы не качать многомегабайтные 10-K целиком
 MAX_TEXT_CHARS = 1600
+MAX_REPORT_CHARS = 4200  # Для квартальных отчётов и выступлений берём больше текста ради всех ключевых цифр
+
+EARNINGS_RE = re.compile(
+    r"(delårsrapport|bokslutskommunik|årsredovisning|interim report|quarterly report|"
+    r"year-end report|full-year|financial results|earnings release|q[1-4]\s*20\d\d\s+results)",
+    flags=re.I,
+)
+SPEECH_RE = re.compile(
+    r"(summit|keynote|conference|investor day|capital markets day|fireside chat|"
+    r"earnings call|webcast|ceo\s+highlights|chairman|forum)",
+    flags=re.I,
+)
 
 
 def _strip_html(raw_html):
@@ -127,7 +139,7 @@ def _parse_sec_timestamp(acceptance_dt, filing_date):
     return 0.0
 
 
-def _extract_sec_body(raw_html):
+def _extract_sec_body(raw_html, max_chars=MAX_TEXT_CHARS):
     """Достаём суть документа SEC, пропуская стандартную титульную шапку формы."""
     text = _strip_html(raw_html)
     if not text:
@@ -140,10 +152,10 @@ def _extract_sec_body(raw_html):
     sig_match = re.search(r"\bSIGNATURES\b\s+Pursuant to the requirements", text, flags=re.I)
     if sig_match and sig_match.start() > 180:
         text = text[: sig_match.start()]
-    return text.strip()[:MAX_TEXT_CHARS]
+    return text.strip()[:max_chars]
 
 
-def _try_fetch_sec_exhibit99(cik_int, acc_nodash, sec_headers):
+def _try_fetch_sec_exhibit99(cik_int, acc_nodash, sec_headers, max_chars=MAX_TEXT_CHARS):
     """Если 8-K ссылается на Exhibit 99.1 (пресс-релиз) — пробуем достать его текст."""
     index_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/index.json"
     try:
@@ -154,10 +166,10 @@ def _try_fetch_sec_exhibit99(cik_int, acc_nodash, sec_headers):
             low = name.lower()
             if ("99" in low or "ex99" in low) and low.endswith((".htm", ".html")):
                 ex_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/{name}"
-                ex_html = _http_get_text(ex_url, headers=sec_headers, timeout=12)
+                ex_html = _http_get_text(ex_url, headers=sec_headers, timeout=20)
                 ex_text = _strip_html(ex_html)
                 if len(ex_text) > 200:
-                    return ex_text[:MAX_TEXT_CHARS]
+                    return ex_text[:max_chars]
     except Exception:
         pass
     return ""
@@ -221,34 +233,40 @@ def fetch_sec_filings(company, max_age_days=7, max_items=3):
         acc_nodash = acc.replace("-", "")
         link = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/{doc}"
 
+        is_earnings_doc = form in ("10-Q", "10-K", "20-F") or "2.02" in codes
+        text_limit = MAX_REPORT_CHARS if is_earnings_doc else MAX_TEXT_CHARS
+
         snippet = ""
         try:
             time.sleep(0.15)
             doc_html = _http_get_text(link, headers={"User-Agent": SEC_USER_AGENT}, timeout=20)
-            snippet = _extract_sec_body(doc_html)
+            snippet = _extract_sec_body(doc_html, max_chars=text_limit)
             # Для 8-K с отчётностью (2.02), пресс-релизом (7.01) или ссылкой на Exhibit 99.1
             # стараемся вытащить сам текст пресс-релиза из Exhibit 99.1 — там все реальные цифры
             wants_exhibit = form.startswith("8-K") and (
                 "99.1" in snippet or "2.02" in codes or "7.01" in codes
             )
             if wants_exhibit:
-                ex_text = _try_fetch_sec_exhibit99(cik_int, acc_nodash, sec_headers)
+                ex_text = _try_fetch_sec_exhibit99(
+                    cik_int, acc_nodash, sec_headers, max_chars=text_limit
+                )
                 if ex_text:
-                    snippet = f"Пресс-релиз (SEC Exhibit 99.1): {ex_text}"[:MAX_TEXT_CHARS]
+                    snippet = f"Пресс-релиз (SEC Exhibit 99.1): {ex_text}"[:text_limit]
         except Exception:
             snippet = title
 
-        results.append(
-            {
-                "title": title,
-                "link": link,
-                "source": f"SEC {form}",
-                "snippet": snippet or title,
-                "timestamp": ts,
-                "is_official": True,
-                "custom_id": f"{company['ticker']}:sec:{acc}",
-            }
-        )
+        item_dict = {
+            "title": title,
+            "link": link,
+            "source": f"SEC {form}",
+            "snippet": snippet or title,
+            "timestamp": ts,
+            "is_official": True,
+            "custom_id": f"{company['ticker']}:sec:{acc}",
+        }
+        if is_earnings_doc:
+            item_dict["event_hint"] = "earnings"
+        results.append(item_dict)
         if len(results) >= max_items:
             break
 
@@ -280,28 +298,38 @@ def fetch_mfn_releases(company, max_age_days=7, max_items=3):
         if not title or not link or ts < cutoff_ts:
             continue
 
+        event_hint = (
+            "earnings"
+            if EARNINGS_RE.search(title)
+            else ("speech" if SPEECH_RE.search(title) else None)
+        )
+        text_limit = MAX_REPORT_CHARS if event_hint == "earnings" else (
+            3000 if event_hint == "speech" else MAX_TEXT_CHARS
+        )
+
         body_text = ""
         try:
             time.sleep(0.2)
-            page_html = _http_get_text(link, timeout=12)
+            page_html = _http_get_text(link, timeout=20)
             parser = _ClassBlockTextExtractor("mfn-body")
             parser.feed(page_html)
-            body_text = parser.get_text()[:MAX_TEXT_CHARS]
+            body_text = parser.get_text()[:text_limit]
         except Exception:
             body_text = ""
 
         snippet = body_text if len(body_text) >= 80 else (rss_desc or title)
-        results.append(
-            {
-                "title": title,
-                "link": link,
-                "source": "MFN · Nasdaq Stockholm",
-                "snippet": snippet[:MAX_TEXT_CHARS],
-                "timestamp": ts,
-                "is_official": True,
-                "custom_id": f"{company['ticker']}:mfn:{link.rstrip('/').split('/')[-1].lower()}",
-            }
-        )
+        entry = {
+            "title": title,
+            "link": link,
+            "source": "MFN · Nasdaq Stockholm",
+            "snippet": snippet[:text_limit],
+            "timestamp": ts,
+            "is_official": True,
+            "custom_id": f"{company['ticker']}:mfn:{link.rstrip('/').split('/')[-1].lower()}",
+        }
+        if event_hint:
+            entry["event_hint"] = event_hint
+        results.append(entry)
         if len(results) >= max_items:
             break
 
@@ -345,11 +373,20 @@ def fetch_catl_releases(company, max_age_days=7, max_items=3):
         if ts and ts < cutoff_ts:
             continue
 
+        event_hint = (
+            "earnings"
+            if EARNINGS_RE.search(title)
+            else ("speech" if SPEECH_RE.search(title) else None)
+        )
+        text_limit = MAX_REPORT_CHARS if event_hint == "earnings" else (
+            3000 if event_hint == "speech" else MAX_TEXT_CHARS
+        )
+
         link = f"https://www.catl.com{rel_path}"
         body_text = ""
         try:
             time.sleep(0.2)
-            art_html = _http_get_text(link, timeout=12)
+            art_html = _http_get_text(link, timeout=20)
             if not ts:
                 dm2 = re.search(
                     r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+20\d{2}",
@@ -374,22 +411,23 @@ def fetch_catl_releases(company, max_age_days=7, max_items=3):
                 for p in re.findall(r"<p[^>]*>(.*?)</p>", art_html, flags=re.S | re.I)
             ]
             paragraphs = [p for p in paragraphs if len(p) > 40]
-            body_text = " ".join(paragraphs)[:MAX_TEXT_CHARS]
+            body_text = " ".join(paragraphs)[:text_limit]
         except Exception:
             if ts < cutoff_ts:
                 continue
 
-        results.append(
-            {
-                "title": title,
-                "link": link,
-                "source": "CATL Official",
-                "snippet": body_text or title,
-                "timestamp": ts,
-                "is_official": True,
-                "custom_id": f"{company['ticker']}:catl:{rel_path}",
-            }
-        )
+        entry = {
+            "title": title,
+            "link": link,
+            "source": "CATL Official",
+            "snippet": body_text or title,
+            "timestamp": ts,
+            "is_official": True,
+            "custom_id": f"{company['ticker']}:catl:{rel_path}",
+        }
+        if event_hint:
+            entry["event_hint"] = event_hint
+        results.append(entry)
         if len(results) >= max_items:
             break
 
