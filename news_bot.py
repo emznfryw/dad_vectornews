@@ -129,21 +129,25 @@ def fetch_quote(company):
         if price is None and history:
             price = history[-1][1]
 
-        prev_close = history[-2][1] if len(history) >= 2 else meta.get("chartPreviousClose")
-        change_pct = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
-
-        # Если текущая внутридневная цена отличается от последней точки — аккуратно обновим хвост графика
-        # Ориентируемся на regularMarketTime с биржи (а не системное время), чтобы после закрытия
-        # европейских бирж и в выходные не добавлялась лишняя дублирующая точка
-        if price is not None and history:
+        # Сначала синхронизируем текущую/последнюю биржевую цену с хвостом графика по regularMarketTime:
+        # ночью у европейских бумаг Yahoo иногда отдаёт close=None за последний день,
+        # но правильную цену закрытия держит в regularMarketPrice — тогда добавляем этот день в history,
+        # чтобы процент за день считался ровно от предыдущего торгового дня (а не через день)
+        if price is not None:
             rounded_price = round(float(price), 4)
-            market_ts = int(meta.get("regularMarketTime") or history[-1][0])
-            last_day = datetime.fromtimestamp(history[-1][0], tz=TIMEZONE).date()
-            market_day = datetime.fromtimestamp(market_ts, tz=TIMEZONE).date()
-            if market_day <= last_day:
-                history[-1][1] = rounded_price
+            market_ts = int(meta.get("regularMarketTime") or (history[-1][0] if history else time.time()))
+            if history:
+                last_day = datetime.fromtimestamp(history[-1][0], tz=TIMEZONE).date()
+                market_day = datetime.fromtimestamp(market_ts, tz=TIMEZONE).date()
+                if market_day <= last_day:
+                    history[-1][1] = rounded_price
+                else:
+                    history.append([market_ts, rounded_price])
             else:
                 history.append([market_ts, rounded_price])
+
+        prev_close = history[-2][1] if len(history) >= 2 else meta.get("chartPreviousClose")
+        change_pct = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
 
         sparkline = [pt[1] for pt in history[-6:]]
         raw_exchange = meta.get("fullExchangeName") or meta.get("exchangeName") or ""
@@ -234,16 +238,19 @@ def save_webapp_data(
         for idx, (picked, ai_data) in enumerate(noise_entries)
     ]
 
-    # В обычном режиме аккуратно сохраняем историю (последние 35 событий + 15 фона),
+    # В обычном режиме аккуратно сохраняем историю (последние 35 событий + 18 фона),
     # чтобы при малом выпуске лента не пустела
     prev_important = []
     prev_noise = []
-    if merge_history and os.path.exists(WEBAPP_DATA_FILE):
+    prev_portfolio = []
+    if os.path.exists(WEBAPP_DATA_FILE):
         try:
             with open(WEBAPP_DATA_FILE, encoding="utf-8") as file:
                 prev_data = json.load(file)
-            prev_important = prev_data.get("important", [])
-            prev_noise = prev_data.get("noise", [])
+            if merge_history:
+                prev_important = prev_data.get("important", [])
+                prev_noise = prev_data.get("noise", [])
+            prev_portfolio = prev_data.get("portfolio", [])
         except Exception:
             pass
 
@@ -291,10 +298,40 @@ def save_webapp_data(
         t = card["ticker"]
         noise_count_by_ticker[t] = noise_count_by_ticker.get(t, 0) + 1
 
+    portfolio = build_portfolio_snapshot(
+        quotes,
+        news_count_by_ticker,
+        noise_count_by_ticker,
+        prev_portfolio=prev_portfolio,
+    )
+
+    payload = {
+        "date": date_str,
+        "time": time_str,
+        "edition": edition,
+        "updated_ts": now_ts,
+        "fresh_count": len(new_important),
+        "fresh_noise_count": len(new_noise),
+        "top": top_cards,
+        "important": important_cards,
+        "noise": noise_cards,
+        "portfolio": portfolio,
+    }
+    with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
+        json.dump(payload, file, ensure_ascii=False, indent=2)
+    return len(important_cards), len(noise_cards)
+
+
+def build_portfolio_snapshot(quotes, news_counts, noise_counts, prev_portfolio=None):
+    """Собираем массив из 14 компаний; если биржа временно не ответила — сохраняем прошлую котировку."""
+    prev_by_ticker = {item.get("ticker"): item for item in (prev_portfolio or [])}
     portfolio = []
     for company in COMPANIES:
         ticker = company["ticker"]
-        q = quotes.get(ticker, {})
+        q = quotes.get(ticker) or {}
+        prev = prev_by_ticker.get(ticker) or {}
+        use_prev = q.get("price") is None and prev.get("price") is not None
+        src = prev if use_prev else q
         portfolio.append(
             {
                 "ticker": ticker,
@@ -303,30 +340,18 @@ def save_webapp_data(
                 "sector_note": company.get("sector_note", ""),
                 "profile": company.get("profile", ""),
                 "currency": company.get("currency", "$"),
-                "exchange": q.get("exchange", ""),
-                "price": q.get("price"),
-                "change_pct": q.get("change_pct"),
-                "low_52w": q.get("low_52w"),
-                "high_52w": q.get("high_52w"),
-                "sparkline": q.get("sparkline", []),
-                "history": q.get("history", []),
-                "news_count": news_count_by_ticker.get(ticker, 0),
-                "noise_count": noise_count_by_ticker.get(ticker, 0),
+                "exchange": src.get("exchange", ""),
+                "price": src.get("price"),
+                "change_pct": src.get("change_pct"),
+                "low_52w": src.get("low_52w"),
+                "high_52w": src.get("high_52w"),
+                "sparkline": src.get("sparkline", []),
+                "history": src.get("history", []),
+                "news_count": news_counts.get(ticker, 0),
+                "noise_count": noise_counts.get(ticker, 0),
             }
         )
-
-    payload = {
-        "date": date_str,
-        "time": time_str,
-        "edition": edition,
-        "updated_ts": now_ts,
-        "top": top_cards,
-        "important": important_cards,
-        "noise": noise_cards,
-        "portfolio": portfolio,
-    }
-    with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
-        json.dump(payload, file, ensure_ascii=False, indent=2)
+    return portfolio
 
 
 def load_env():
@@ -520,29 +545,12 @@ def refresh_quotes_only():
     for card in data.get("noise", []):
         noise_counts[card["ticker"]] = noise_counts.get(card["ticker"], 0) + 1
 
-    portfolio = []
-    for company in COMPANIES:
-        ticker = company["ticker"]
-        q = quotes.get(ticker, {})
-        portfolio.append(
-            {
-                "ticker": ticker,
-                "name": company["name"],
-                "group": company["group"],
-                "sector_note": company.get("sector_note", ""),
-                "profile": company.get("profile", ""),
-                "currency": company.get("currency", "$"),
-                "exchange": q.get("exchange", ""),
-                "price": q.get("price"),
-                "change_pct": q.get("change_pct"),
-                "low_52w": q.get("low_52w"),
-                "high_52w": q.get("high_52w"),
-                "sparkline": q.get("sparkline", []),
-                "history": q.get("history", []),
-                "news_count": news_counts.get(ticker, 0),
-                "noise_count": noise_counts.get(ticker, 0),
-            }
-        )
+    portfolio = build_portfolio_snapshot(
+        quotes,
+        news_counts,
+        noise_counts,
+        prev_portfolio=data.get("portfolio", []),
+    )
 
     date_str, time_str, _ = get_edition_info()
     data["date"] = date_str
@@ -627,6 +635,9 @@ def main():
 
     if not ai_input:
         print("Новых значимых новостей пока нет — в Telegram ничего не отправляю.")
+        if not test_mode and os.path.exists(WEBAPP_DATA_FILE):
+            print("Тихо обновляю котировки для Mini App...")
+            refresh_quotes_only()
         return
 
     ai_choices = {}
@@ -669,7 +680,10 @@ def main():
             sent_count += 1
 
     if sent_count == 0:
-        print("Новых новостей для отправки нет.")
+        print("Новых новостей для отправки нет — в Telegram ничего не отправляю.")
+        if not test_mode and os.path.exists(WEBAPP_DATA_FILE):
+            print("Тихо обновляю котировки для Mini App...")
+            refresh_quotes_only()
         return
 
     date_str, time_str, edition = get_edition_info()
@@ -703,7 +717,7 @@ def main():
                     break
 
     # Сохраняем полный выпуск + котировки + портфель для Telegram Mini App
-    save_webapp_data(
+    total_important, _total_noise = save_webapp_data(
         date_str,
         time_str,
         edition,
@@ -714,9 +728,9 @@ def main():
         merge_history=not test_mode,
     )
 
-    # Считаем баланс тональности для короткого анонса в чате
+    # Считаем баланс тональности строго по важным событиям выпуска (без шума — как в Mini App)
     pos_c = neu_c = risk_c = 0
-    for _, ai_data in important_flat + noise_entries:
+    for _, ai_data in important_flat:
         dot = format_tone_dot(ai_data["tone"] if ai_data else "")
         if dot == "🟢":
             pos_c += 1
@@ -746,12 +760,19 @@ def main():
             )
         blocks.append("<blockquote>" + "\n".join(top_lines) + "</blockquote>")
 
-    summary_line = (
-        f"Событий в выпуске: <b>{len(important_flat)}</b>"
-        + (f" · рыночный фон: {len(noise_entries)}" if noise_entries else "")
-        + f"\n🟢 {pos_c}  ·  ⚪ {neu_c}  ·  🔴 {risk_c}"
-    )
-    blocks.append(summary_line)
+    if important_flat:
+        summary_lines = [
+            f"Новых событий в выпуске: <b>{len(important_flat)}</b>"
+            + (f" · фон: {len(noise_entries)}" if noise_entries else ""),
+            f"🟢 {pos_c}  ·  ⚪ {neu_c}  ·  🔴 {risk_c}",
+        ]
+    else:
+        summary_lines = [
+            f"Важных событий нет · рыночный фон: <b>{len(noise_entries)}</b>"
+        ]
+    if total_important > len(important_flat):
+        summary_lines.append(f"Всего в ленте Mini App: {total_important}")
+    blocks.append("\n".join(summary_lines))
 
     webapp_url = env.get("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or None
     for chat_id in chat_ids:
