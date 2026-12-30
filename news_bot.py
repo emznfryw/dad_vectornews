@@ -196,7 +196,6 @@ def save_webapp_data(
     date_str,
     time_str,
     edition,
-    top_items,
     important_flat,
     noise_entries,
     quotes,
@@ -218,6 +217,7 @@ def save_webapp_data(
             "group": company["group"],
             "tone": (ai_data.get("tone") if ai_data else "Нейтрально"),
             "is_noise": is_noise,
+            "is_top": bool(ai_data and ai_data.get("is_top") and not is_noise),
             "short_line": (ai_data.get("short_line") if ai_data else item["title"]),
             "summary": (ai_data.get("summary") if ai_data else item["title"]),
             "source": item.get("source") or "Источник",
@@ -227,21 +227,20 @@ def save_webapp_data(
         }
 
     new_important = []
-    id_by_news_key = {}
     for idx, (picked, ai_data) in enumerate(important_flat):
         card = to_card(idx, picked, ai_data, False)
         new_important.append(card)
-        id_by_news_key[picked["news_id"]] = card["id"]
 
     new_noise = [
         to_card(1000 + idx, picked, ai_data, True)
         for idx, (picked, ai_data) in enumerate(noise_entries)
     ]
 
-    # В обычном режиме аккуратно сохраняем историю (последние 35 событий + 18 фона),
-    # чтобы при малом выпуске лента не пустела
+    # В обычном режиме аккуратно сохраняем историю (последние 35 событий + 18 фона)
+    # и прошлый блок «Ключевое сегодня», чтобы мелкий выпуск не затирал главные события дня
     prev_important = []
     prev_noise = []
+    prev_top = []
     prev_portfolio = []
     if os.path.exists(WEBAPP_DATA_FILE):
         try:
@@ -250,6 +249,7 @@ def save_webapp_data(
             if merge_history:
                 prev_important = prev_data.get("important", [])
                 prev_noise = prev_data.get("noise", [])
+                prev_top = prev_data.get("top", [])
             prev_portfolio = prev_data.get("portfolio", [])
         except Exception:
             pass
@@ -269,24 +269,14 @@ def save_webapp_data(
     important_cards = merge_cards(new_important, prev_important, 35)
     noise_cards = merge_cards(new_noise, prev_noise, 18)
 
-    top_cards = []
-    for picked, ai_data in top_items:
-        card_id = id_by_news_key.get(picked["news_id"])
-        if not card_id and important_cards:
-            card_id = important_cards[0]["id"]
-        top_cards.append(
-            {
-                "id": card_id or "n0",
-                "company": picked["company"]["name"],
-                "ticker": picked["company"]["ticker"],
-                "tone": (ai_data.get("tone") if ai_data else "Нейтрально"),
-                "short_line": (
-                    (ai_data.get("short_line") or ai_data.get("summary", "").split(".")[0])
-                    if ai_data
-                    else picked["item"]["title"]
-                ),
-            }
-        )
+    top_cards = build_merged_top_cards(
+        new_important,
+        prev_top,
+        important_cards,
+        date_str,
+        now_ts,
+        limit=3,
+    )
 
     # Полный список всех 14 активов для вкладки «Портфель»
     news_count_by_ticker = {}
@@ -320,6 +310,107 @@ def save_webapp_data(
     with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(payload, file, ensure_ascii=False, indent=2)
     return len(important_cards), len(noise_cards)
+
+
+def build_merged_top_cards(new_important, prev_top, important_cards, date_str, now_ts, limit=3):
+    """
+    Собираем до 3 главных событий для блока «Ключевое сегодня» в Mini App.
+    При мелком выпуске (1–2 новости или только фон) не затираем главные события дня,
+    и гарантируем, что каждая строка ведёт на существующую карточку в important_cards.
+    """
+    card_by_id = {c["id"]: c for c in important_cards if c.get("id")}
+    card_by_key = {c["news_key"]: c for c in important_cards if c.get("news_key")}
+
+    def resolve_card(entry):
+        cid = entry.get("id")
+        if cid and cid in card_by_id:
+            return card_by_id[cid]
+        key = entry.get("news_key")
+        if key and key in card_by_key:
+            return card_by_key[key]
+        return None
+
+    def to_top_entry(card):
+        short = (card.get("short_line") or card.get("summary", "").split(".")[0]).strip()
+        return {
+            "id": card["id"],
+            "news_key": card.get("news_key", ""),
+            "company": card["company"],
+            "ticker": card["ticker"],
+            "tone": card.get("tone", "Нейтрально"),
+            "short_line": short,
+        }
+
+    # Разбиваем кандидатов по приоритету:
+    # 1) свежие главные (is_top) из этого выпуска
+    # 2) сохранённые главные за последние 24 часа / сегодня
+    # 3) свежие важные из этого выпуска
+    # 4) более ранние главные или самые свежие важные из ленты
+    fresh_top = [c for c in new_important if c.get("is_top") and c["id"] in card_by_id]
+    fresh_other = [c for c in new_important if not c.get("is_top") and c["id"] in card_by_id]
+
+    prev_recent = []
+    prev_older = []
+    for entry in prev_top or []:
+        card = resolve_card(entry)
+        if not card:
+            continue
+        is_recent = (
+            card.get("edition_date") == date_str
+            or (now_ts - int(card.get("published_ts") or 0)) <= 86400
+        )
+        if is_recent:
+            prev_recent.append(card)
+        else:
+            prev_older.append(card)
+
+    tiers = [fresh_top, prev_recent, fresh_other, prev_older, important_cards]
+
+    picked = []
+    used_ids = set()
+    used_tickers = set()
+    used_groups = set()
+
+    # Проход 1: стараемся взять из разных секторов и разных компаний
+    for tier in tiers:
+        for card in tier:
+            cid = card["id"]
+            if cid in used_ids or card["ticker"] in used_tickers:
+                continue
+            if card.get("group") in used_groups:
+                continue
+            picked.append(card)
+            used_ids.add(cid)
+            used_tickers.add(card["ticker"])
+            if card.get("group"):
+                used_groups.add(card["group"])
+            if len(picked) == limit:
+                return [to_top_entry(c) for c in picked]
+
+    # Проход 2: если секторов не хватило — добираем до 3 из разных компаний
+    for tier in tiers:
+        for card in tier:
+            cid = card["id"]
+            if cid in used_ids or card["ticker"] in used_tickers:
+                continue
+            picked.append(card)
+            used_ids.add(cid)
+            used_tickers.add(card["ticker"])
+            if len(picked) == limit:
+                return [to_top_entry(c) for c in picked]
+
+    # Проход 3: если компаний меньше 3 — добираем любые оставшиеся уникальные карточки
+    for tier in tiers:
+        for card in tier:
+            cid = card["id"]
+            if cid in used_ids:
+                continue
+            picked.append(card)
+            used_ids.add(cid)
+            if len(picked) == limit:
+                return [to_top_entry(c) for c in picked]
+
+    return [to_top_entry(c) for c in picked]
 
 
 def build_portfolio_snapshot(quotes, news_counts, noise_counts, prev_portfolio=None):
@@ -367,17 +458,34 @@ def load_env():
     return env
 
 
+def normalize_news_id(ticker, title, source=""):
+    """Нормализуем ключ новости: убираем хвост '- Источник' и разницу кавычек, чтобы ловить репосты."""
+    text = (title or "").strip()
+    src = (source or "").strip()
+    if src and text.lower().endswith(f" - {src.lower()}"):
+        text = text[: -(len(src) + 3)]
+    elif " - " in text:
+        head, tail = text.rsplit(" - ", 1)
+        if len(head) >= 20 and len(tail) <= 45:
+            text = head
+    text = text.lower()
+    text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    text = re.sub(r"\s+", " ", text).strip()
+    return f"{ticker}:{text}"
+
+
 def load_seen():
-    """Загружаем список уже отправленных новостей (память от повторов)."""
+    """Загружаем память новостей в хронологическом порядке (dict сохраняет порядок добавления)."""
     if not os.path.exists(SEEN_FILE):
-        return set()
+        return {}
     with open(SEEN_FILE, encoding="utf-8") as file:
-        return set(json.load(file))
+        data = json.load(file)
+    return dict.fromkeys(data)
 
 
 def save_seen(seen):
-    """Сохраняем обновлённый список отправленных новостей (храним последние записи)."""
-    trimmed = sorted(seen)[-MAX_SEEN_ITEMS:]
+    """Сохраняем последние MAX_SEEN_ITEMS записей по порядку добавления (без алфавитной обрезки)."""
+    trimmed = list(seen.keys())[-MAX_SEEN_ITEMS:]
     with open(SEEN_FILE, "w", encoding="utf-8") as file:
         json.dump(trimmed, file, ensure_ascii=False, indent=2)
 
@@ -585,7 +693,12 @@ def main():
         print("Проверь настройки: должны быть заполнены и BOT_TOKEN, и CHAT_ID.")
         return
 
-    seen = set() if test_mode else load_seen()
+    seen = {} if test_mode else load_seen()
+    seen_norm = {
+        normalize_news_id(k.split(":", 1)[0], k.split(":", 1)[1])
+        for k in seen
+        if ":" in k
+    }
     candidates_by_id = {}
     ai_input = []
     company_order = []
@@ -601,10 +714,13 @@ def main():
             continue
 
         fresh_candidates = []
+        batch_norm_keys = set()
         for item in items:
-            news_id = f"{company['ticker']}:{item['title'].lower()}"
-            if news_id in seen:
+            raw_news_id = f"{company['ticker']}:{item['title'].lower()}"
+            news_id = normalize_news_id(company["ticker"], item["title"], item.get("source", ""))
+            if raw_news_id in seen or news_id in seen or news_id in seen_norm or news_id in batch_norm_keys:
                 continue
+            batch_norm_keys.add(news_id)
             cand_id = len(candidates_by_id)
             candidates_by_id[cand_id] = {
                 "company": company,
@@ -652,18 +768,27 @@ def main():
     important_by_group = {}
     important_flat = []
     noise_entries = []
+    picked_ids = set()
     sent_count = 0
 
     for block in ai_input:
         ticker = block["ticker"]
         if used_model is not None:
+            # Все просмотренные ИИ кандидаты запоминаем в seen, чтобы не гонять
+            # отброшенные дубли/шум в Gemini по кругу каждые 3 часа
+            for cand in block["candidates"]:
+                cand_obj = candidates_by_id.get(cand["id"])
+                if cand_obj:
+                    seen[cand_obj["news_id"]] = None
+
             choices = ai_choices.get(ticker, [])
             for choice in choices:
                 pick_id = choice.get("pick_id")
-                if pick_id not in candidates_by_id:
+                if pick_id not in candidates_by_id or pick_id in picked_ids:
                     continue
+                picked_ids.add(pick_id)
                 picked = candidates_by_id[pick_id]
-                seen.add(picked["news_id"])
+                seen[picked["news_id"]] = None
                 sent_count += 1
                 if choice.get("is_noise"):
                     noise_entries.append((picked, choice))
@@ -673,7 +798,7 @@ def main():
                     important_flat.append((picked, choice))
         else:
             picked = candidates_by_id[block["candidates"][0]["id"]]
-            seen.add(picked["news_id"])
+            seen[picked["news_id"]] = None
             group = picked["company"]["group"]
             important_by_group.setdefault(group, []).append((picked, None))
             important_flat.append((picked, None))
@@ -681,9 +806,12 @@ def main():
 
     if sent_count == 0:
         print("Новых новостей для отправки нет — в Telegram ничего не отправляю.")
-        if not test_mode and os.path.exists(WEBAPP_DATA_FILE):
-            print("Тихо обновляю котировки для Mini App...")
-            refresh_quotes_only()
+        if not test_mode:
+            if used_model is not None:
+                save_seen(seen)
+            if os.path.exists(WEBAPP_DATA_FILE):
+                print("Тихо обновляю котировки для Mini App...")
+                refresh_quotes_only()
         return
 
     date_str, time_str, edition = get_edition_info()
@@ -721,7 +849,6 @@ def main():
         date_str,
         time_str,
         edition,
-        top_items,
         important_flat,
         noise_entries,
         quotes,
