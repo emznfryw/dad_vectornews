@@ -1,38 +1,55 @@
 {
   "date": "30 декабря",
-  "time": "09:25",
+  "time": "10:13",
   "tz": "CET",
   "edition": "Утренний брифинг",
-  "updated_ts": 1798619148,
-  "fresh_count": 7,
-  "fresh_noise_count": 5,
+  "updated_ts": 1798621994,
+  "fresh_count": 9,
+  "fresh_noise_count": 4,
   "top": [
     {
-      "id": "n1798619148_0",
-      "news_key": "ACHR:archer aviation now owns 3 former boeing businesses",
+      "id": "n1798621994_0",
+      "news_key": "ACHR:archer aviation partners with foreflight to integrate zee ai for atc transcription",
       "company": "Archer Aviation",
       "ticker": "ACHR",
       "tone": "Позитив",
-      "short_line": "Приобретение трех бывших подразделений компании Boeing"
+      "short_line": "Интеграция ИИ для транскрипции управления воздушным движением"
     },
     {
-      "id": "n1798619148_4",
-      "news_key": "ORCL:oracle to secure up to $15.7b from broadcom for openai's jalapeño chips - report (orcl)",
+      "id": "n1798621994_5",
+      "news_key": "ORCL:oracle borrowing up to $16 billion to buy openai's jalapeño chips, the information reports",
       "company": "Oracle",
       "ticker": "ORCL",
-      "tone": "Позитив",
-      "short_line": "Привлечение крупного кредита на чипы для OpenAI"
+      "tone": "Риск",
+      "short_line": "Oracle привлекает кредит до 16 миллиардов на чипы OpenAI"
     },
     {
-      "id": "n1798619148_5",
-      "news_key": "CATL:catl advances solid-state ev battery development towards 2027 production: 500 wh/kg energy density could transform e-mobility",
+      "id": "n1798621994_7",
+      "news_key": "CATL:entech and catl team up to deploy sodium-ion storage in europe",
       "company": "CATL",
       "ticker": "CATL",
       "tone": "Позитив",
-      "short_line": "Прогресс в разработке твердотельных батарей"
+      "short_line": "CATL и Entech запускают натрий-ионные накопители энергии в Европе"
     }
   ],
   "important": [
+    {
+      "id": "n1798621994_1",
+      "news_key": "BA:faa orders boeing 757 wing crack checks after 13 reports",
+      "company": "Boeing",
+      "ticker": "BA",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Предписание FAA на проверки трещин крыла Боинг 757",
+      "summary": "Федеральное авиационное управление США потребовало провести проверки крыльев самолетов Boeing 757 после поступления 13 сообщений о дефектах.",
+      "source": "MiGFlug",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQN21NcEFqYTM0WFJYb082TXlrZERlUURqS3VVTTRyU3luaTZoRWQ3OGlGcEVtTDkzX1hLSzNoYzg0bGZVN2M5MFpxeW1HR2ZBc3hLM1JzeDZNWWphQXhLRXZ1Y3IzOThobXlIdUtUNmF1enNoN0VoS21OcU1qem5UT0dUMlZqd0U2MVN1RTB3clNjUXZVTzM1X1JSU1NpaXVWUnRrSg?oc=5",
+      "published_ts": 1798619449,
+      "edition_date": "30 декабря"
+    },
     {
       "id": "n1798619148_3",
       "news_key": "PLTR:key facts: palantir revenue up 96%; ark sold about $4 million; burry reportedly bet against it",
@@ -116,6 +133,91 @@
       "source": "AeroTime",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOazF6TFl5RUF5TjJGQTdTX1BzRTFxU2ZUcFRtOUN5cjBDV0dkRWpSUjJNei03ODh3VnlnamV4cENfbnpaYWRWR3RiM0hjd3dOV0h6N29uMi02cTRCYTdHdm1xcXB1ckZ5eGJBYkxYVTZZVTZsR1kyeXAtSFIyclFtY2l0N1hjSmg5d3fSAY8BQVVfeXFMTlFWM0tBZW5BYUEtelRNNnBWUFk1dFBUb3pMc3drZXByYnJ1X19MeGsyMlRBR3VhbDEyclM5X1VPVllrbl9uWlpyQ3FYNUZtUzhRclBHTEU3cE85V1d4R05JYW14Uk5pQkNnZVE5TnE5Q0pyczREVC0zVkk2WWNfUnhsRjRySE9kZVZEakpCQ2c?oc=5",
       "published_ts": 1798603849,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798621994_5",
+      "news_key": "ORCL:oracle borrowing up to $16 billion to buy openai's jalapeño chips, the information reports",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Oracle привлекает кредит до 16 миллиардов на чипы OpenAI",
+      "summary": "Oracle ведет переговоры о привлечении крупного заема в размере до 16 миллиардов долларов для закупки чипов OpenAI. Сделка увеличивает долговую нагрузку компании на фоне текущих рыночных условий.",
+      "source": "Reuters",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYWE4UTVHdE9tWDYyRm8xOG5QTk9oOXFIYnZzXzY0a3VEbVRZUkZqWFFENmthTzRuWVdEUUQ0cEgzcTVaSzgtTVZnQmZjUmstd2JUajNoaHgweFhoNzZ3RWlLc2FCQXBINzhVV3I2d3lDdHlCRWxCampvNElTWi03dG05OUJ6ZVo4aHVPS1IxQlVZcmR1aldmZHVqaFpfcGRpakVnN2tVSjRzeGIxdjJGYXNrczhKWGZXN3RmUXFEM2o?oc=5",
+      "published_ts": 1798602506,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798621994_2",
+      "news_key": "BA:amarillo bell boeing office awarded modification to support mv-22 aircraft",
+      "company": "Boeing",
+      "ticker": "BA",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": false,
+      "short_line": "Модификация контракта на поддержку конвертопланов MV-22",
+      "summary": "Совместное предприятие Bell Boeing получило модификацию контракта для технической поддержки конвертопланов MV-22 в Амарилло.",
+      "source": "MyHighPlains.com",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONURsWDd5NHBRSHFjaTFKcnBpaUgzQnhRMmNwSVVRR0FkMG9Oc3dDZjVlcWtvYWxlcWphX25rYTY2b1VPR0JiTEVONGdEQnJJa05ZZ18wMXJIdElEc2prUnJWTFdZWlpyZ3FCM3prWG1lN2gyZHZfb1Y5VWFaTkhIR0hCZ212Ylo0RHdNdjEzdmw3NkJPV29XS2VMclRUN29aYlVXMTQxbm1uQ0JvcWM4U1lLWFh3QXFGRE9oNtIBwgFBVV95cUxOUlNtM2ZnT2RDSDBGNlJ4T0lLcXJXelI4VTFXTU9ZZnotSWtCWTBrdmwtUk8xanhIZlNrQmtFQlpwZVd5ZVBDTHZNT2FUcGVPbEx0RDVQX3pndDlCVHRlTTlwaFYwYzZubUFBdjBLNkNnejhBcHB5Q0l6TGtOWjhpZ2ZCWjM1MVpoVENZVHlLek51bXl3cnoyQjdPZWJTNzhlaERGOFRzUEVWSUM5bnR4anltU3Q3bjBFb0d6N2xLTmZoZw?oc=5",
+      "published_ts": 1798576427,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798621994_6",
+      "news_key": "T:at&t agrees to $59m settlement over data breaches in case co-led by md",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "AT&T выплатит 59 миллионов долларов по иску об утечке данных",
+      "summary": "Компания согласилась на мировое соглашение на сумму 59 миллионов долларов в рамках судебного разбирательства по делу об утечках клиентских данных.",
+      "source": "Maryland Daily Record",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNakg3SVVEQWhhei1tSzU0TEFWZldvNzR4TkpqNlFZVDVGS051TkVFSmQ1OW9BMWIxZ0dob2dtWDlVSGhDZDV0Z2RCMEpNLS1ObGdsTl9sYk9NaUdNcGhyRjNpQUIxTHFFSHUyTmdPdUhMNXZLMWdUTDdwbWhXcV9hYUk3dHFUVlE?oc=5",
+      "published_ts": 1798575982,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798621994_7",
+      "news_key": "CATL:entech and catl team up to deploy sodium-ion storage in europe",
+      "company": "CATL",
+      "ticker": "CATL",
+      "currency": "€",
+      "group": "Аккумуляторы (€)",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "CATL и Entech запускают натрий-ионные накопители энергии в Европе",
+      "summary": "Компании заключили партнерство для коммерческого развертывания систем хранения энергии на базе натрий-ионных аккумуляторов на европейском рынке.",
+      "source": "Energynews.pro",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWU9QclY2SW5JXzZFY2pMWlNuRHBiQ19jS0FBbFBrWlJvLVZJZVFCMVhGUUU3TXdsZHM0SWxYNzVqUGhtZ3JVdWJpWjJ0dHVIVFNpbGh6bl9hMm0wWXMwUWd2TFpnNUhMdGFKZE1yZ0t3TTdZMktNUzAyTEM0M3M2M2daMlktT0dSSmFzZVB3?oc=5",
+      "published_ts": 1798572719,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798621994_3",
+      "news_key": "SPCE:virgin galactic and adio explore establishing spaceflight operations in abu dhabi",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Планы создания космических операций в Абу-Даби",
+      "summary": "Virgin Galactic и Управление экономического развития Абу-Даби изучают возможности запуска суборбитальных полетов в регионе.",
+      "source": "SatellitePro ME",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUy1DSFZHOWdvWDNzSE1NcElwVHBpWFpleDgzUXZrUElOWFk2aVU2MzdicWtRcDM3elozVGNkTnhzbWVQZjVYRy0yZTE3U3M5MGRBM21KdG5qQVNHMGcyNEdRRTFsSWJXQ05YZFBTVm9na29UeElKV3RZZUZQaXhCZmFVNWN2bUo0VGpRQ1liZHpDR1Y2cnM2RDRfRThpQVFOczJsUWYwOXZuUkZNdC11ZEtWTUI?oc=5",
+      "published_ts": 1798572300,
       "edition_date": "30 декабря"
     },
     {
@@ -229,6 +331,23 @@
       "source": "SpaceNews",
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFByazBOeU5iQ2ZRU001S2pIalNrRHduUkR0dS02WmQ4Y2hzejltYjh1LXBRa0xaVEs4TDVYaUJRYWNlMVBvSGRiNTJEdWtDMFpSR2NxTy0wNEVxX2Q1TThhNGw3OHFqdkg3QmQ1Ty14WDRvMGdK?oc=5",
       "published_ts": 1798566395,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798621994_4",
+      "news_key": "SPCX:spacex applies to launch moon connectivity service lunarlink",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Заявка на запуск лунной сети связи Lunarlink",
+      "summary": "Компания SpaceX подала заявку на регулирование запуска спутниковой сети Lunarlink для обеспечения связью Луны.",
+      "source": "WSJ",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQ3E1ODI4UTdCSWtNYUdrSDN1OUdPQ290bElSa2hYTUFqVVBSbnplMnFJS1FiSk9EVHZlemJQYWtuU25aUXptbkpaMVIySkxVQThpblgyQWhvdVdtVjZRSW5jbmFMdHM2UFoxNFZWRHdwUUxLY2MwVFZSYmY3MTRTVEdOZlplY2k0cGdRRmJnclRvWWdRaTRsQTln?oc=5",
+      "published_ts": 1798566240,
       "edition_date": "30 декабря"
     },
     {
@@ -361,6 +480,23 @@
       "edition_date": "29 декабря"
     },
     {
+      "id": "n1798621994_8",
+      "news_key": "CATL:catl and nio expand strategic partnership to advance battery swapping and next-generation battery technologies",
+      "company": "CATL",
+      "ticker": "CATL",
+      "currency": "€",
+      "group": "Аккумуляторы (€)",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": false,
+      "short_line": "CATL и NIO расширяют стратегическое партнерство по батареям",
+      "summary": "Стороны подписали соглашение о развитии технологий быстрой замены батарей и разработке аккумуляторов нового поколения.",
+      "source": "Indian Chemical News",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOcnc2VTluY1pyYmpwbzU2RGktUW9sQ29nUkpST0JjVW04UFRDWkpkRHR3Q1E0Zml3cEtWWk5YY0FPTDZPNFZsZmJSZ0xENkl2OWEwZnJfNzdzUm9JUXlKNjh6ZlU5dG1xUGNfdjNSUU1haTVLZW40dS1QS3dLZWNUclpCQ1pjazhXME04X2VleVpZa3UwcFJyYjYwQVV4S2R6dm1XdHpTVS16Zmx3UURUc3NKYzgtMW9RSXROeGJfYkxGazhQOWk4VW8wYngtdG1pUnpCbkJaMHE2dExzb3hWaTNhMEc4ZTFKdmR4amtBWXLSAfcBQVVfeXFMTkxuMjEtcFA0aTFJNlA4WE9uSVVHNDFHZ0R1eVZINmtMY0JaTWZWRk5SZFd4c3doNngzUGtudkFkNVpxUm9KWDJ4ejY1eGVzaGdKWUlLQS1TOU5LTVlXMnV2NHozZ2otSDRBQ0FETnpDOGtfTVBiR0lqcGlxS0l0LUVSbEluVGJKQ05qUFFaLXplTWNxa0JSeGNkYlI4Si1CTXMtNE9XLXU1bms4QzI5eHNhOEpxZVJvcUx2YzctVXRhaVpONTRSc0xReHhLTjY3SUhoTkx3dXNtM2hFQUt0SDhrMEd4ZnhzZHJ0bVFFWHBBSjhJVGJWNA?oc=5",
+      "published_ts": 1798527690,
+      "edition_date": "30 декабря"
+    },
+    {
       "id": "n1798575065_11",
       "news_key": "CATL:china's tinci falls despite landing long-term order for lithium battery materials from catl - yicai global",
       "company": "CATL",
@@ -375,6 +511,23 @@
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVjIyLWUxZTc3RFhQZDlWbzh2elhPZUotaDVGYWduQkZDYko4ZllrTVY2WXJ5dVpPamNhQkNmNU55T044VTRMS1EwX0ttdTJmaXpTbDA0Y25KVXdyT3kwTzZkenZjNTA3bGxBWV8wWklWdlhWMFdBYVRJM19POVlyTkd5dWFvaTF3cmxaSm9UYmZqZ2JmVUVfNGVxM3JMWnMxYlZZMDI3QkNMRzAtQmJLQVFPby1xbkwxbnJYMGpTZXM?oc=5",
       "published_ts": 1798522956,
       "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798621994_0",
+      "news_key": "ACHR:archer aviation partners with foreflight to integrate zee ai for atc transcription",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_top": true,
+      "short_line": "Интеграция ИИ для транскрипции управления воздушным движением",
+      "summary": "Archer Aviation заключила партнерство с ForeFlight для интеграции ИИ-технологии ZEE AI в системы диспетчерской связи.",
+      "source": "scanx.trade",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTE1RR1pQQ2QzTFJmLVpqeTFsLXJPQ3lDMVJUTG1TUERoY1hCSzFsYU9nMXJKWVNDS2hmT3d0czJwMEthSVJJZ3BSczZZUlJHQXpxNHFJbnhmUWl1TFVvb2ZIeFV5ZGx6c05pRG1WYWFtWlJaV1IxR1RxRHR3blloSVNwaEZwckR5QWoxLWlJTU5PUFpCZFRuTWF5cldDcVZFRVczS2t3QUFiMVBhSVRSV0txZy1Wc3JFNm1qVmdteHR5akZVS1hn?oc=5",
+      "published_ts": 1798518802,
+      "edition_date": "30 декабря"
     },
     {
       "id": "n1798571593_5",
@@ -454,54 +607,6 @@
       "source": "kalkine.ca",
       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWHhqVDlVXzV4LVl1a1E3V1g5OEdfUDRDRGJFU1pVSDFnZVlsWUR4aTFLZ3p1TXAwNWd1MmlHNWg3aElDZWU4U0ROSURFMzNTV05yem9LLVpjRTZpcm9yVVVqOWZPWUc4Z2xXLU04RXFMeTVKSG1vLUpybnp2dU50WGxLNkpNaFZ4LTBLMFQzVU5kUUphZXg1MTZfSC1jOUpGMzd4cDhrVzFsMGJGREhZcVdtU3RCUkdsRG9YMXVwRW9SOHkxVlprR0h5TTdhRWQ1b2c?oc=5",
       "published_ts": 1798142820,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798571593_8",
-      "news_key": "UMAC:unusual machines (nyse american:umac) stock gains 5% on $162 million cash balance and no debt - kalkine.com",
-      "company": "Unusual Machines",
-      "ticker": "UMAC",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Позитив",
-      "is_noise": false,
-      "short_line": "Unusual Machines демонстрирует сильный баланс без долгов",
-      "summary": "Компания сообщила о наличии $162 миллионов денежных средств при полном отсутствии долговой нагрузки. Финансовая устойчивость повышает доверие инвесторов к операционной деятельности компании в секторе дронов.",
-      "source": "kalkine.com",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMVF1R29sWjlxSXZSODlCNWV2bnBBOWs0NTg4VDFFd21iRXBvb2RYN19oMXI1NEV0YURWc0RROU9HNW9wMUdLeDFYeHFYeHZoMFJCcUYzZlJnQ1U4ZHhxOUdhNUlzRzd6b2hMU2ptVDFPWlBTX242OG8zc3Jxb3lnaFd6TGdLTExQRFdueDNmdE1ibzl3WmlBeTVaSmVrQnNQUmhudE5acTI3MGRvdmpFUWYtMzkxRm5YbERKeWZ3V285dw?oc=5",
-      "published_ts": 1798140780,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798575065_3",
-      "news_key": "EVEX:eve air mobility completes full evtol transition to wing-borne flight - atc network",
-      "company": "Eve Air Mobility",
-      "ticker": "EVEX",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Позитив",
-      "is_noise": false,
-      "short_line": "Eve Air Mobility завершила переход к полетам на крыле",
-      "summary": "Eve Air Mobility успешно завершила испытания полного перехода своего eVTOL в режим полета на крыле. Это важный технический этап на пути к сертификации и коммерческому запуску аппарата.",
-      "source": "ATC Network",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaEpVUm1iYUJsNWs3RmRhbUVJMjBnM1lOcFZiTDdodUQwTmJKcDNPay1oRGtEZGRQNEZTVGItd0R3UFFBS0lqYzNDa29WS0l2MWJPNXlPdXZGaDNGN1JYdVpRZjJ5VEFzdi1uS0NIdU9GcW5mWG8wY1ltYUk2M284YjFTWUEwdGpDaWEwTXhaZzdObUhTTlE5dWloZDdBZm5IUm9mWW8zZkNMWXlSVnNRVW5HSGVLZ0w0VHhuUndvS2Y?oc=5",
-      "published_ts": 1798120508,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798575065_7",
-      "news_key": "XTND:xtend ai robotics, inc. passive investment disclosure (>5%) - stocktitan",
-      "company": "XTEND AI Robotics",
-      "ticker": "XTND",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "short_line": "Раскрытие информации о пассивном владении долей свыше 5%",
-      "summary": "Компания XTEND AI Robotics опубликовала уведомление о наличии инвестора с долей более 5% в капитале. Это событие указывает на изменение структуры акционеров, что может повлиять на будущую ликвидность и корпоративное управление.",
-      "source": "StockTitan",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVzJURTgzXzdEOWdZVUJBQUtoWE5sQzZpTjM5VzNzdC1hNFY2RTRlVjNQWHRDTnR4c081VENndGdJVGJuWFRhZnVLQzQ5MEVGbENWRnlLckVhOWZLSDdvR0pWQ2JJS3VkRFRVckpmc1BkR3p1RFdoVC1DcjRNdEZ0b3E1NnpjakFka0hrN245WkIwbFRVeG5ZeUFtV2ZmcGtOcmNvTnpEdnBSQlVWUTI0VzdNeFVsYmhZSDgtRENZTjdHX2ZXUWdB?oc=5",
-      "published_ts": 1798064474,
       "edition_date": "29 декабря"
     }
   ],
@@ -590,6 +695,23 @@
       "edition_date": "29 декабря"
     },
     {
+      "id": "n1798621994_1002",
+      "news_key": "SPCE:why is virgin galactic (nyse:spce) drawing bearish bets on 33.83% of its float?",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Высокий уровень открытых коротких позиций по акциям",
+      "summary": "Доля коротких позиций по бумагам Virgin Galactic достигла 33.83% от общего объема акций в свободном обращении.",
+      "source": "kalkine.ca",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUlB2c0pvWHg2YVdzX21jUy13bVdIRGZRSEdHNTNORXV0dFVTSjRBQjFPZlozQ05pUjNobmt2S2pmeHB4LXVrZVByMldjdzFZSFFVYVA1RUtUTHBzOVRna1FxYUdRMk9yaVNXRGp5VlROLVF2Q2xfMHQ3UEJtY2dCZTJIbWxvR2JLMnIxT2RqalJleEtVaVI3R19pbF94MWlZUzN0QzFEb3dUYXp5R3c?oc=5",
+      "published_ts": 1798566180,
+      "edition_date": "30 декабря"
+    },
+    {
       "id": "n1798575065_1001",
       "news_key": "SPCE:why are bears piling into virgin galactic (nyse:spce) with a 33.83% float short? - kalkine",
       "company": "Virgin Galactic",
@@ -604,6 +726,23 @@
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObzl0R0JFaVNiTzNpZnRlTVRWWGN2Y0d5UHI5d0FGWVd0SnhDajkxeXNjWWNCREUzT0haU3RkNzVVSU9vVFlyYmZMTEdkVVRNWV9kdVRHUmNRc2FmWDZreXdCVXp6VFlPQVRacm1XMHV2N3ZFYmNrUWZKQ2pqbm03WHlYRk1FdEJpbi1ERUN2b3NRMjJZejFHWnU3TGE1emhncE53RVhLUThSOWM5LTNZQmJFbk8?oc=5",
       "published_ts": 1798566060,
       "edition_date": "29 декабря"
+    },
+    {
+      "id": "n1798621994_1003",
+      "news_key": "PLTR:palantir's market cap has reached $500 billion. could it hit $1 trillion in 2027?",
+      "company": "Palantir",
+      "ticker": "PLTR",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Обсуждения рыночной капитализации Palantir на горизонте 2027 года",
+      "summary": "Аналитики и инвесторы публикуют спекулятивные мнения о возможном росте капитализации компании до 1 триллиона долларов к 2027 году.",
+      "source": "The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa0hNUDV4dUswZHhITkdIbkJUR09VRjc2Y2ZIVFliZWwxdnUySF80TlhlVV9Rd2ZVam9rRDYzR3FvSm5fYllfLU9ZRFlTYklpSUx5VTFwODZRb01IS3AxdmU0aVFEdm0tc0JMSFNsWWZPMTJTekFERTlpOVBIbXZ0QnhCQTZMMWxHR3Q2M1ZyTTBJLUgxeS1SR1FKSUVWaW5jcG9XNUFyN1lIZUIzaFRkdnpJWlJFNi04VFBTWnp6OVVlVFpz?oc=5",
+      "published_ts": 1798561381,
+      "edition_date": "30 декабря"
     },
     {
       "id": "n1798575065_1002",
@@ -638,6 +777,23 @@
       "edition_date": "29 декабря"
     },
     {
+      "id": "n1798621994_1000",
+      "news_key": "ACHR:benjamin lyon sells 42,508 archer aviation shares at $2.93",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Продажа акций инсайдера компании",
+      "summary": "Президент OEM-направления Бенджамин Лайон продал 42 508 акций компании по цене 2.93 доллара на сумму 124 тысячи долларов.",
+      "source": "kalkine.com",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPd2ZLRXlIbWJMT1lyT05qdVBFdkdpaVhBZXoyNDB3a0hPR2JDRUpsTXVlbHJXTlBEaFRzaUQ1WkRZS1NEel9wTVMxUUhQem1Mc0lLSTJYZllGZWtqNDFiTzBLTVBwSTYxM1U2aE1hclo1Z1dvaTBtSTlWTzhzclM2eDdHZzhJS0VQdWx0d21CRXFhWnZ3MGxseEdB?oc=5",
+      "published_ts": 1798506634,
+      "edition_date": "30 декабря"
+    },
+    {
       "id": "n1798619148_1003",
       "news_key": "XTND:xtend ai robotics (xtnd) stock price, news & analysis",
       "company": "XTEND AI Robotics",
@@ -652,6 +808,23 @@
       "source": "StockTitan",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1DOV81TTc0aUlMaEN2X1VmQjlibXdKd1d2MjRTaWZnSVJtWjZGNDFocmk1VmZkOWxNMmlGcWV5RXlWWHlrMlh0M1VadDB4UHVNV2VZ?oc=5",
       "published_ts": 1798149300,
+      "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798621994_1001",
+      "news_key": "EVTL:vertical aerospace (evtl) earnings dates, call summary & reports",
+      "company": "Vertical Aerospace",
+      "ticker": "EVTL",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_top": false,
+      "short_line": "Публикация календаря квартальной отчетности компании",
+      "summary": "Опубликованы даты публикации финансовых результатов и проведения телефонных конференций Vertical Aerospace.",
+      "source": "TipRanks",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CLUFuR2d1YTNwSHhtN3k0WEZucnNNRmJ2anBMN1F6TE1NWldWWnBjVXZsZDVtbUw5eXBxTE9oWDllQzRzc1o5SlZlbmhaWWoxVDZyWGV5dHU?oc=5",
+      "published_ts": 1798135202,
       "edition_date": "30 декабря"
     },
     {
@@ -966,8 +1139,8 @@
           2.86
         ]
       ],
-      "news_count": 4,
-      "noise_count": 2
+      "news_count": 5,
+      "noise_count": 3
     },
     {
       "ticker": "BA",
@@ -1246,7 +1419,7 @@
           160.87
         ]
       ],
-      "news_count": 3,
+      "news_count": 5,
       "noise_count": 0
     },
     {
@@ -1526,7 +1699,7 @@
           1.21
         ]
       ],
-      "news_count": 1,
+      "news_count": 0,
       "noise_count": 0
     },
     {
@@ -1807,7 +1980,7 @@
         ]
       ],
       "news_count": 0,
-      "noise_count": 0
+      "noise_count": 1
     },
     {
       "ticker": "SPCE",
@@ -2086,8 +2259,8 @@
           1.08
         ]
       ],
-      "news_count": 2,
-      "noise_count": 2
+      "news_count": 3,
+      "noise_count": 3
     },
     {
       "ticker": "SPCX",
@@ -2366,7 +2539,7 @@
           154.5
         ]
       ],
-      "news_count": 4,
+      "news_count": 5,
       "noise_count": 0
     },
     {
@@ -2647,7 +2820,7 @@
         ]
       ],
       "news_count": 1,
-      "noise_count": 1
+      "noise_count": 2
     },
     {
       "ticker": "UMAC",
@@ -2926,7 +3099,7 @@
           11.85
         ]
       ],
-      "news_count": 1,
+      "news_count": 0,
       "noise_count": 2
     },
     {
@@ -3206,7 +3379,7 @@
           2.6
         ]
       ],
-      "news_count": 2,
+      "news_count": 1,
       "noise_count": 1
     },
     {
@@ -3486,7 +3659,7 @@
           115.26
         ]
       ],
-      "news_count": 2,
+      "news_count": 3,
       "noise_count": 1
     },
     {
@@ -3766,7 +3939,7 @@
           24.41
         ]
       ],
-      "news_count": 2,
+      "news_count": 3,
       "noise_count": 1
     },
     {
@@ -3777,20 +3950,20 @@
       "profile": "Шведская биотехнологическая компания из Лунда, разрабатывающая препараты для лечения онкологических и тяжёлых воспалительных заболеваний (Tasquinimod, Laquinimod). Новости выходят нечасто, но критически важны результаты клинических фаз и финансирование.",
       "currency": "kr",
       "exchange": "Nasdaq Stockholm",
-      "market_ts": 1798618699,
+      "market_ts": 1798621686,
       "trading_start": 1798617600,
       "trading_end": 1798632120,
-      "price": 2.94,
-      "change_pct": 4.07,
+      "price": 2.845,
+      "change_pct": 0.18,
       "low_52w": 2.79,
       "high_52w": 9.43,
       "sparkline": [
-        2.87,
         2.83,
         2.81,
         2.83,
         2.825,
-        2.94
+        2.84,
+        2.845
       ],
       "history": [
         [
@@ -4042,8 +4215,12 @@
           2.825
         ],
         [
+          1798531200,
+          2.84
+        ],
+        [
           1798617600,
-          2.94
+          2.845
         ]
       ],
       "news_count": 0,
@@ -4057,20 +4234,20 @@
       "profile": "Шведский разработчик биосимиляров (аналогов сложных биологических лекарств после истечения патентов), флагманский продукт — Ximluci (в США — Lucamzi) для офтальмологии. Ключевые события: одобрения регуляторов, продажи в Европе/США и партнёрские сделки.",
       "currency": "kr",
       "exchange": "Nasdaq Stockholm",
-      "market_ts": 1798619018,
+      "market_ts": 1798621867,
       "trading_start": 1798617600,
       "trading_end": 1798632120,
-      "price": 10.9,
-      "change_pct": -2.68,
+      "price": 11.05,
+      "change_pct": 0.0,
       "low_52w": 5.421,
       "high_52w": 20.0,
       "sparkline": [
-        11.25,
         10.75,
         11.3,
         11.6,
         11.2,
-        10.9
+        11.05,
+        11.05
       ],
       "history": [
         [
@@ -4322,8 +4499,12 @@
           11.2
         ],
         [
+          1798531200,
+          11.05
+        ],
+        [
           1798617600,
-          10.9
+          11.05
         ]
       ],
       "news_count": 1,
@@ -4337,20 +4518,20 @@
       "profile": "Крупнейший в мире производитель аккумуляторов для электромобилей и систем хранения энергии (поставщик Tesla, BMW и др.). В фокусе: новые поколения батарей (натрий-ионные, сверхбыстрая зарядка), европейские заводы и геополитические ограничения США.",
       "currency": "€",
       "exchange": "Frankfurt",
-      "market_ts": 1798614153,
+      "market_ts": 1798619668,
       "trading_start": 1798614000,
       "trading_end": 1798664400,
-      "price": 36.5,
-      "change_pct": 3.66,
+      "price": 37.105,
+      "change_pct": 4.33,
       "low_52w": 34.0,
       "high_52w": 86.88,
       "sparkline": [
-        35.7,
         36.99,
         36.195,
         36.1,
         35.21,
-        36.5
+        35.565,
+        37.105
       ],
       "history": [
         [
@@ -4602,11 +4783,15 @@
           35.21
         ],
         [
+          1798527600,
+          35.565
+        ],
+        [
           1798614000,
-          36.5
+          37.105
         ]
       ],
-      "news_count": 6,
+      "news_count": 8,
       "noise_count": 1
     }
   ]
