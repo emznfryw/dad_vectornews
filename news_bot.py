@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime, timedelta
 import email.utils
 import html
 import json
@@ -12,11 +12,15 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from ai_orchestrator import summarize_news
+from ai_orchestrator import summarize_news, summarize_weekly_digest
 from companies import COMPANIES
+from earnings_calendar import fetch_all_earnings, needs_earnings_refresh
 from official_sources import fetch_official_news
 
 SEEN_FILE = "seen.json"
+WEEKLY_ARCHIVE_FILE = "weekly_archive.json"
+WEEKLY_ARCHIVE_DAYS = 14
+MAX_WEEKLY_ARCHIVE = 250
 WEBAPP_DATA_FILE = os.path.join("docs", "data.json")
 DEFAULT_WEBAPP_URL = "https://emznfryw.github.io/dad_vectornews/"
 MAX_SEEN_ITEMS = 1000
@@ -32,6 +36,8 @@ SCHEDULE_SLOTS_MINUTES = (
     15 * 60 + 0,   # 15:00
     20 * 60 + 30,  # 20:30
 )
+# Еженедельная воскресная сводка — воскресенье в 19:00 по Стокгольму (CET/CEST)
+WEEKLY_SLOT_MINUTES = 19 * 60
 
 # Убираем только совсем пустые каталожные страницы (не новости), а рыночный шум оставляем с пометкой (ШУМ)
 SKIP_PHRASES = [
@@ -79,6 +85,22 @@ MONTHS_RU = {
 }
 
 
+MONTHS_SHORT_RU = {
+    1: "янв",
+    2: "фев",
+    3: "мар",
+    4: "апр",
+    5: "мая",
+    6: "июн",
+    7: "июл",
+    8: "авг",
+    9: "сен",
+    10: "окт",
+    11: "ноя",
+    12: "дек",
+}
+
+
 def get_tz_label(now=None):
     """Возвращает текущее обозначение часового пояса Стокгольма (CET зимой, CEST летом)."""
     current = now or datetime.now(TIMEZONE)
@@ -94,6 +116,15 @@ def is_scheduled_slot(now=None):
     current = now or datetime.now(TIMEZONE)
     now_min = current.hour * 60 + current.minute
     return any(-5 <= (now_min - slot) <= 50 for slot in SCHEDULE_SLOTS_MINUTES)
+
+
+def is_weekly_scheduled_slot(now=None):
+    """Воскресенье 19:00 по Стокгольму (окно [-5, +50] мин, работает и в CET, и в CEST)."""
+    current = now or datetime.now(TIMEZONE)
+    if current.weekday() != 6:
+        return False
+    now_min = current.hour * 60 + current.minute
+    return -5 <= (now_min - WEEKLY_SLOT_MINUTES) <= 50
 
 
 def get_edition_info():
@@ -275,8 +306,9 @@ def save_webapp_data(
         for idx, (picked, ai_data) in enumerate(noise_entries)
     ]
 
-    # В обычном режиме аккуратно сохраняем историю (последние 35 событий + 18 фона)
-    # и прошлый блок «Ключевое сегодня», чтобы мелкий выпуск не затирал главные события дня
+    # В обычном режиме аккуратно сохраняем историю (последние 35 событий + 18 фона),
+    # прошлый блок «Ключевое сегодня», еженедельную сводку и кэш дат отчётов
+    prev_data = {}
     prev_important = []
     prev_noise = []
     prev_top = []
@@ -291,7 +323,7 @@ def save_webapp_data(
                 prev_top = prev_data.get("top", [])
             prev_portfolio = prev_data.get("portfolio", [])
         except Exception:
-            pass
+            prev_data = {}
 
     def merge_cards(fresh, old, limit):
         seen_keys = set()
@@ -307,6 +339,9 @@ def save_webapp_data(
 
     important_cards = merge_cards(new_important, prev_important, 35)
     noise_cards = merge_cards(new_noise, prev_noise, 18)
+
+    if merge_history and important_cards:
+        update_weekly_archive(important_cards)
 
     top_cards = build_merged_top_cards(
         new_important,
@@ -327,11 +362,13 @@ def save_webapp_data(
         t = card["ticker"]
         noise_count_by_ticker[t] = noise_count_by_ticker.get(t, 0) + 1
 
+    earnings_map, earnings_updated_date = resolve_earnings(prev_data)
     portfolio = build_portfolio_snapshot(
         quotes,
         news_count_by_ticker,
         noise_count_by_ticker,
         prev_portfolio=prev_portfolio,
+        earnings_by_ticker=earnings_map,
     )
 
     payload = {
@@ -340,6 +377,7 @@ def save_webapp_data(
         "tz": get_tz_label(),
         "edition": edition,
         "updated_ts": now_ts,
+        "earnings_updated_date": earnings_updated_date,
         "fresh_count": len(new_important),
         "fresh_noise_count": len(new_noise),
         "top": top_cards,
@@ -347,6 +385,9 @@ def save_webapp_data(
         "noise": noise_cards,
         "portfolio": portfolio,
     }
+    if prev_data.get("weekly"):
+        payload["weekly"] = prev_data["weekly"]
+
     with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(payload, file, ensure_ascii=False, indent=2)
     return len(important_cards), len(noise_cards)
@@ -455,9 +496,45 @@ def build_merged_top_cards(new_important, prev_top, important_cards, date_str, n
     return [to_top_entry(c) for c in picked]
 
 
-def build_portfolio_snapshot(quotes, news_counts, noise_counts, prev_portfolio=None):
+def resolve_earnings(prev_data, force=False):
+    """Возвращаем (словарь дат отчётов по тикерам, дата обновления YYYY-MM-DD); обновляем 1 раз в день."""
+    today = datetime.now(TIMEZONE).date()
+    prev_portfolio = (prev_data or {}).get("portfolio") or []
+    prev_by_ticker = {
+        item.get("ticker"): item.get("earnings")
+        for item in prev_portfolio
+        if item.get("ticker")
+    }
+
+    if force or needs_earnings_refresh(prev_data, COMPANIES, today=today):
+        fresh = fetch_all_earnings(COMPANIES, prev_by_ticker=prev_by_ticker, today=today)
+        return fresh, today.isoformat()
+
+    cleaned = {}
+    for company in COMPANIES:
+        ticker = company["ticker"]
+        ev = prev_by_ticker.get(ticker)
+        if isinstance(ev, dict) and ev.get("date"):
+            try:
+                if date.fromisoformat(ev["date"]) >= today:
+                    cleaned[ticker] = ev
+                    continue
+            except ValueError:
+                pass
+        cleaned[ticker] = None
+    return cleaned, (prev_data or {}).get("earnings_updated_date") or today.isoformat()
+
+
+def build_portfolio_snapshot(
+    quotes,
+    news_counts,
+    noise_counts,
+    prev_portfolio=None,
+    earnings_by_ticker=None,
+):
     """Собираем массив из 14 компаний; если биржа временно не ответила — сохраняем прошлую котировку."""
     prev_by_ticker = {item.get("ticker"): item for item in (prev_portfolio or [])}
+    earnings_map = earnings_by_ticker if earnings_by_ticker is not None else {}
     portfolio = []
     for company in COMPANIES:
         ticker = company["ticker"]
@@ -465,6 +542,7 @@ def build_portfolio_snapshot(quotes, news_counts, noise_counts, prev_portfolio=N
         prev = prev_by_ticker.get(ticker) or {}
         use_prev = q.get("price") is None and prev.get("price") is not None
         src = prev if use_prev else q
+        earnings = earnings_map[ticker] if ticker in earnings_map else prev.get("earnings")
         portfolio.append(
             {
                 "ticker": ticker,
@@ -483,6 +561,7 @@ def build_portfolio_snapshot(quotes, news_counts, noise_counts, prev_portfolio=N
                 "high_52w": src.get("high_52w"),
                 "sparkline": src.get("sparkline", []),
                 "history": src.get("history", []),
+                "earnings": earnings,
                 "news_count": news_counts.get(ticker, 0),
                 "noise_count": noise_counts.get(ticker, 0),
             }
@@ -865,8 +944,608 @@ def format_tone_dot(tone_raw):
     return "⚪"
 
 
-def refresh_quotes_only():
-    """Быстро обновляем только котировки, 3-месячные графики и досье в docs/data.json (0 запросов к ИИ)."""
+def update_weekly_archive(cards):
+    """Пополняем 14-дневный архив важных событий, чтобы воскресная сводка видела всю неделю без обрезки."""
+    existing = []
+    if os.path.exists(WEEKLY_ARCHIVE_FILE):
+        try:
+            with open(WEEKLY_ARCHIVE_FILE, encoding="utf-8") as file:
+                loaded = json.load(file)
+                if isinstance(loaded, list):
+                    existing = loaded
+        except Exception:
+            existing = []
+
+    cutoff_ts = int(time.time()) - WEEKLY_ARCHIVE_DAYS * 86400
+    compact_keys = (
+        "news_key",
+        "ticker",
+        "company",
+        "group",
+        "tone",
+        "is_official",
+        "is_top",
+        "event_type",
+        "short_line",
+        "summary",
+        "source",
+        "link",
+        "published_ts",
+        "edition_date",
+    )
+
+    merged = []
+    seen_keys = set()
+    for card in list(cards or []) + existing:
+        if not isinstance(card, dict) or card.get("is_noise"):
+            continue
+        ts = int(card.get("published_ts") or 0)
+        if ts and ts < cutoff_ts:
+            continue
+        key = card.get("news_key") or card.get("link") or card.get("summary")
+        if not key or key in seen_keys:
+            continue
+        seen_keys.add(key)
+        merged.append({k: card.get(k) for k in compact_keys if card.get(k) is not None})
+
+    merged.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
+    with open(WEEKLY_ARCHIVE_FILE, "w", encoding="utf-8") as file:
+        json.dump(merged[:MAX_WEEKLY_ARCHIVE], file, ensure_ascii=False, indent=2)
+
+
+def _format_price_text(price, currency):
+    if price is None:
+        return "—"
+    val = float(price)
+    decimals = 3 if val < 2 else 2
+    formatted = f"{val:.{decimals}f}"
+    if currency == "$":
+        return f"${formatted}"
+    if currency == "€":
+        return f"€{formatted}"
+    if currency == "kr":
+        return f"{formatted} kr"
+    return f"{formatted} {currency}".strip()
+
+
+def _format_date_ru_short(d):
+    return f"{d.day} {MONTHS_SHORT_RU[d.month]}"
+
+
+def _format_period_ru(start_date, end_date):
+    if start_date == end_date:
+        return f"{start_date.day} {MONTHS_RU[start_date.month]}"
+    if start_date.month == end_date.month:
+        return f"{start_date.day}–{end_date.day} {MONTHS_RU[end_date.month]}"
+    return f"{_format_date_ru_short(start_date)} — {_format_date_ru_short(end_date)}"
+
+
+def get_week_bounds(portfolio, now=None):
+    """
+    Определяем границы отчётной недели по времени Стокгольма:
+    - в воскресенье (и в будни): с понедельника текущей недели до сегодня;
+    - в понедельник до начала торгов (если нет ни одной свежей точки за понедельник): прошлая завершённая неделя.
+    """
+    current = now or datetime.now(TIMEZONE)
+    today = current.date()
+    week_monday = today - timedelta(days=today.weekday())
+    week_end = today
+
+    if today.weekday() == 0:
+        has_monday_trade = False
+        for asset in portfolio or []:
+            for pt in asset.get("history") or []:
+                if datetime.fromtimestamp(int(pt[0]), tz=TIMEZONE).date() >= week_monday:
+                    has_monday_trade = True
+                    break
+            if has_monday_trade:
+                break
+        if not has_monday_trade:
+            week_monday = week_monday - timedelta(days=7)
+            week_end = week_monday + timedelta(days=6)
+
+    iso = week_monday.isocalendar()
+    week_id = f"{iso.year}-W{iso.week:02d}"
+    return week_monday, week_end, week_id
+
+
+def compute_weekly_movers(portfolio, week_monday, week_end):
+    """
+    100% точный расчёт недельной доходности (close-to-close) строго на Python:
+    база — последнее закрытие СТРОГО до понедельника этой недели (учитывает праздничные дни!);
+    финал — последнее закрытие внутри [week_monday, week_end].
+    """
+    movers = []
+    for asset in portfolio or []:
+        history = asset.get("history") or []
+        by_day = {}
+        for pt in history:
+            if not isinstance(pt, (list, tuple)) or len(pt) < 2 or pt[1] is None:
+                continue
+            ts = int(pt[0])
+            price = float(pt[1])
+            d = datetime.fromtimestamp(ts, tz=TIMEZONE).date()
+            if d not in by_day or ts >= by_day[d][0]:
+                by_day[d] = (ts, price)
+
+        ordered_days = sorted(by_day.keys())
+        base_days = [d for d in ordered_days if d < week_monday]
+        week_days = [d for d in ordered_days if week_monday <= d <= week_end]
+
+        if not base_days or not week_days:
+            continue
+
+        base_day = base_days[-1]
+        end_day = week_days[-1]
+        base_price = by_day[base_day][1]
+        end_price = by_day[end_day][1]
+        if base_price <= 0:
+            continue
+
+        week_pct = round((end_price - base_price) / base_price * 100.0, 2)
+        movers.append(
+            {
+                "ticker": asset["ticker"],
+                "name": asset["name"],
+                "group": asset.get("group", ""),
+                "currency": asset.get("currency", "$"),
+                "price": round(end_price, 4),
+                "base_price": round(base_price, 4),
+                "base_date": base_day.isoformat(),
+                "end_date": end_day.isoformat(),
+                "week_pct": week_pct,
+            }
+        )
+
+    up_items = sorted([m for m in movers if m["week_pct"] > 0.05], key=lambda x: x["week_pct"], reverse=True)
+    down_items = sorted([m for m in movers if m["week_pct"] < -0.05], key=lambda x: x["week_pct"])
+    flat_items = [m for m in movers if -0.05 <= m["week_pct"] <= 0.05]
+
+    return {
+        "movers": movers,
+        "top_gainers": up_items[:3],
+        "top_losers": down_items[:3],
+        "up_count": len(up_items),
+        "down_count": len(down_items),
+        "flat_count": len(flat_items),
+        "tracked_count": len(movers),
+    }
+
+
+def collect_week_important_events(data, week_monday, week_end):
+    """Собираем все важные события недели из weekly_archive.json и docs/data.json без повторов."""
+    start_dt = datetime(week_monday.year, week_monday.month, week_monday.day, 0, 0, tzinfo=TIMEZONE)
+    end_dt = datetime(week_end.year, week_end.month, week_end.day, 23, 59, 59, tzinfo=TIMEZONE)
+    start_ts = int(start_dt.timestamp())
+    end_ts = int(end_dt.timestamp())
+
+    pool = []
+    if os.path.exists(WEEKLY_ARCHIVE_FILE):
+        try:
+            with open(WEEKLY_ARCHIVE_FILE, encoding="utf-8") as file:
+                loaded = json.load(file)
+                if isinstance(loaded, list):
+                    pool.extend(loaded)
+        except Exception:
+            pass
+    pool.extend((data or {}).get("important") or [])
+
+    events = []
+    seen_keys = set()
+    for card in pool:
+        if not isinstance(card, dict) or card.get("is_noise"):
+            continue
+        ts = int(card.get("published_ts") or 0)
+        if ts < start_ts or ts > end_ts:
+            continue
+        key = card.get("news_key") or card.get("link") or card.get("summary")
+        if not key or key in seen_keys:
+            continue
+        seen_keys.add(key)
+        events.append(card)
+
+    events.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
+    return events
+
+
+def collect_upcoming_earnings(portfolio, ref_date, days=14):
+    """Находим компании портфеля, у которых отчёт запланирован в ближайшие days дней."""
+    upcoming = []
+    for asset in portfolio or []:
+        ev = asset.get("earnings")
+        if not isinstance(ev, dict) or not ev.get("date"):
+            continue
+        try:
+            ev_date = date.fromisoformat(ev["date"])
+        except ValueError:
+            continue
+        delta = (ev_date - ref_date).days
+        if 0 <= delta <= days:
+            upcoming.append(
+                {
+                    "ticker": asset["ticker"],
+                    "name": asset["name"],
+                    "date": ev["date"],
+                    "date_ru": _format_date_ru_short(ev_date),
+                    "days_left": delta,
+                    "confirmed": bool(ev.get("confirmed")),
+                    "session": ev.get("session", ""),
+                    "period": ev.get("period", ""),
+                    "source": ev.get("source", ""),
+                }
+            )
+    upcoming.sort(key=lambda x: (x["date"], x["ticker"]))
+    return upcoming
+
+
+def _fallback_weekly_selection(events, mover_stats, limit=5):
+    """Запасной отбор 3–5 главных сюжетов недели строго в Python (если ИИ недоступен)."""
+    def priority(card):
+        return (
+            1 if card.get("is_official") else 0,
+            1 if card.get("event_type") in ("earnings", "speech") else 0,
+            1 if card.get("is_top") else 0,
+            int(card.get("published_ts") or 0),
+        )
+
+    ranked = sorted(events, key=priority, reverse=True)
+    chosen = []
+    used_tickers = set()
+    used_keys = set()
+
+    for card in ranked:
+        ticker = card.get("ticker", "")
+        key = card.get("news_key") or card.get("link")
+        if ticker in used_tickers or key in used_keys:
+            continue
+        chosen.append(card)
+        used_tickers.add(ticker)
+        used_keys.add(key)
+        if len(chosen) >= limit:
+            break
+
+    if len(chosen) < limit:
+        for card in ranked:
+            key = card.get("news_key") or card.get("link")
+            if key in used_keys:
+                continue
+            chosen.append(card)
+            used_keys.add(key)
+            if len(chosen) >= limit:
+                break
+
+    key_events = []
+    for card in chosen:
+        short = (card.get("short_line") or card.get("summary", "").split(".")[0]).strip().rstrip(".")
+        key_events.append(
+            {
+                "ticker": card["ticker"],
+                "company": card["company"],
+                "group": card.get("group", ""),
+                "tone": card.get("tone", "Нейтрально"),
+                "is_official": bool(card.get("is_official")),
+                "event_type": card.get("event_type", "news"),
+                "headline": short,
+                "why_it_matters": card.get("summary", ""),
+                "source": card.get("source", "Источник"),
+                "link": card.get("link", ""),
+                "published_ts": int(card.get("published_ts") or 0),
+            }
+        )
+
+    overview = (
+        f"За период в плюсе {mover_stats['up_count']} из {mover_stats['tracked_count']} бумаг, "
+        f"в минусе — {mover_stats['down_count']}. "
+        f"Зафиксировано {len(events)} важных событий по компаниям портфеля."
+    )
+    return overview, key_events
+
+
+def build_weekly_digest(data, env, now=None):
+    """
+    Гибридная сборка недельной сводки:
+    - 100% точные цифры, лидеры, счётчики и календарь отчётов считает Python;
+    - 1 лёгкий запрос к ИИ убирает междневные повторы и формулирует 2-строчное резюме;
+    - при сбое ИИ автоматически срабатывает запасной режим на Python.
+    """
+    current = now or datetime.now(TIMEZONE)
+    portfolio = (data or {}).get("portfolio") or []
+    week_monday, week_end, week_id = get_week_bounds(portfolio, now=current)
+    period_label = _format_period_ru(week_monday, week_end)
+
+    mover_stats = compute_weekly_movers(portfolio, week_monday, week_end)
+    week_events = collect_week_important_events(data, week_monday, week_end)
+    upcoming_earnings = collect_upcoming_earnings(portfolio, current.date(), days=14)
+
+    pos_c = neu_c = risk_c = official_c = earnings_c = 0
+    for ev in week_events:
+        dot = format_tone_dot(ev.get("tone"))
+        if dot == "🟢":
+            pos_c += 1
+        elif dot == "🔴":
+            risk_c += 1
+        else:
+            neu_c += 1
+        if ev.get("is_official"):
+            official_c += 1
+        if ev.get("event_type") == "earnings":
+            earnings_c += 1
+
+    news_stats = {
+        "total_important": len(week_events),
+        "pos": pos_c,
+        "neu": neu_c,
+        "risk": risk_c,
+        "official_count": official_c,
+        "earnings_count": earnings_c,
+    }
+
+    # Готовим до 40 самых приоритетных событий недели для 1 компактного запроса в ИИ
+    prioritized_for_ai = sorted(
+        week_events,
+        key=lambda c: (
+            1 if c.get("is_official") else 0,
+            1 if c.get("event_type") in ("earnings", "speech") else 0,
+            1 if c.get("is_top") else 0,
+            int(c.get("published_ts") or 0),
+        ),
+        reverse=True,
+    )[:40]
+
+    events_by_id = {idx: ev for idx, ev in enumerate(prioritized_for_ai)}
+    ai_events_input = [
+        {
+            "id": idx,
+            "ticker": ev["ticker"],
+            "company": ev["company"],
+            "tone": ev.get("tone", "Нейтрально"),
+            "is_official": bool(ev.get("is_official")),
+            "event_type": ev.get("event_type", "news"),
+            "short_line": ev.get("short_line", ""),
+            "summary": (ev.get("summary") or "")[:220],
+        }
+        for idx, ev in events_by_id.items()
+    ]
+
+    overview = ""
+    key_events = []
+    used_model = None
+
+    if ai_events_input:
+        ai_payload = {
+            "period": period_label,
+            "portfolio_stats": {
+                "tracked": mover_stats["tracked_count"],
+                "up": mover_stats["up_count"],
+                "down": mover_stats["down_count"],
+                "flat": mover_stats["flat_count"],
+                "top_gainers": [
+                    {"ticker": m["ticker"], "name": m["name"], "week_pct": m["week_pct"]}
+                    for m in mover_stats["top_gainers"]
+                ],
+                "top_losers": [
+                    {"ticker": m["ticker"], "name": m["name"], "week_pct": m["week_pct"]}
+                    for m in mover_stats["top_losers"]
+                ],
+            },
+            "events": ai_events_input,
+        }
+        try:
+            ai_res, used_model = summarize_weekly_digest(ai_payload, env)
+            overview = ai_res.get("overview", "").strip()
+            for picked in ai_res.get("key_events") or []:
+                ev = events_by_id.get(picked.get("pick_id"))
+                if not ev:
+                    continue
+                headline = picked.get("headline") or ev.get("short_line") or ev.get("summary", "").split(".")[0]
+                why = picked.get("why_it_matters") or ev.get("summary", "")
+                key_events.append(
+                    {
+                        "ticker": ev["ticker"],
+                        "company": ev["company"],
+                        "group": ev.get("group", ""),
+                        "tone": ev.get("tone", "Нейтрально"),
+                        "is_official": bool(ev.get("is_official")),
+                        "event_type": ev.get("event_type", "news"),
+                        "headline": headline.strip().rstrip("."),
+                        "why_it_matters": why.strip(),
+                        "source": ev.get("source", "Источник"),
+                        "link": ev.get("link", ""),
+                        "published_ts": int(ev.get("published_ts") or 0),
+                    }
+                )
+            print(f"Недельный дайджест собран через: {used_model}")
+        except Exception as err:
+            print(f"ИИ для недельного дайджеста недоступен ({err}) — использую точный режим Python.")
+
+    if not overview or (week_events and not key_events):
+        fb_overview, fb_events = _fallback_weekly_selection(week_events, mover_stats, limit=5)
+        if not overview:
+            overview = fb_overview
+        if not key_events:
+            key_events = fb_events
+
+    return {
+        "week_id": week_id,
+        "period_label": period_label,
+        "start_date": week_monday.isoformat(),
+        "end_date": week_end.isoformat(),
+        "generated_ts": int(current.timestamp()),
+        "generated_time": current.strftime("%H:%M"),
+        "tz": get_tz_label(current),
+        "overview": overview,
+        "top_gainers": mover_stats["top_gainers"],
+        "top_losers": mover_stats["top_losers"],
+        "up_count": mover_stats["up_count"],
+        "down_count": mover_stats["down_count"],
+        "flat_count": mover_stats["flat_count"],
+        "tracked_count": mover_stats["tracked_count"],
+        "news_stats": news_stats,
+        "key_events": key_events,
+        "upcoming_earnings": upcoming_earnings,
+        "ai_model": used_model or "Python",
+        "sent": False,
+    }
+
+
+def format_weekly_telegram_blocks(weekly):
+    """Формируем чистое, солидное воскресное сообщение для Telegram."""
+    blocks = [
+        f"<b>VECTORNEWS · ИТОГИ НЕДЕЛИ</b>\n"
+        f"<i>{html.escape(weekly['period_label'])} · {weekly['generated_time']} (Стокгольм)</i>"
+    ]
+
+    if weekly.get("overview"):
+        blocks.append(f"<blockquote>{html.escape(weekly['overview'])}</blockquote>")
+
+    mover_lines = [f"<b>Динамика портфеля ({weekly['tracked_count']} бумаг)</b>"]
+    if weekly.get("top_gainers"):
+        mover_lines.append("📈 <b>Лидеры роста:</b>")
+        for m in weekly["top_gainers"]:
+            price_txt = _format_price_text(m["price"], m["currency"])
+            mover_lines.append(
+                f"· <code>{m['ticker']}</code> <b>{m['week_pct']:+.2f}%</b> ({html.escape(price_txt)})"
+            )
+    if weekly.get("top_losers"):
+        mover_lines.append("📉 <b>Лидеры снижения:</b>")
+        for m in weekly["top_losers"]:
+            price_txt = _format_price_text(m["price"], m["currency"])
+            mover_lines.append(
+                f"· <code>{m['ticker']}</code> <b>{m['week_pct']:+.2f}%</b> ({html.escape(price_txt)})"
+            )
+
+    ns = weekly.get("news_stats") or {}
+    mover_lines.append(
+        f"В плюсе: <b>{weekly['up_count']}</b> · в минусе: <b>{weekly['down_count']}</b>"
+        + (f" · без изм.: {weekly['flat_count']}" if weekly.get("flat_count") else "")
+    )
+    mover_lines.append(
+        f"Событий за неделю: <b>{ns.get('total_important', 0)}</b> "
+        f"(🟢 {ns.get('pos', 0)} · ⚪ {ns.get('neu', 0)} · 🔴 {ns.get('risk', 0)})"
+    )
+    blocks.append("\n".join(mover_lines))
+
+    key_events = weekly.get("key_events") or []
+    if key_events:
+        ev_lines = ["<b>Главные сюжеты недели</b>"]
+        for idx, ev in enumerate(key_events, 1):
+            dot = format_tone_dot(ev.get("tone"))
+            off_mark = "🏛 " if ev.get("is_official") else ""
+            ev_type = ev.get("event_type", "news")
+            ev_mark = "📊 " if ev_type == "earnings" else ("🎙 " if ev_type == "speech" else "")
+            src_name = html.escape(ev.get("source") or "Источник")
+            link = html.escape(ev.get("link") or "", quote=True)
+            link_part = f' (<a href="{link}">{src_name}</a>)' if link else ""
+            why = (ev.get("why_it_matters") or "").strip()
+            headline = (ev.get("headline") or "").strip()
+            line = (
+                f"{idx}. {dot} {off_mark}{ev_mark}<code>{ev['ticker']}</code> — "
+                f"<b>{html.escape(headline)}</b>{link_part}"
+            )
+            if why and why.lower().rstrip(".") != headline.lower().rstrip("."):
+                line += f"\n   <i>{html.escape(why)}</i>"
+            ev_lines.append(line)
+        blocks.append("\n".join(ev_lines))
+
+    upcoming = weekly.get("upcoming_earnings") or []
+    if upcoming:
+        up_lines = ["📅 <b>Отчёты в ближайшие 14 дней</b>"]
+        for item in upcoming:
+            prefix = "" if item.get("confirmed") else "≈ "
+            tail = (
+                f" ({html.escape(item['session'])})"
+                if item.get("confirmed") and item.get("session")
+                else (" (ориент.)" if not item.get("confirmed") else "")
+            )
+            up_lines.append(
+                f"· <code>{item['ticker']}</code> ({html.escape(item['name'])}) — "
+                f"<b>{prefix}{html.escape(item['date_ru'])}</b>{tail}"
+            )
+        blocks.append("\n".join(up_lines))
+
+    blocks.append("<i>Сводка носит информационный характер и не является финансовым советом.</i>")
+    return blocks
+
+
+def run_weekly_digest(send_telegram_flag=True, scheduled_mode=False, force_mode=False):
+    """Обновляем котировки и календарь отчётов, собираем недельную сводку и (если нужно) шлём в Telegram."""
+    now = datetime.now(TIMEZONE)
+    prev_data = {}
+    if os.path.exists(WEBAPP_DATA_FILE):
+        with open(WEBAPP_DATA_FILE, encoding="utf-8") as file:
+            prev_data = json.load(file)
+
+    prev_portfolio = prev_data.get("portfolio") or []
+    _, _, current_week_id = get_week_bounds(prev_portfolio, now=now)
+
+    prev_weekly = prev_data.get("weekly") or {}
+    if scheduled_mode and not force_mode:
+        if prev_weekly.get("week_id") == current_week_id and prev_weekly.get("sent"):
+            print(f"Недельная сводка за {current_week_id} уже отправлена ранее — пропускаю повтор.")
+            return
+
+    # Подтягиваем свежие котировки (100% актуальные закрытия пятницы) и календарь отчётов
+    quotes = fetch_all_quotes()
+    earnings_map, earnings_updated_date = resolve_earnings(prev_data, force=True)
+
+    news_counts = {}
+    noise_counts = {}
+    for card in prev_data.get("important", []):
+        news_counts[card["ticker"]] = news_counts.get(card["ticker"], 0) + 1
+    for card in prev_data.get("noise", []):
+        noise_counts[card["ticker"]] = noise_counts.get(card["ticker"], 0) + 1
+
+    portfolio = build_portfolio_snapshot(
+        quotes,
+        news_counts,
+        noise_counts,
+        prev_portfolio=prev_portfolio,
+        earnings_by_ticker=earnings_map,
+    )
+
+    date_str, time_str, edition = get_edition_info()
+    prev_data.setdefault("date", date_str)
+    prev_data.setdefault("time", time_str)
+    prev_data.setdefault("edition", edition)
+    prev_data["tz"] = get_tz_label(now)
+    prev_data["updated_ts"] = int(time.time())
+    prev_data["earnings_updated_date"] = earnings_updated_date
+    prev_data["portfolio"] = portfolio
+
+    # Заодно подстраховываем архив текущими важными карточками из data.json
+    if prev_data.get("important"):
+        update_weekly_archive(prev_data["important"])
+
+    env = load_env()
+    weekly = build_weekly_digest(prev_data, env, now=now)
+    blocks = format_weekly_telegram_blocks(weekly)
+
+    if send_telegram_flag:
+        token = env.get("BOT_TOKEN", "")
+        raw_chat_ids = env.get("CHAT_ID", "")
+        chat_ids = [cid.strip() for cid in raw_chat_ids.split(",") if cid.strip()]
+        if not token or not chat_ids:
+            print("Проверь настройки: должны быть заполнены и BOT_TOKEN, и CHAT_ID.")
+            return
+        webapp_url = env.get("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or None
+        for chat_id in chat_ids:
+            send_telegram(token, chat_id, blocks, webapp_url=webapp_url)
+        weekly["sent"] = True
+        print(f"Готово! Недельная сводка ({weekly['period_label']}) отправлена в Telegram.")
+    else:
+        print("\n--- ПРЕДПРОСМОТР НЕДЕЛЬНОЙ СВОДКИ (в Telegram не отправлено) ---")
+        print("\n\n".join(blocks))
+        print("--- КОНЕЦ ПРЕДПРОСМОТРА ---\n")
+
+    prev_data["weekly"] = weekly
+    os.makedirs(os.path.dirname(WEBAPP_DATA_FILE), exist_ok=True)
+    with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
+        json.dump(prev_data, file, ensure_ascii=False, indent=2)
+    print(f"Недельная сводка сохранена в {WEBAPP_DATA_FILE}.")
+
+
+def refresh_quotes_only(force_earnings=False):
+    """Быстро обновляем котировки, 3-месячные графики, календарь отчётов и досье в docs/data.json (0 запросов к ИИ)."""
     if not os.path.exists(WEBAPP_DATA_FILE):
         print("Файл docs/data.json пока не создан — запусти сначала python3 news_bot.py --test")
         return
@@ -874,6 +1553,7 @@ def refresh_quotes_only():
         data = json.load(file)
 
     quotes = fetch_all_quotes()
+    earnings_map, earnings_updated_date = resolve_earnings(data, force=force_earnings)
     news_counts = {}
     noise_counts = {}
     for card in data.get("important", []):
@@ -886,6 +1566,7 @@ def refresh_quotes_only():
         news_counts,
         noise_counts,
         prev_portfolio=data.get("portfolio", []),
+        earnings_by_ticker=earnings_map,
     )
 
     date_str, time_str, _ = get_edition_info()
@@ -893,29 +1574,45 @@ def refresh_quotes_only():
     data["time"] = time_str
     data["tz"] = get_tz_label()
     data["updated_ts"] = int(time.time())
+    data["earnings_updated_date"] = earnings_updated_date
     data["portfolio"] = portfolio
+
+    if data.get("important") and not os.path.exists(WEEKLY_ARCHIVE_FILE):
+        update_weekly_archive(data["important"])
 
     with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)
-    print(f"Готово! Обновил 3-месячные графики и досье для 14 компаний в {WEBAPP_DATA_FILE}.")
+    print(f"Готово! Обновил 3-месячные графики, даты отчётов и досье для 14 компаний в {WEBAPP_DATA_FILE}.")
 
 
 def main():
     if "--refresh-quotes" in sys.argv:
-        refresh_quotes_only()
+        refresh_quotes_only(force_earnings="--force" in sys.argv)
+        return
+
+    if "--weekly-preview" in sys.argv:
+        run_weekly_digest(send_telegram_flag=False, scheduled_mode=False, force_mode=True)
+        return
+
+    if "--weekly" in sys.argv:
+        run_weekly_digest(send_telegram_flag=True, scheduled_mode=False, force_mode="--force" in sys.argv)
         return
 
     test_mode = "--test" in sys.argv
     force_mode = "--force" in sys.argv
     scheduled_mode = "--scheduled" in sys.argv
 
-    if scheduled_mode and not force_mode and not is_scheduled_slot():
+    if scheduled_mode and not force_mode:
         now = datetime.now(TIMEZONE)
-        print(
-            f"Сейчас в Стокгольме {now.strftime('%H:%M')} {get_tz_label(now)} — "
-            "это не целевой слот расписания (сезонный сдвиг), пропускаю запуск."
-        )
-        return
+        if is_weekly_scheduled_slot(now):
+            run_weekly_digest(send_telegram_flag=True, scheduled_mode=True, force_mode=False)
+            return
+        if not is_scheduled_slot(now):
+            print(
+                f"Сейчас в Стокгольме {now.strftime('%H:%M')} {get_tz_label(now)} — "
+                "это не целевой слот расписания (сезонный сдвиг), пропускаю запуск."
+            )
+            return
 
     if not test_mode and not force_mode and is_quiet_hours():
         now_str = datetime.now(TIMEZONE).strftime("%H:%M")

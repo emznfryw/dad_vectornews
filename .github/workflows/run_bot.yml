@@ -8,7 +8,19 @@ on:
     - cron: "0 10,11 * * *"
     - cron: "0 13,14 * * *"
     - cron: "30 18,19 * * *"
+    # Воскресный Weekly Digest в 19:00 по Стокгольму (18:00 UTC зимой CET / 17:00 UTC летом CEST)
+    - cron: "0 17,18 * * 0"
   workflow_dispatch: # Кнопка для ручного запуска прямо на сайте GitHub
+    inputs:
+      mode:
+        description: "Режим запуска"
+        required: false
+        default: "normal"
+        type: choice
+        options:
+          - normal
+          - weekly
+          - refresh_quotes
 
 permissions:
   contents: write # Нужно, чтобы бот сам сохранял обновлённый файл памяти seen.json
@@ -35,14 +47,19 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             python3 news_bot.py --scheduled
+          elif [ "${{ inputs.mode }}" = "weekly" ]; then
+            python3 news_bot.py --weekly
+          elif [ "${{ inputs.mode }}" = "refresh_quotes" ]; then
+            python3 news_bot.py --refresh-quotes --force
           else
             python3 news_bot.py
           fi
 
-      - name: Сохранить память и данные Mini App (seen.json и docs/data.json)
+      - name: Сохранить память, недельный архив и данные Mini App
         run: |
           git config user.name "VectorNews Bot"
           git config user.email "bot@users.noreply.github.com"
           [ -f seen.json ] && git add seen.json
+          [ -f weekly_archive.json ] && git add weekly_archive.json
           [ -f docs/data.json ] && git add docs/data.json
           git diff --staged --quiet || (git commit -m "Update news data" && git push)

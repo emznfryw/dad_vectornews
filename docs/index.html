@@ -411,6 +411,393 @@
     .brief-ticker { font-family: var(--font-mono); font-size: 10.5px; color: var(--gold); }
     .brief-text { font-size: 13.5px; line-height: 1.42; color: #d8dde8; }
 
+    /* ===== WEEKLY DIGEST CARD ===== */
+    .weekly-card {
+      background: linear-gradient(160deg, rgba(214, 184, 124, 0.095) 0%, rgba(16, 18, 24, 0.98) 54%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(235, 210, 157, 0.12);
+    }
+
+    .weekly-toggle {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .weekly-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .weekly-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .weekly-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .weekly-period {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(214, 184, 124, 0.12);
+      border: 1px solid rgba(214, 184, 124, 0.25);
+    }
+
+    .weekly-mini-stats {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weekly-chevron {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .weekly-card.open .weekly-chevron {
+      transform: rotate(180deg);
+    }
+
+    .weekly-body {
+      display: none;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .weekly-card.open .weekly-body {
+      display: block;
+    }
+
+    .weekly-overview {
+      margin: 0 0 13px;
+      font-size: 13.5px;
+      line-height: 1.54;
+      color: #e2e6ef;
+    }
+
+    .weekly-movers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .mover-col {
+      background: rgba(7, 8, 11, 0.56);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 10px 11px;
+    }
+
+    .mover-col-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 7px;
+    }
+
+    .mover-col-title.up { color: var(--pos); }
+    .mover-col-title.down { color: var(--risk); }
+
+    .mover-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mover-row:hover { background: rgba(255, 255, 255, 0.04); }
+
+    .mover-sym {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mover-val {
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .mover-val.up { color: var(--pos); }
+    .mover-val.down { color: var(--risk); }
+
+    .weekly-events-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 8px;
+    }
+
+    .weekly-events {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .weekly-event-row {
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(7, 8, 11, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .weekly-event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .weekly-event-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .weekly-event-head {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .weekly-event-why {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-2);
+    }
+
+    .weekly-foot {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+
+    /* ===== EARNINGS CALENDAR STRIP (PORTFOLIO) & DETAIL CARD ===== */
+    .cal-section {
+      margin-bottom: 18px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 9px;
+    }
+
+    .cal-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 16px 4px;
+      margin: 0 -16px;
+      scrollbar-width: none;
+    }
+    .cal-strip::-webkit-scrollbar { display: none; }
+
+    .earn-pill {
+      appearance: none;
+      flex-shrink: 0;
+      min-width: 114px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.012));
+      border: 1px solid var(--border);
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .earn-pill.soon {
+      border-color: var(--border-gold);
+      background: linear-gradient(160deg, rgba(214, 184, 124, 0.13), rgba(16, 18, 24, 0.96));
+    }
+
+    .earn-pill:active { transform: scale(0.98); }
+
+    .ep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .ep-sym {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ep-mark {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .ep-mark.confirmed {
+      color: var(--pos);
+      background: var(--pos-bg);
+    }
+
+    .ep-mark.est {
+      color: var(--text-3);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .ep-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 2px;
+    }
+
+    .ep-sub {
+      font-size: 10.5px;
+      color: var(--text-3);
+      white-space: nowrap;
+    }
+
+    .earnings-detail-card {
+      background: linear-gradient(155deg, rgba(59, 130, 246, 0.07), rgba(16, 18, 24, 0.96) 58%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .earnings-detail-card.soon {
+      border-color: var(--border-gold);
+      background: linear-gradient(155deg, rgba(214, 184, 124, 0.12), rgba(16, 18, 24, 0.97) 58%);
+    }
+
+    .ed-left { min-width: 0; }
+
+    .ed-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    .ed-date {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .ed-sub {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-2);
+    }
+
+    .ed-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .ed-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ed-badge.confirmed {
+      color: var(--pos);
+      background: var(--pos-bg);
+    }
+
+    .ed-badge.est {
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .ed-countdown {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
     /* ===== GROUP CHIPS ===== */
     .chips {
       display: flex;
@@ -1289,6 +1676,20 @@
         <div class="brief-list" id="brief-list"></div>
       </div>
 
+      <div class="weekly-card" id="weekly-card" style="display:none;">
+        <button class="weekly-toggle" id="weekly-toggle-btn" type="button">
+          <div class="weekly-head-left">
+            <div class="weekly-title-row">
+              <span class="weekly-title">Итоги недели</span>
+              <span class="weekly-period" id="weekly-period">—</span>
+            </div>
+            <div class="weekly-mini-stats" id="weekly-mini-stats"></div>
+          </div>
+          <span class="weekly-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="weekly-body" id="weekly-body"></div>
+      </div>
+
       <div class="chips" id="group-chips"></div>
       <div class="cards" id="important-cards"></div>
       <p class="disclaimer">Сводки носят информационный характер и не являются финансовой рекомендацией.</p>
@@ -1303,6 +1704,13 @@
       </div>
 
       <div class="portfolio-summary" id="portfolio-summary"></div>
+      <div class="cal-section" id="earnings-calendar-section" style="display:none;">
+        <div class="cal-head">
+          <h2 class="sector-title" style="margin:0;">Ближайшие отчёты</h2>
+          <span class="sector-cols">✓ факт · ≈ ориент.</span>
+        </div>
+        <div class="cal-strip" id="earnings-calendar-strip"></div>
+      </div>
       <div id="portfolio-sections"></div>
       <p class="disclaimer">Котировки обновляются при каждом выпуске сводки (Yahoo Finance) и могут идти с задержкой биржи.</p>
     </section>
@@ -1319,7 +1727,8 @@
 
       <div class="info-card">
         <h3>Расписание брифингов</h3>
-        Сводки выходят 4 раза в день по времени Стокгольма: <b>09:30</b>, <b>12:00</b>, <b>15:00</b> и <b>20:30</b>.<br />
+        Ежедневные сводки выходят 4 раза в день по времени Стокгольма: <b>09:30</b>, <b>12:00</b>, <b>15:00</b> и <b>20:30</b>.<br />
+        По воскресеньям в <b>19:00</b> приходит расширенная <b>недельная сводка</b> с лидерами недели, главными сюжетами и ближайшими отчётами.<br />
         С <b>22:00 до 08:30</b> действует тихий ночной режим. Если новых событий нет, бот не беспокоит зря.
       </div>
     </section>
@@ -1380,6 +1789,18 @@
       </div>
 
       <div class="metrics-grid" id="asset-metrics"></div>
+
+      <div class="earnings-detail-card" id="asset-earnings-card" style="display:none;">
+        <div class="ed-left">
+          <div class="ed-kicker">Ближайший отчёт (Earnings)</div>
+          <div class="ed-date" id="ed-date">—</div>
+          <div class="ed-sub" id="ed-sub"></div>
+        </div>
+        <div class="ed-right">
+          <span class="ed-badge est" id="ed-badge">—</span>
+          <span class="ed-countdown" id="ed-countdown"></span>
+        </div>
+      </div>
 
       <div class="dossier-card" id="asset-dossier-card" style="display:none;">
         <h2 class="dossier-title">О компании</h2>
@@ -1502,6 +1923,40 @@
       if (last === 1) return one;
       if (last >= 2 && last <= 4) return few;
       return many;
+    }
+
+    const MONTHS_SHORT_RU = ["", "янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+
+    function parseIsoDateLocal(isoStr) {
+      if (!isoStr || typeof isoStr !== "string") return null;
+      const parts = isoStr.split("-");
+      if (parts.length !== 3) return null;
+      const y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
+      if (!y || !m || !d) return null;
+      return { y, m, d, dateObj: new Date(y, m - 1, d) };
+    }
+
+    function formatIsoDateRu(isoStr, includeYear = false) {
+      const p = parseIsoDateLocal(isoStr);
+      if (!p) return "—";
+      const base = `${p.d} ${MONTHS_SHORT_RU[p.m] || ""}`.trim();
+      return includeYear ? `${base} ${p.y}` : base;
+    }
+
+    function daysUntilIso(isoStr) {
+      const p = parseIsoDateLocal(isoStr);
+      if (!p) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((p.dateObj.getTime() - today.getTime()) / 86400000);
+    }
+
+    function formatCountdownRu(days) {
+      if (days === null || days === undefined) return "";
+      if (days < 0) return "";
+      if (days === 0) return "сегодня";
+      if (days === 1) return "завтра";
+      return `через ${days} ${pluralRu(days, "день", "дня", "дней")}`;
     }
 
     function buildSparklineSvg(points) {
@@ -1646,7 +2101,7 @@
         </div>
         <div class="metric-box">
           <div class="metric-label">В ленте сейчас</div>
-          <div class="metric-val" style="color:var(--gold-bright);">${totalNews} ${totalNews === 1 ? "новость" : (totalNews >= 2 && totalNews <= 4 ? "новости" : "новостей")}</div>
+          <div class="metric-val" style="color:var(--gold-bright);">${totalNews} ${pluralRu(totalNews, "новость", "новости", "новостей")}</div>
         </div>
       `;
 
@@ -1786,6 +2241,41 @@
         r52Card.style.display = "none";
       }
 
+      // Earnings calendar detail card
+      const earnCard = document.getElementById("asset-earnings-card");
+      const ev = asset.earnings;
+      const daysLeft = ev && ev.date ? daysUntilIso(ev.date) : null;
+      earnCard.style.display = "flex";
+      if (ev && ev.date && daysLeft !== null && daysLeft >= 0) {
+        const isConfirmed = Boolean(ev.confirmed);
+        const isSoon = daysLeft <= 14;
+        earnCard.className = `earnings-detail-card${isSoon ? " soon" : ""}`;
+        document.getElementById("ed-date").textContent =
+          `${isConfirmed ? "" : "≈ "}${formatIsoDateRu(ev.date, true)}`;
+
+        const subParts = [];
+        if (ev.period) subParts.push(ev.period);
+        if (isConfirmed && ev.session) subParts.push(ev.session);
+        if (ev.source) subParts.push(ev.source);
+        if (!isConfirmed) subParts.push("расчётная дата, может сдвинуться");
+        document.getElementById("ed-sub").textContent = subParts.join(" · ");
+
+        const badgeEl = document.getElementById("ed-badge");
+        badgeEl.className = `ed-badge ${isConfirmed ? "confirmed" : "est"}`;
+        badgeEl.textContent = isConfirmed ? "✓ Подтверждён" : "Ориентировочно";
+
+        const cdText = formatCountdownRu(daysLeft);
+        document.getElementById("ed-countdown").textContent = isSoon ? `⚡ ${cdText}` : cdText;
+      } else {
+        earnCard.className = "earnings-detail-card";
+        document.getElementById("ed-date").textContent = "Дата пока не объявлена";
+        document.getElementById("ed-sub").textContent = "Как только компания или биржа опубликует календарь, дата появится здесь";
+        const badgeEl = document.getElementById("ed-badge");
+        badgeEl.className = "ed-badge est";
+        badgeEl.textContent = "Ожидается";
+        document.getElementById("ed-countdown").textContent = "";
+      }
+
       // Dossier
       const dossierCard = document.getElementById("asset-dossier-card");
       if (asset.profile) {
@@ -1916,6 +2406,117 @@
       document.getElementById("stat-neu").textContent = neu;
       document.getElementById("stat-risk").textContent = risk;
       document.getElementById("pulse-card").style.display = "block";
+    }
+
+    function renderWeeklyDigest() {
+      const weekly = state.data ? state.data.weekly : null;
+      const card = document.getElementById("weekly-card");
+      if (!weekly || !weekly.period_label) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      document.getElementById("weekly-period").textContent = weekly.period_label;
+
+      const ns = weekly.news_stats || {};
+      document.getElementById("weekly-mini-stats").textContent =
+        `↑ ${weekly.up_count || 0} · ↓ ${weekly.down_count || 0} · событий: ${ns.total_important || 0}`;
+
+      // В воскресенье или в первые 36 часов после выхода раскрываем автоматически, в будни сворачиваем
+      const ageSec = Math.floor(Date.now() / 1000) - (weekly.generated_ts || 0);
+      const isFreshWeekly = ageSec <= 36 * 3600 || new Date().getDay() === 0;
+      card.classList.toggle("open", isFreshWeekly);
+
+      const gainers = weekly.top_gainers || [];
+      const losers = weekly.top_losers || [];
+      const buildMoverRows = (items, cls) => {
+        if (!items.length) {
+          return `<div style="font-size:11.5px;color:var(--text-3);padding:4px 0;">Нет бумаг</div>`;
+        }
+        return items
+          .map((m) => {
+            const p = formatPct(m.week_pct);
+            return `
+              <div class="mover-row" data-weekly-ticker="${escapeHtml(m.ticker)}">
+                <span class="mover-sym">${escapeHtml(m.ticker)}</span>
+                <span class="mover-val ${cls}">${escapeHtml(p.text)}</span>
+              </div>
+            `;
+          })
+          .join("");
+      };
+
+      const keyEvents = weekly.key_events || [];
+      const eventsHtml = keyEvents.length
+        ? `
+          <div class="weekly-events-title">Главные сюжеты недели</div>
+          <div class="weekly-events">
+            ${keyEvents
+              .map((ev) => {
+                const t = normalizeTone(ev.tone);
+                const offBadge = ev.is_official ? `<span class="official-badge">🏛 Офиц.</span>` : "";
+                const evBadge = ev.event_type === "earnings"
+                  ? `<span class="type-badge earnings">📊 Отчёт</span>`
+                  : (ev.event_type === "speech" ? `<span class="type-badge speech">🎙 Речь</span>` : "");
+                const showWhy = ev.why_it_matters
+                  && ev.why_it_matters.toLowerCase().replace(/\.$/, "") !== (ev.headline || "").toLowerCase().replace(/\.$/, "");
+                const linkHtml = ev.link
+                  ? `<a class="source-link" href="${escapeHtml(ev.link)}" data-url="${escapeHtml(ev.link)}" target="_blank" rel="noopener">${ev.is_official ? "Документ ↗" : "Оригинал ↗"}</a>`
+                  : "";
+                return `
+                  <div class="weekly-event-row">
+                    <div class="weekly-event-top">
+                      <div class="weekly-event-meta">
+                        <span class="dot ${t.key}"></span>
+                        <span class="brief-company">${escapeHtml(ev.company)}</span>
+                        <span class="brief-ticker">${escapeHtml(ev.ticker)}</span>
+                        ${offBadge}
+                        ${evBadge}
+                      </div>
+                      ${linkHtml}
+                    </div>
+                    <div class="weekly-event-head">${escapeHtml(ev.headline)}</div>
+                    ${showWhy ? `<div class="weekly-event-why">${escapeHtml(ev.why_it_matters)}</div>` : ""}
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `
+        : "";
+
+      const body = document.getElementById("weekly-body");
+      body.innerHTML = `
+        ${weekly.overview ? `<p class="weekly-overview">${escapeHtml(weekly.overview)}</p>` : ""}
+        <div class="weekly-movers">
+          <div class="mover-col">
+            <div class="mover-col-title up">▲ Лидеры роста</div>
+            ${buildMoverRows(gainers, "up")}
+          </div>
+          <div class="mover-col">
+            <div class="mover-col-title down">▼ Лидеры снижения</div>
+            ${buildMoverRows(losers, "down")}
+          </div>
+        </div>
+        ${eventsHtml}
+        <div class="weekly-foot">
+          <span>🟢 ${ns.pos || 0} · ⚪ ${ns.neu || 0} · 🔴 ${ns.risk || 0}</span>
+          <span>База: закрытие до старта недели</span>
+        </div>
+      `;
+
+      body.querySelectorAll("[data-weekly-ticker]").forEach((row) => {
+        row.addEventListener("click", () => {
+          haptic("light");
+          openAssetDetail(row.getAttribute("data-weekly-ticker"));
+        });
+      });
+      bindExternalLinks(body);
+
+      document.getElementById("weekly-toggle-btn").onclick = () => {
+        haptic();
+        card.classList.toggle("open");
+      };
     }
 
     function renderBrief() {
@@ -2119,6 +2720,45 @@
         </div>
       `;
 
+      // Горизонтальная лента «Ближайшие отчёты» по всем 14 компаниям (отсортировано по дате)
+      const calSection = document.getElementById("earnings-calendar-section");
+      const calStrip = document.getElementById("earnings-calendar-strip");
+      const upcoming = portfolio
+        .filter((a) => a.earnings && a.earnings.date)
+        .map((a) => ({ asset: a, ev: a.earnings, days: daysUntilIso(a.earnings.date) }))
+        .filter((x) => x.days !== null && x.days >= 0)
+        .sort((a, b) => a.ev.date.localeCompare(b.ev.date));
+
+      if (upcoming.length) {
+        calSection.style.display = "block";
+        calStrip.innerHTML = upcoming
+          .map(({ asset, ev, days }) => {
+            const isConfirmed = Boolean(ev.confirmed);
+            const isSoon = days <= 14;
+            const subTxt = formatCountdownRu(days);
+            return `
+              <button class="earn-pill${isSoon ? " soon" : ""}" data-cal-ticker="${escapeHtml(asset.ticker)}" type="button">
+                <div class="ep-top">
+                  <span class="ep-sym">${escapeHtml(asset.ticker)}</span>
+                  <span class="ep-mark ${isConfirmed ? "confirmed" : "est"}">${isConfirmed ? "✓" : "≈"}</span>
+                </div>
+                <div class="ep-date">${escapeHtml(formatIsoDateRu(ev.date, false))}</div>
+                <div class="ep-sub">${escapeHtml(subTxt)}</div>
+              </button>
+            `;
+          })
+          .join("");
+
+        calStrip.querySelectorAll(".earn-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            haptic("light");
+            openAssetDetail(btn.getAttribute("data-cal-ticker"));
+          });
+        });
+      } else {
+        calSection.style.display = "none";
+      }
+
       const groups = [];
       const byGroup = {};
       portfolio.forEach((asset) => {
@@ -2228,6 +2868,7 @@
         renderTickerStrip();
         renderPulse();
         renderBrief();
+        renderWeeklyDigest();
         syncToneButtons();
         renderChips();
         renderImportantCards();
