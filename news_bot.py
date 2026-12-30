@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from ai_orchestrator import summarize_news
 from companies import COMPANIES
+from official_sources import fetch_official_news
 
 SEEN_FILE = "seen.json"
 WEBAPP_DATA_FILE = os.path.join("docs", "data.json")
@@ -252,6 +253,7 @@ def save_webapp_data(
             "group": company["group"],
             "tone": (ai_data.get("tone") if ai_data else "Нейтрально"),
             "is_noise": is_noise,
+            "is_official": bool(item.get("is_official")),
             "is_top": bool(ai_data and ai_data.get("is_top") and not is_noise),
             "short_line": (ai_data.get("short_line") if ai_data else item["title"]),
             "summary": (ai_data.get("summary") if ai_data else item["title"]),
@@ -374,6 +376,7 @@ def build_merged_top_cards(new_important, prev_top, important_cards, date_str, n
             "company": card["company"],
             "ticker": card["ticker"],
             "tone": card.get("tone", "Нейтрально"),
+            "is_official": bool(card.get("is_official")),
             "short_line": short,
         }
 
@@ -785,21 +788,34 @@ def main():
     ai_input = []
     company_order = []
 
-    print("Ищу важные новости по 14 компаниям (отсеиваю биржевой шум)...")
+    print("Ищу важные новости и официальные документы по 14 компаниям...")
     for index, company in enumerate(COMPANIES):
         if index > 0:
             time.sleep(0.5)  # Маленькая пауза, чтобы Google News не ограничивал запросы
+
+        # Сначала собираем официальные первоисточники (SEC EDGAR, MFN Nasdaq Stockholm, CATL Official)
+        official_items = fetch_official_news(company)
+
+        rss_items = []
         try:
-            items = fetch_news(company)
+            rss_items = fetch_news(company)
         except Exception as error:
-            print(f"  {company['ticker']}: не удалось загрузить ({error})")
+            print(f"  {company['ticker']}: не удалось загрузить Google News ({error})")
+
+        if not official_items and not rss_items:
             continue
+
+        # Официальные документы идут первыми — чтобы шум из СМИ не вытеснял первоисточник
+        items = official_items + rss_items
+        max_cands = CANDIDATES_PER_COMPANY + (1 if official_items else 0)
 
         fresh_candidates = []
         batch_norm_keys = set()
         for item in items:
             raw_news_id = f"{company['ticker']}:{item['title'].lower()}"
-            news_id = normalize_news_id(company["ticker"], item["title"], item.get("source", ""))
+            news_id = item.get("custom_id") or normalize_news_id(
+                company["ticker"], item["title"], item.get("source", "")
+            )
             if raw_news_id in seen or news_id in seen or news_id in seen_norm or news_id in batch_norm_keys:
                 continue
             batch_norm_keys.add(news_id)
@@ -809,15 +825,16 @@ def main():
                 "item": item,
                 "news_id": news_id,
             }
-            fresh_candidates.append(
-                {
-                    "id": cand_id,
-                    "title": item["title"],
-                    "source": item["source"],
-                    "snippet": item["snippet"],
-                }
-            )
-            if len(fresh_candidates) >= CANDIDATES_PER_COMPANY:
+            cand_payload = {
+                "id": cand_id,
+                "title": item["title"],
+                "source": item["source"],
+                "snippet": item["snippet"],
+            }
+            if item.get("is_official"):
+                cand_payload["is_official"] = True
+            fresh_candidates.append(cand_payload)
+            if len(fresh_candidates) >= max_cands:
                 break
 
         if fresh_candidates:
@@ -829,7 +846,9 @@ def main():
                     "candidates": fresh_candidates,
                 }
             )
-        print(f"  {company['ticker']}: отобрано кандидатов — {len(fresh_candidates)}")
+        off_count = sum(1 for c in fresh_candidates if c.get("is_official"))
+        off_note = f" (официальных: {off_count})" if off_count else ""
+        print(f"  {company['ticker']}: отобрано кандидатов — {len(fresh_candidates)}{off_note}")
 
     if not ai_input:
         print("Новых значимых новостей пока нет — в Telegram ничего не отправляю.")
@@ -964,8 +983,9 @@ def main():
                 if ai_data
                 else picked["item"]["title"]
             )
+            off_mark = "🏛 " if picked["item"].get("is_official") else ""
             top_lines.append(
-                f"{dot} <code>{company['ticker']}</code> — {html.escape(short)}"
+                f"{dot} {off_mark}<code>{company['ticker']}</code> — {html.escape(short)}"
             )
         blocks.append("<blockquote>" + "\n".join(top_lines) + "</blockquote>")
 

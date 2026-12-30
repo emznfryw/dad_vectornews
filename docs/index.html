@@ -457,6 +457,35 @@
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
+    .card.official {
+      border-left: 2.5px solid var(--gold);
+      background: linear-gradient(160deg, rgba(214, 184, 124, 0.065), rgba(16, 18, 24, 0.98) 46%);
+    }
+
+    .official-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--gold-bright);
+      background: rgba(214, 184, 124, 0.14);
+      border: 1px solid rgba(214, 184, 124, 0.32);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .card-meta-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
     .card.highlight {
       border-color: var(--gold);
       box-shadow: 0 0 0 1px var(--gold), 0 0 30px rgba(214, 184, 124, 0.24);
@@ -1852,6 +1881,7 @@
                   <span class="dot ${t.key}"></span>
                   <span class="brief-company">${escapeHtml(item.company)}</span>
                   <span class="brief-ticker">${escapeHtml(item.ticker)}</span>
+                  ${item.is_official ? `<span class="official-badge">🏛 Официально</span>` : ""}
                 </div>
                 <div class="brief-text">${escapeHtml(item.short_line || item.summary)}</div>
               </div>
@@ -1919,9 +1949,12 @@
       const relTime = formatRelativeTime(item.published_ts);
       const monoText = item.ticker.length <= 4 ? item.ticker : item.ticker.slice(0, 4);
       const noiseTag = item.is_noise ? " · ШУМ" : "";
+      const isOfficial = Boolean(item.is_official);
+      const officialBadge = isOfficial ? `<span class="official-badge">🏛 Официально</span>` : "";
+      const linkLabel = isOfficial ? "Документ ↗" : "Оригинал ↗";
 
       return `
-        <article class="card" id="card-${escapeHtml(item.id)}">
+        <article class="card${isOfficial ? " official" : ""}" id="card-${escapeHtml(item.id)}">
           <div class="card-head">
             <div class="card-left" ${insideDetail ? "" : `data-open-company="${escapeHtml(item.ticker)}"`}>
               <div class="monogram ${sectorClass(item.group)}">${escapeHtml(monoText)}</div>
@@ -1939,9 +1972,12 @@
           </div>
           <p class="card-summary">${escapeHtml(item.summary)}</p>
           <div class="card-foot">
-            <span class="card-meta">${relTime ? `${escapeHtml(relTime)} · ` : ""}${escapeHtml(item.source || "Источник")}</span>
+            <div class="card-meta-wrap">
+              ${officialBadge}
+              <span class="card-meta">${relTime ? `${escapeHtml(relTime)} · ` : ""}${escapeHtml(item.source || "Источник")}</span>
+            </div>
             <a class="source-link" href="${escapeHtml(item.link)}" data-url="${escapeHtml(item.link)}" target="_blank" rel="noopener">
-              Оригинал ↗
+              ${linkLabel}
             </a>
           </div>
         </article>
