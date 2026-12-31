@@ -2739,7 +2739,7 @@
       const priceText = q && q.price !== null ? formatPrice(q.price, item.currency) : "";
       const relTime = formatRelativeTime(item.published_ts);
       const monoText = item.ticker.length <= 4 ? item.ticker : item.ticker.slice(0, 4);
-      const noiseTag = item.is_noise ? " · ШУМ" : "";
+      const noiseTag = item.is_noise ? " · Фон" : "";
       const isOfficial = Boolean(item.is_official);
       const officialBadge = isOfficial ? `<span class="official-badge">🏛 Официально</span>` : "";
       const evType = item.event_type || "news";
