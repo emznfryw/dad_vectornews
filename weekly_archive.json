@@ -1,5 +1,37 @@
 [
   {
+    "news_key": "SPCX:amazon's starlink rival is running late. its next ride is a spacex rocket.",
+    "ticker": "SPCX",
+    "company": "SpaceX",
+    "group": "Авиация и космос",
+    "tone": "Нейтрально",
+    "is_official": false,
+    "is_top": false,
+    "event_type": "news",
+    "short_line": "Amazon использует ракету SpaceX для запуска конкурента Starlink",
+    "summary": "Проект космического интернета от Amazon планирует использовать ракету-носитель SpaceX для своего ближайшего запуска.",
+    "source": "Yahoo Finance",
+    "link": "https://finance.yahoo.com/technology/articles/amazon-starlink-rival-running-next-194617230.html",
+    "published_ts": 1798746377,
+    "edition_date": "31 декабря"
+  },
+  {
+    "news_key": "PLTR:palantir tests record close as michael burry's short faces pressure: short seller tracker",
+    "ticker": "PLTR",
+    "company": "Palantir",
+    "group": "Дроны, роботы и ИИ",
+    "tone": "Риск",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "Шорт-позиция Майкла Бьюрри по Palantir испытывает давление",
+    "summary": "Котировки Palantir тестируют рекордные максимумы, что создает серьезное давление на короткую позицию известного инвестора Майкла Бьюрри.",
+    "source": "Moomoo",
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdUp0d3lYQnBUcXRNV3pIbzNvMkdvZWMzRklhbjR6YnBJN2RxdTh4SEwyTC04OXZTYUM3UlpoVXh6WncyWmNNeVlsLTlyZXo5WTktZ0prWnpXUUFKMXg1ZWxKUUVaRDFnTWlfTW9BRktwTEVLMEpNN0hnLWo3X0ZFOWFhSVg3SFo3ajBYUko1UnUxaHdXMzVyVldqdHk3ZGxobWozYkJGVmJ0SjlCcks5UG9n?oc=5",
+    "published_ts": 1798729977,
+    "edition_date": "31 декабря"
+  },
+  {
     "news_key": "PLTR:palantir stock closes at a record high, up 20% this year",
     "ticker": "PLTR",
     "company": "Palantir",
@@ -61,6 +93,22 @@
     "source": "KVOE",
     "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdTQyOGxiYzBVc3RXWm5PY3d3aDJCYzVjZ2pfYTlQVk1UREd4djZObHVIRE5NcVhyaHN3UHI2VFZBZW9UNVYzVHVRT0VLT0FTQkNkS3gzWHhNUzBJWDNUZFVxNjdwQUF3YlowSDNQYWpORXJQVEc2NGdTd2Z6RWtGOERkUFZIMUh2cVg1bDh6bTM5X0ZfSjVuMVdnVWdXMGNpUlgyMnRYQlRueTRnRGFUdUgwQVdsbGRnOXRLc3lNaEZscjJsZ3ExT25zUVFORFFaTFJVWFNSeVFtV2RkT1JFbnRn?oc=5",
     "published_ts": 1798723323,
+    "edition_date": "31 декабря"
+  },
+  {
+    "news_key": "T:at&t to pay $38 million for customers' data breach",
+    "ticker": "T",
+    "company": "AT&T",
+    "group": "Технологии и телеком",
+    "tone": "Риск",
+    "is_official": false,
+    "is_top": false,
+    "event_type": "news",
+    "short_line": "Выплата 38 миллионов долларов по утечке данных",
+    "summary": "AT&T выплатит 38 миллионов долларов в рамках урегулирования претензий клиентов, пострадавших от утечки данных.",
+    "source": "The Westside Gazette",
+    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRDh4SWlnMlJJZ0R2aWNaSVRCaDU2NXBlUFJRc0JscVcyTEtqT1VUM25iZjZKc2tJYVdaWkx5RTNTMWJSbmlmOFVKRTFCZFBoNEJSRlBwQnJuc3c1bjIzeW1FcUd1cU0zaDVRQzBYSWJ1am1rcXRzTGk2bUdYQ2lsQ2pRUmpzOUFCUlpWcXJR?oc=5",
+    "published_ts": 1798722045,
     "edition_date": "31 декабря"
   },
   {
@@ -240,6 +288,22 @@
     "edition_date": "31 декабря"
   },
   {
+    "news_key": "BA:ba deadline alert: faruqi & faruqi, llp reminds boeing (nyse: ba) investors of securities class action lawsuit deadline on february 2, 2027",
+    "ticker": "BA",
+    "company": "Boeing",
+    "group": "Авиация и космос",
+    "tone": "Риск",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "Напоминание о дедлайне судебного иска по Boeing",
+    "summary": "Юридическая фирма Faruqi & Faruqi напомнила инвесторам о приближении срока подачи заявок на участие в коллективном судебном иск по ценным бумагам Boeing до 2 февраля 2027 года.",
+    "source": "Morningstar",
+    "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOeUtBWXpiZkwtYjAwLTJxTDNvSXZDbXRkM3RqdERNQmYyRDYzamJQTGdBVzM4a2RmZXV6WjVOdmR4bU9salJ2a1RfUEE0M3ZkbzlhV1o2Vmw3SklCS1IwZFJuc3E2QnFkakJKcHgtbExXREUtSDBrRXlhNi1naU9uTEdSSHBEQ2l3cGZ4TGFmNWdDdWEyOUwzNEJpeEQ4RDRhNW5qZU9ZT0dtb1k4SVJGclNydlZuTzIxTGJmYTlqZnJOU3lfdkozQUFaOGRjNGlpZk85NTlqRk02Z19ZREZzYlhScDl0djVqeWlldm5jU2JEUVhTczA2TkE1OU9KelRLVEhLZU9jS2RkcHZvemlaR0RnOWZsVXJEcFFkYg?oc=5",
+    "published_ts": 1798646220,
+    "edition_date": "31 декабря"
+  },
+  {
     "news_key": "ORCL:oracle's bbb- rating leaves no cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
     "ticker": "ORCL",
     "company": "Oracle",
@@ -349,20 +413,6 @@
     "source": "MyHighPlains.com",
     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONURsWDd5NHBRSHFjaTFKcnBpaUgzQnhRMmNwSVVRR0FkMG9Oc3dDZjVlcWtvYWxlcWphX25rYTY2b1VPR0JiTEVONGdEQnJJa05ZZ18wMXJIdElEc2prUnJWTFdZWlpyZ3FCM3prWG1lN2gyZHZfb1Y5VWFaTkhIR0hCZ212Ylo0RHdNdjEzdmw3NkJPV29XS2VMclRUN29aYlVXMTQxbm1uQ0JvcWM4U1lLWFh3QXFGRE9oNtIBwgFBVV95cUxOUlNtM2ZnT2RDSDBGNlJ4T0lLcXJXelI4VTFXTU9ZZnotSWtCWTBrdmwtUk8xanhIZlNrQmtFQlpwZVd5ZVBDTHZNT2FUcGVPbEx0RDVQX3pndDlCVHRlTTlwaFYwYzZubUFBdjBLNkNnejhBcHB5Q0l6TGtOWjhpZ2ZCWjM1MVpoVENZVHlLek51bXl3cnoyQjdPZWJTNzhlaERGOFRzUEVWSUM5bnR4anltU3Q3bjBFb0d6N2xLTmZoZw?oc=5",
     "published_ts": 1798576427,
-    "edition_date": "30 декабря"
-  },
-  {
-    "news_key": "T:at&t agrees to $59m settlement over data breaches in case co-led by md",
-    "ticker": "T",
-    "company": "AT&T",
-    "group": "Технологии и телеком",
-    "tone": "Риск",
-    "is_top": true,
-    "short_line": "AT&T выплатит 59 миллионов долларов по иску об утечке данных",
-    "summary": "Компания согласилась на мировое соглашение на сумму 59 миллионов долларов в рамках судебного разбирательства по делу об утечках клиентских данных.",
-    "source": "Maryland Daily Record",
-    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNakg3SVVEQWhhei1tSzU0TEFWZldvNzR4TkpqNlFZVDVGS051TkVFSmQ1OW9BMWIxZ0dob2dtWDlVSGhDZDV0Z2RCMEpNLS1ObGdsTl9sYk9NaUdNcGhyRjNpQUIxTHFFSHUyTmdPdUhMNXZLMWdUTDdwbWhXcV9hYUk3dHFUVlE?oc=5",
-    "published_ts": 1798575982,
     "edition_date": "30 декабря"
   },
   {
