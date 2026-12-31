@@ -14,7 +14,11 @@ from zoneinfo import ZoneInfo
 
 from ai_orchestrator import summarize_news, summarize_weekly_digest
 from companies import COMPANIES
-from earnings_calendar import fetch_all_earnings, needs_earnings_refresh
+from earnings_calendar import (
+    fetch_all_earnings,
+    fetch_tradingview_market_caps,
+    needs_earnings_refresh,
+)
 from official_sources import fetch_official_news
 
 SEEN_FILE = "seen.json"
@@ -509,6 +513,299 @@ def fetch_all_quotes():
     return quotes
 
 
+RETAIL_BLOG_SOURCES = (
+    "motley fool",
+    "trefis",
+    "kalkine",
+    "simply wall st",
+    "24/7 wall st",
+    "stocktwits",
+    "fourweekmba",
+    "pluang",
+    "zacks",
+    "tipranks",
+)
+
+NOTABLE_BANKS_AND_BROKERS = (
+    "morgan stanley",
+    "goldman sachs",
+    "jpmorgan",
+    "jp morgan",
+    "bank of america",
+    "bofa",
+    "citigroup",
+    "citi ",
+    "ubs",
+    "barclays",
+    "jefferies",
+    "wedbush",
+    "bernstein",
+    "evercore",
+    "oppenheimer",
+    "stifel",
+    "raymond james",
+    "rbc capital",
+    "wells fargo",
+    "td cowen",
+    "cowen",
+    "cantor fitzgerald",
+    "needham",
+    "william blair",
+    "piper sandler",
+    "b. riley",
+    "craig-hallum",
+    "northland",
+    "deutsche bank",
+    "hsbc",
+    "mizuho",
+    "btig",
+    "leerink",
+    "truist",
+    "keybanc",
+    "macquarie",
+    "hsbc",
+    "bnp paribas",
+    "jefferies",
+    "seaport",
+    "roth capital",
+    "canaccord",
+)
+
+NOTABLE_SHORT_SELLERS = (
+    "michael burry",
+    "scion asset",
+    "майкл бьюрри",
+    "бьюрри",
+    "hindenburg research",
+    "hindenburg",
+    "muddy waters",
+    "citron research",
+    "kerrisdale",
+    "grizzly research",
+    "culper research",
+    "fuzzy panda",
+    "spruce point",
+    "short-seller report",
+    "short seller report",
+    "публичный шорт",
+    "открыл шорт",
+    "открыл короткую позицию",
+)
+
+RATING_ACTION_RE = re.compile(
+    r"(downgrad|upgrad|cuts?\s+price\s+target|lowers?\s+price\s+target|"
+    r"raises?\s+price\s+target|trims?\s+price\s+target|slashes?\s+price\s+target|"
+    r"initiates?\s+coverage|price\s+target\s+(cut|lowered|raised|to\s+\$)|"
+    r"понизил[а-я]*\s+рейтинг|повысил[а-я]*\s+рейтинг|пересмотрел[а-я]*\s+рейтинг|"
+    r"снизил[а-я]*\s+целевую\s+цену|повысил[а-я]*\s+целевую\s+цену|целевую\s+цену\s+до)",
+    re.IGNORECASE,
+)
+
+OFFICIAL_DENIAL_RE = re.compile(
+    r"(denies\s+(talks|report|rumors|merger|deal|acquisition|negotiations)|"
+    r"denied\s+(talks|report|rumors|merger|deal)|"
+    r"refutes?\s+(report|rumors|claims)|"
+    r"официально\s+опроверг|опроверг[а-я]*\s+(слухи|сообщения|переговоры|информацию|сделку)|"
+    r"официальное\s+опровержение)",
+    re.IGNORECASE,
+)
+
+
+def clean_source_name(source):
+    """Убираем случайные разделители вроде '| Cord Cutters News'."""
+    cleaned = (source or "").strip(" |-·•—–")
+    return cleaned or "Источник"
+
+
+def classify_market_cap(mcap_usd):
+    """Общепринятая биржевая шкала масштаба компании (в USD)."""
+    if not isinstance(mcap_usd, (int, float)) or mcap_usd <= 0:
+        return ""
+    if mcap_usd >= 10_000_000_000:
+        return "large"
+    if mcap_usd >= 2_000_000_000:
+        return "mid"
+    if mcap_usd >= 300_000_000:
+        return "small"
+    return "micro"
+
+
+def classify_price_risk(currency, price):
+    """Зона риска требований бирж США (NYSE/Nasdaq ≥ $1.00): below_1 (< $1) или near_1 ($1.00–$1.25)."""
+    if currency != "$" or price is None:
+        return ""
+    try:
+        val = float(price)
+    except (TypeError, ValueError):
+        return ""
+    if val <= 0:
+        return ""
+    if val < 1.0:
+        return "below_1"
+    if val <= 1.25:
+        return "near_1"
+    return ""
+
+
+def should_promote_to_important(
+    title="",
+    snippet="",
+    short_line="",
+    summary="",
+    source="",
+    link="",
+    is_official=False,
+):
+    """
+    Программная страховка от перекоса «Важное vs Фон»:
+    официальные документы, опровержения переговоров/сделок, пересмотры рейтингов/целевых цен
+    инвестбанками и публичные шорты известных фондов НИКОГДА не должны оставаться в «Фоне».
+    Возвращает (promote: bool, suggested_tone: str | None).
+    """
+    if is_official:
+        return True, None
+
+    src_low = clean_source_name(source).lower()
+    if is_low_signal_url(link) or any(blog in src_low for blog in RETAIL_BLOG_SOURCES):
+        return False, None
+
+    blob = " ".join(
+        str(part or "") for part in (title, snippet, short_line, summary)
+    ).lower()
+    if not blob.strip():
+        return False, None
+
+    # 1) Публичный шорт / отчёт известного фонда или шорт-селлера
+    if any(marker in blob for marker in NOTABLE_SHORT_SELLERS):
+        return True, "Риск"
+
+    # 2) Официальное опровержение переговоров / сделки / слухов
+    if OFFICIAL_DENIAL_RE.search(blob):
+        return True, None
+
+    # 3) Пересмотр рейтинга или целевой цены инвестбанком / брокерским домом
+    if RATING_ACTION_RE.search(blob):
+        has_bank = any(bank in blob for bank in NOTABLE_BANKS_AND_BROKERS)
+        has_rating_ctx = any(
+            kw in blob
+            for kw in (
+                "price target",
+                "rating",
+                "downgrade",
+                "upgrade",
+                "целевую цену",
+                "рейтинг",
+                "рекомендацию",
+                "securities",
+                "capital markets",
+            )
+        )
+        if has_bank or has_rating_ctx:
+            is_negative = any(
+                neg in blob
+                for neg in (
+                    "downgrad",
+                    "cuts price target",
+                    "cut price target",
+                    "lowers price target",
+                    "lowered price target",
+                    "trims price target",
+                    "slashes price target",
+                    "понизил рейтинг",
+                    "снизил целевую цену",
+                    "снизила целевую цену",
+                )
+            )
+            return True, ("Риск" if is_negative else None)
+
+    return False, None
+
+
+def _short_sig(card):
+    raw = (card.get("short_line") or "").lower().strip()
+    cleaned = re.sub(r"[^a-zа-яё0-9]+", " ", raw).strip()
+    if len(cleaned) < 18:
+        return None
+    return f"{card.get('ticker', '')}:{cleaned}"
+
+
+def merge_cards_clean(fresh, old, limit):
+    """Сливаем карточки без дублей (по ключу, точному short_line за 48ч и чистим source)."""
+    seen_keys = set()
+    by_sig = {}
+    by_source_ts = set()
+    merged = []
+    for raw_card in fresh + old:
+        if not isinstance(raw_card, dict):
+            continue
+        card = dict(raw_card)
+        card["source"] = clean_source_name(card.get("source"))
+        key = card.get("news_key") or card.get("link") or card.get("summary")
+        if key in seen_keys:
+            continue
+        pub_ts = int(card.get("published_ts") or 0)
+        src_ts_key = (
+            (card.get("ticker", ""), card["source"].lower(), pub_ts)
+            if pub_ts > 0 and card.get("is_noise")
+            else None
+        )
+        if src_ts_key and src_ts_key in by_source_ts:
+            continue
+        sig = _short_sig(card)
+        if sig and sig in by_sig:
+            prev_idx = by_sig[sig]
+            prev_card = merged[prev_idx]
+            time_gap = abs(pub_ts - int(prev_card.get("published_ts") or 0))
+            if time_gap <= 48 * 3600:
+                # Если новая карточка — официальный первоисточник, заменяем ею обычную СМИ-заметку
+                if card.get("is_official") and not prev_card.get("is_official"):
+                    merged[prev_idx] = card
+                    seen_keys.add(key)
+                continue
+        seen_keys.add(key)
+        if src_ts_key:
+            by_source_ts.add(src_ts_key)
+        if sig:
+            by_sig[sig] = len(merged)
+        merged.append(card)
+    merged.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
+    return merged[:limit]
+
+
+def sanitize_feed_cards(important_cards, noise_cards, imp_limit=35, noise_limit=18):
+    """
+    Проводим аудит существующих карточек:
+    1) чистим имена источников ('| Cord Cutters News' -> 'Cord Cutters News'),
+    2) переводим ошибочно попавшие в «Фон» важные драйверы обратно в «Важное»,
+    3) убираем точные дубли в пределах 48 часов.
+    """
+    promoted = []
+    kept_noise = []
+    for raw_card in noise_cards or []:
+        if not isinstance(raw_card, dict):
+            continue
+        card = dict(raw_card)
+        card["source"] = clean_source_name(card.get("source"))
+        promote, suggested_tone = should_promote_to_important(
+            short_line=card.get("short_line", ""),
+            summary=card.get("summary", ""),
+            source=card.get("source", ""),
+            link=card.get("link", ""),
+            is_official=bool(card.get("is_official")),
+        )
+        if promote:
+            card["is_noise"] = False
+            if suggested_tone and (card.get("tone") or "Нейтрально") == "Нейтрально":
+                card["tone"] = suggested_tone
+            promoted.append(card)
+        else:
+            kept_noise.append(card)
+
+    clean_important = merge_cards_clean(promoted, list(important_cards or []), imp_limit)
+    clean_noise = merge_cards_clean([], kept_noise, noise_limit)
+    return clean_important, clean_noise
+
+
 def save_webapp_data(
     date_str,
     time_str,
@@ -540,7 +837,7 @@ def save_webapp_data(
             "highlights": (ai_data.get("highlights", []) if ai_data and not is_noise else []),
             "short_line": (ai_data.get("short_line") if ai_data else item["title"]),
             "summary": (ai_data.get("summary") if ai_data else item["title"]),
-            "source": item.get("source") or "Источник",
+            "source": clean_source_name(item.get("source")),
             "link": item["link"],
             "published_ts": int(item.get("timestamp") or now_ts),
             "edition_date": date_str,
@@ -575,41 +872,9 @@ def save_webapp_data(
         except Exception:
             prev_data = {}
 
-    def _short_sig(card):
-        raw = (card.get("short_line") or "").lower().strip()
-        cleaned = re.sub(r"[^a-zа-яё0-9]+", " ", raw).strip()
-        if len(cleaned) < 18:
-            return None
-        return f"{card.get('ticker', '')}:{cleaned}"
-
-    def merge_cards(fresh, old, limit):
-        seen_keys = set()
-        by_sig = {}
-        merged = []
-        for card in fresh + old:
-            key = card.get("news_key") or card.get("link") or card.get("summary")
-            if key in seen_keys:
-                continue
-            sig = _short_sig(card)
-            if sig and sig in by_sig:
-                prev_idx = by_sig[sig]
-                prev_card = merged[prev_idx]
-                time_gap = abs(int(card.get("published_ts") or 0) - int(prev_card.get("published_ts") or 0))
-                if time_gap <= 48 * 3600:
-                    # Если новая карточка — официальный первоисточник, заменяем ею обычную СМИ-заметку
-                    if card.get("is_official") and not prev_card.get("is_official"):
-                        merged[prev_idx] = card
-                        seen_keys.add(key)
-                    continue
-            seen_keys.add(key)
-            if sig:
-                by_sig[sig] = len(merged)
-            merged.append(card)
-        merged.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
-        return merged[:limit]
-
-    important_cards = merge_cards(new_important, prev_important, 35)
-    noise_cards = merge_cards(new_noise, prev_noise, 18)
+    important_cards = merge_cards_clean(new_important, prev_important, 35)
+    noise_cards = merge_cards_clean(new_noise, prev_noise, 18)
+    important_cards, noise_cards = sanitize_feed_cards(important_cards, noise_cards)
 
     if merge_history and important_cards:
         update_weekly_archive(important_cards)
@@ -635,12 +900,18 @@ def save_webapp_data(
 
     earnings_map, earnings_updated_date = resolve_earnings(prev_data)
     market_context = fetch_market_context(prev_context=prev_data.get("market_context"))
+    market_caps = {}
+    try:
+        market_caps = fetch_tradingview_market_caps(COMPANIES)
+    except Exception as err:
+        print(f"  Капитализация TradingView временно недоступна ({err})")
     portfolio = build_portfolio_snapshot(
         quotes,
         news_count_by_ticker,
         noise_count_by_ticker,
         prev_portfolio=prev_portfolio,
         earnings_by_ticker=earnings_map,
+        market_caps=market_caps,
     )
 
     payload = {
@@ -804,10 +1075,12 @@ def build_portfolio_snapshot(
     noise_counts,
     prev_portfolio=None,
     earnings_by_ticker=None,
+    market_caps=None,
 ):
     """Собираем массив из 14 компаний; если биржа временно не ответила — сохраняем прошлую котировку."""
     prev_by_ticker = {item.get("ticker"): item for item in (prev_portfolio or [])}
     earnings_map = earnings_by_ticker if earnings_by_ticker is not None else {}
+    caps_map = market_caps if market_caps is not None else {}
     portfolio = []
     for company in COMPANIES:
         ticker = company["ticker"]
@@ -816,6 +1089,11 @@ def build_portfolio_snapshot(
         use_prev = q.get("price") is None and prev.get("price") is not None
         src = prev if use_prev else q
         earnings = earnings_map[ticker] if ticker in earnings_map else prev.get("earnings")
+        mcap_usd = caps_map.get(ticker)
+        if mcap_usd is None:
+            mcap_usd = prev.get("market_cap_usd")
+        price_val = src.get("price")
+        currency = company.get("currency", "$")
         portfolio.append(
             {
                 "ticker": ticker,
@@ -823,12 +1101,12 @@ def build_portfolio_snapshot(
                 "group": company["group"],
                 "sector_note": company.get("sector_note", ""),
                 "profile": company.get("profile", ""),
-                "currency": company.get("currency", "$"),
+                "currency": currency,
                 "exchange": src.get("exchange", ""),
                 "market_ts": src.get("market_ts"),
                 "trading_start": src.get("trading_start"),
                 "trading_end": src.get("trading_end"),
-                "price": src.get("price"),
+                "price": price_val,
                 "change_pct": src.get("change_pct"),
                 "low_52w": src.get("low_52w"),
                 "high_52w": src.get("high_52w"),
@@ -838,6 +1116,9 @@ def build_portfolio_snapshot(
                 "volume_partial": bool(src.get("volume_partial")),
                 "volume_signal": src.get("volume_signal", ""),
                 "turnover": src.get("turnover"),
+                "market_cap_usd": mcap_usd,
+                "cap_tier": classify_market_cap(mcap_usd),
+                "price_risk": classify_price_risk(currency, price_val),
                 "sparkline": src.get("sparkline", []),
                 "history": src.get("history", []),
                 "earnings": earnings,
@@ -1861,11 +2142,36 @@ def refresh_quotes_only(force_earnings=False):
     quotes = fetch_all_quotes()
     earnings_map, earnings_updated_date = resolve_earnings(data, force=force_earnings)
     market_context = fetch_market_context(prev_context=data.get("market_context"))
+    market_caps = {}
+    try:
+        market_caps = fetch_tradingview_market_caps(COMPANIES)
+    except Exception as err:
+        print(f"  Капитализация TradingView временно недоступна ({err})")
+
+    # Попутно проводим аудит текущих карточек (страховка «Важное vs Фон», чистка дублей и source)
+    clean_important, clean_noise = sanitize_feed_cards(
+        data.get("important", []),
+        data.get("noise", []),
+    )
+    data["important"] = clean_important
+    data["noise"] = clean_noise
+
+    date_str, time_str, edition = get_edition_info()
+    now_ts = int(time.time())
+    data["top"] = build_merged_top_cards(
+        [],
+        data.get("top", []),
+        clean_important,
+        date_str,
+        now_ts,
+        limit=3,
+    )
+
     news_counts = {}
     noise_counts = {}
-    for card in data.get("important", []):
+    for card in clean_important:
         news_counts[card["ticker"]] = news_counts.get(card["ticker"], 0) + 1
-    for card in data.get("noise", []):
+    for card in clean_noise:
         noise_counts[card["ticker"]] = noise_counts.get(card["ticker"], 0) + 1
 
     portfolio = build_portfolio_snapshot(
@@ -1874,14 +2180,14 @@ def refresh_quotes_only(force_earnings=False):
         noise_counts,
         prev_portfolio=data.get("portfolio", []),
         earnings_by_ticker=earnings_map,
+        market_caps=market_caps,
     )
 
-    date_str, time_str, edition = get_edition_info()
     data["date"] = date_str
     data["time"] = time_str
     data["edition"] = edition
     data["tz"] = get_tz_label()
-    data["updated_ts"] = int(time.time())
+    data["updated_ts"] = now_ts
     data["earnings_updated_date"] = earnings_updated_date
     data["market_context"] = market_context
     data["portfolio"] = portfolio
@@ -2136,7 +2442,25 @@ def main():
                 picked = candidates_by_id[pick_id]
                 seen[picked["news_id"]] = None
                 sent_count += 1
-                if choice.get("is_noise"):
+                is_noise = bool(choice.get("is_noise"))
+                if is_noise:
+                    item_meta = picked["item"]
+                    promote, suggested_tone = should_promote_to_important(
+                        title=item_meta.get("title", ""),
+                        snippet=item_meta.get("snippet", ""),
+                        short_line=choice.get("short_line", ""),
+                        summary=choice.get("summary", ""),
+                        source=item_meta.get("source", ""),
+                        link=item_meta.get("link", ""),
+                        is_official=bool(item_meta.get("is_official")),
+                    )
+                    if promote:
+                        is_noise = False
+                        choice = dict(choice)
+                        choice["is_noise"] = False
+                        if suggested_tone and (choice.get("tone") or "Нейтрально") == "Нейтрально":
+                            choice["tone"] = suggested_tone
+                if is_noise:
                     noise_entries.append((picked, choice))
                 else:
                     group = picked["company"]["group"]

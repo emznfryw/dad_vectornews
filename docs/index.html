@@ -352,13 +352,178 @@
       align-items: center;
       gap: 5px;
       margin-top: 7px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 10.5px;
       font-weight: 600;
       color: #fbbf24;
       background: rgba(251, 191, 36, 0.11);
       border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    .penny-pill.sub1 {
+      color: var(--risk);
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.34);
+    }
+
+    .penny-pill.near1 {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.11);
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .cap-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+    }
+    .cap-badge.large {
+      color: var(--gold-bright);
+      background: rgba(214, 184, 124, 0.09);
+      border-color: rgba(214, 184, 124, 0.22);
+    }
+    .cap-badge.micro {
+      color: var(--text-3);
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .risk-badge.sub1 {
+      color: var(--risk);
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+    }
+    .risk-badge.near1 {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    .ps-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-3);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .risk-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(248, 113, 113, 0.08), rgba(251, 191, 36, 0.04));
+      border: 1px solid rgba(248, 113, 113, 0.24);
+    }
+    .risk-banner-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fca5a5;
+      letter-spacing: 0.02em;
+    }
+    .risk-banner-sub {
+      font-size: 10.5px;
+      color: var(--text-3);
+      line-height: 1.35;
+      margin-top: -4px;
+    }
+    .risk-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .risk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .risk-chip:active { transform: scale(0.97); }
+    .risk-chip.sub1 {
+      color: var(--risk);
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.36);
+    }
+    .risk-chip.near1 {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .port-filters {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 0 0 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .port-filters::-webkit-scrollbar { display: none; }
+    .pf-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pf-btn.active {
+      color: var(--gold-bright);
+      background: rgba(214, 184, 124, 0.12);
+      border-color: rgba(214, 184, 124, 0.35);
+    }
+    .pf-btn.risk-filter.active {
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .asset-row.is-micro {
+      background: rgba(255, 255, 255, 0.022);
+      border-color: rgba(255, 255, 255, 0.055);
+    }
+    .asset-row.is-micro .monogram {
+      opacity: 0.78;
+    }
+    .asset-row.is-risk-sub1 {
+      border-left: 2.5px solid rgba(248, 113, 113, 0.62);
+    }
+    .asset-row.is-risk-near1 {
+      border-left: 2.5px solid rgba(251, 191, 36, 0.45);
     }
 
     .metric-sub {
@@ -1932,6 +2097,8 @@
       </div>
 
       <div class="portfolio-summary" id="portfolio-summary"></div>
+      <div class="risk-banner" id="portfolio-risk-banner" style="display:none;"></div>
+      <div class="port-filters" id="portfolio-filters"></div>
       <div class="cal-section" id="earnings-calendar-section" style="display:none;">
         <div class="cal-head">
           <h2 class="sector-title" style="margin:0;">Ближайшие отчёты</h2>
@@ -1948,7 +2115,7 @@
       <div class="hero">
         <div class="hero-eyebrow">ВТОРОСТЕПЕННЫЙ СИГНАЛ</div>
         <h1 class="hero-title">Рыночный фон</h1>
-        <p class="hero-sub">Котировочные заметки, мнения и короткие позиции — вынесены отдельно от важных событий</p>
+        <p class="hero-sub">Котировочные заметки, мнения блогов и рутинные обзоры — вынесены отдельно от важных событий</p>
       </div>
 
       <div class="cards" id="noise-cards"></div>
@@ -2293,11 +2460,51 @@
       prevTab: "portfolio",
       group: "Все",
       tone: null,
+      portfolioFilter: "all",
       selectedTicker: null,
       chartRange: "1M",
       marketPeriod: "1D",
       quoteMap: {},
     };
+
+    function formatMarketCapUsd(mcap) {
+      const n = Number(mcap);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      if (n >= 1e12) return `$${(n / 1e12).toFixed(2).replace(/\.00$/, "")}T`;
+      if (n >= 1e10) return `$${Math.round(n / 1e9)}B`;
+      if (n >= 1e9) return `$${(n / 1e9).toFixed(1).replace(/\.0$/, "")}B`;
+      if (n >= 1e7) return `$${Math.round(n / 1e6)}M`;
+      if (n >= 1e6) return `$${(n / 1e6).toFixed(1).replace(/\.0$/, "")}M`;
+      return `$${Math.round(n / 1e3)}K`;
+    }
+
+    function getCapTier(asset) {
+      if (asset.cap_tier) return asset.cap_tier;
+      const n = Number(asset.market_cap_usd);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      if (n >= 1e10) return "large";
+      if (n >= 2e9) return "mid";
+      if (n >= 3e8) return "small";
+      return "micro";
+    }
+
+    function capTierLabel(tier) {
+      if (tier === "large") return "Крупная";
+      if (tier === "mid") return "Средняя";
+      if (tier === "small") return "Малая";
+      if (tier === "micro") return "Микро";
+      return "";
+    }
+
+    function getPriceRisk(asset) {
+      if (asset.price_risk) return asset.price_risk;
+      if (asset.currency !== "$" || asset.price === null || asset.price === undefined) return "";
+      const p = Number(asset.price);
+      if (!Number.isFinite(p) || p <= 0) return "";
+      if (p < 1.0) return "below_1";
+      if (p <= 1.25) return "near_1";
+      return "";
+    }
 
     function syncTelegramBackButton() {
       try {
@@ -2589,10 +2796,23 @@
 
       document.getElementById("asset-name").textContent = asset.name;
       document.getElementById("asset-sector-note").textContent = `${asset.sector_note || asset.group}`;
-      document.getElementById("asset-exch").textContent = `${asset.exchange || asset.ticker} · ${asset.currency}`;
+      const capStr = formatMarketCapUsd(asset.market_cap_usd);
+      const tierStr = capTierLabel(getCapTier(asset));
+      const capSuffix = capStr ? ` · ${tierStr ? `${tierStr} · ` : ""}${capStr}` : "";
+      document.getElementById("asset-exch").textContent = `${asset.exchange || asset.ticker} · ${asset.currency}${capSuffix}`;
       const pennyEl = document.getElementById("asset-penny-pill");
-      const isPennyUs = asset.currency === "$" && asset.price !== null && Number(asset.price) > 0 && Number(asset.price) < 1.0;
-      pennyEl.style.display = isPennyUs ? "inline-flex" : "none";
+      const pRisk = getPriceRisk(asset);
+      if (pRisk === "below_1") {
+        pennyEl.className = "penny-pill sub1";
+        pennyEl.textContent = "⚠ Цена ниже $1 · риск обратного сплита и требований биржи США";
+        pennyEl.style.display = "inline-flex";
+      } else if (pRisk === "near_1") {
+        pennyEl.className = "penny-pill near1";
+        pennyEl.textContent = "△ Цена у грани $1 · зона внимания (требование биржи США ≥ $1)";
+        pennyEl.style.display = "inline-flex";
+      } else {
+        pennyEl.style.display = "none";
+      }
 
       // Статус биржи (открыта / закрыта) и бейдж дневного движения 1Д
       const nowLiveSec = Math.floor(Date.now() / 1000);
@@ -3119,24 +3339,95 @@
 
     function renderPortfolio() {
       const portfolio = state.data.portfolio || [];
-      const upCount = portfolio.filter((a) => (a.change_pct || 0) > 0.05).length;
-      const downCount = portfolio.filter((a) => (a.change_pct || 0) < -0.05).length;
+      const isLarge = (a) => getCapTier(a) === "large";
+      const upList = portfolio.filter((a) => (a.change_pct || 0) > 0.05);
+      const downList = portfolio.filter((a) => (a.change_pct || 0) < -0.05);
+      const upLarge = upList.filter(isLarge).length;
+      const downLarge = downList.filter(isLarge).length;
       const withNews = portfolio.filter((a) => (a.news_count || 0) + (a.noise_count || 0) > 0).length;
+      const largeTotal = portfolio.filter(isLarge).length;
+      const smallMicroTotal = portfolio.filter((a) => {
+        const t = getCapTier(a);
+        return t === "small" || t === "micro" || t === "mid";
+      }).length;
+      const riskAssets = portfolio.filter((a) => {
+        const r = getPriceRisk(a);
+        return r === "below_1" || r === "near_1";
+      });
 
       document.getElementById("portfolio-summary").innerHTML = `
         <div class="ps-box">
           <div class="ps-label">В плюсе</div>
-          <div class="ps-val" style="color:var(--pos);">${upCount}</div>
+          <div class="ps-val" style="color:var(--pos);">${upList.length}</div>
+          <div class="ps-sub">крупн. ${upLarge} · проч. ${upList.length - upLarge}</div>
         </div>
         <div class="ps-box">
           <div class="ps-label">В минусе</div>
-          <div class="ps-val" style="color:var(--risk);">${downCount}</div>
+          <div class="ps-val" style="color:var(--risk);">${downList.length}</div>
+          <div class="ps-sub">крупн. ${downLarge} · проч. ${downList.length - downLarge}</div>
         </div>
         <div class="ps-box">
           <div class="ps-label">С новостями</div>
           <div class="ps-val" style="color:var(--gold-bright);">${withNews}</div>
+          <div class="ps-sub">из ${portfolio.length} бумаг</div>
         </div>
       `;
+
+      // Компактная плашка зоны риска $1 для бумаг США (NYSE / Nasdaq)
+      const riskBanner = document.getElementById("portfolio-risk-banner");
+      if (riskAssets.length) {
+        const sortedRisk = [...riskAssets].sort((a, b) => Number(a.price || 99) - Number(b.price || 99));
+        riskBanner.style.display = "flex";
+        riskBanner.innerHTML = `
+          <div class="risk-banner-title">⚠ Зона риска листинга США ($1)</div>
+          <div class="risk-banner-sub">Биржи США требуют цену ≥ $1 — бумаги ниже границы несут риск обратного сплита</div>
+          <div class="risk-chips">
+            ${sortedRisk
+              .map((a) => {
+                const r = getPriceRisk(a);
+                const cls = r === "below_1" ? "sub1" : "near1";
+                const tag = r === "below_1" ? "< $1" : "у грани";
+                return `<button class="risk-chip ${cls}" data-risk-ticker="${escapeHtml(a.ticker)}" type="button">${escapeHtml(a.ticker)} · ${escapeHtml(formatPrice(a.price, a.currency))} (${tag})</button>`;
+              })
+              .join("")}
+          </div>
+        `;
+        riskBanner.querySelectorAll(".risk-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            haptic("light");
+            openAssetDetail(btn.getAttribute("data-risk-ticker"));
+          });
+        });
+      } else {
+        riskBanner.style.display = "none";
+      }
+
+      // Фильтры масштаба портфеля (чтобы легко отделять гигантов от малых/микрокапов и зоны $1)
+      const filtersEl = document.getElementById("portfolio-filters");
+      const filterDefs = [
+        { id: "all", label: `Все (${portfolio.length})`, cls: "" },
+        { id: "large", label: `Крупные ≥$10B (${largeTotal})`, cls: "" },
+        { id: "growth", label: `Средн. и микро (${smallMicroTotal})`, cls: "" },
+      ];
+      if (riskAssets.length) {
+        filterDefs.push({ id: "risk", label: `⚠ Зона $1 (${riskAssets.length})`, cls: "risk-filter" });
+      }
+      if (!filterDefs.some((f) => f.id === state.portfolioFilter)) {
+        state.portfolioFilter = "all";
+      }
+      filtersEl.innerHTML = filterDefs
+        .map(
+          (f) =>
+            `<button class="pf-btn ${f.cls}${state.portfolioFilter === f.id ? " active" : ""}" data-pf="${f.id}" type="button">${escapeHtml(f.label)}</button>`
+        )
+        .join("");
+      filtersEl.querySelectorAll(".pf-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic();
+          state.portfolioFilter = btn.getAttribute("data-pf");
+          renderPortfolio();
+        });
+      });
 
       // Горизонтальная лента «Ближайшие отчёты» по всем 14 компаниям (отсортировано по дате)
       const calSection = document.getElementById("earnings-calendar-section");
@@ -3177,9 +3468,19 @@
         calSection.style.display = "none";
       }
 
+      const visiblePortfolio = portfolio.filter((a) => {
+        if (state.portfolioFilter === "large") return getCapTier(a) === "large";
+        if (state.portfolioFilter === "growth") return getCapTier(a) !== "large";
+        if (state.portfolioFilter === "risk") {
+          const r = getPriceRisk(a);
+          return r === "below_1" || r === "near_1";
+        }
+        return true;
+      });
+
       const groups = [];
       const byGroup = {};
-      portfolio.forEach((asset) => {
+      visiblePortfolio.forEach((asset) => {
         if (!byGroup[asset.group]) {
           byGroup[asset.group] = [];
           groups.push(asset.group);
@@ -3210,14 +3511,33 @@
                   volBadgeHtml = `<span class="vol-badge thin">тонкий об. ${vr.toFixed(1)}×</span>`;
                 }
               }
+              const capTier = getCapTier(asset);
+              const capTxt = formatMarketCapUsd(asset.market_cap_usd);
+              const capBadgeHtml = capTxt
+                ? `<span class="cap-badge ${capTier}">${escapeHtml(capTier === "micro" ? `Микро · ${capTxt}` : (capTier === "large" ? capTxt : `${capTierLabel(capTier)} · ${capTxt}`)) }</span>`
+                : "";
+              const pRisk = getPriceRisk(asset);
+              let riskBadgeHtml = "";
+              if (pRisk === "below_1") {
+                riskBadgeHtml = `<span class="risk-badge sub1">⚠ &lt; $1 · риск сплита</span>`;
+              } else if (pRisk === "near_1") {
+                riskBadgeHtml = `<span class="risk-badge near1">△ у грани $1</span>`;
+              }
+              const rowCls = [
+                "asset-row",
+                capTier === "micro" ? "is-micro" : "",
+                pRisk === "below_1" ? "is-risk-sub1" : (pRisk === "near_1" ? "is-risk-near1" : ""),
+              ]
+                .filter(Boolean)
+                .join(" ");
               return `
-                <div class="asset-row" data-open-ticker="${escapeHtml(asset.ticker)}">
+                <div class="${rowCls}" data-open-ticker="${escapeHtml(asset.ticker)}">
                   <div class="asset-info">
                     <div class="monogram ${sectorClass(asset.group)}">${escapeHtml(mono)}</div>
                     <div class="asset-text">
                       <div class="asset-name">${escapeHtml(asset.name)}</div>
                       <div class="asset-sub">${escapeHtml(asset.sector_note || asset.ticker)}</div>
-                      <div class="asset-badges-row">${newsStatus}${volBadgeHtml}</div>
+                      <div class="asset-badges-row">${capBadgeHtml}${riskBadgeHtml}${newsStatus}${volBadgeHtml}</div>
                     </div>
                   </div>
                   <div class="spark-wrap">${buildSparklineSvg(asset.sparkline)}</div>

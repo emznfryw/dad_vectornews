@@ -1,9 +1,9 @@
 {
   "date": "31 декабря",
-  "time": "16:27",
+  "time": "16:59",
   "tz": "CET",
   "edition": "Перед открытием США",
-  "updated_ts": 1798731818,
+  "updated_ts": 1798732769,
   "earnings_updated_date": "2026-12-31",
   "fresh_count": 9,
   "fresh_noise_count": 2,
@@ -95,7 +95,7 @@
       "highlights": [],
       "short_line": "Одобрение FCC на вывод из эксплуатации медных линий связи",
       "summary": "AT&T получила одобрение Федеральной комиссии по связи США на поэтапный отказ от старых медных телефонных линий в 20 штатах.",
-      "source": "| Cord Cutters News",
+      "source": "Cord Cutters News",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNblp3SGFxOXl3aVRxYWdXcjZETjVjbVczY0ZiYVVuNDdzMjVYbEZaRG5TZ2ZoX1FkdHhpbHBJMi1hNDNVX1dtWlRWZC1ELXRjQmVaMDVIeFUtQ29LMUUzUlVSOE0wRU83bFl3bW5WdWxOTmhRQWFQb2tfWGdHWmVUM2FSSVBrNXhkMUNtRXRnTTUxdW1nU0Z5QWpKbWEtMGZRZTdnc0s5WdIBrwFBVV95cUxOcVR5SVlKUjF4UW02MG9Lal9oeDZIZE54TkJCR29ZM3hlNkRNWFpVSV9fUEJ1SThOaVZPcWJJT014ZHluLVpfamZ2UnNoNDJrN0gwTkJDOG90Zkhxc0FjVS1HX2phZGRYTkFRMGExZVdlWWJZZ1hZOVMtQnBTTTdjUlp4a0Joc1ZmQ2RSZkVJNGVoVDI1YXdUbmJubG9PdVI2SndSUzVvMW90YnJzbTR3?oc=5",
       "published_ts": 1798723976,
       "edition_date": "31 декабря"
@@ -178,26 +178,6 @@
       "source": "Yahoo Finance",
       "link": "https://finance.yahoo.com/technology/ai/articles/elon-musk-pushes-back-report-104505755.html",
       "published_ts": 1798713905,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798717042_3",
-      "news_key": "CATL:catl-backed autoflight's 2-ton hybrid evtol sets world record with 905.6 km single flight",
-      "company": "CATL",
-      "ticker": "CATL",
-      "currency": "€",
-      "group": "Аккумуляторы (€)",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Гибридный eVTOL при поддержке CATL установил рекорд дальности",
-      "summary": "Поддерживаемый CATL двухтонный гибридный аппарат вертикального взлета и посадки AutoFlight установил мировой рекорд, совершив единичный полет на расстояние 905,6 км.",
-      "source": "CnEVPost",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUGtic2xIeVN5TkJVY2tTUkxYc3hTak1QejAtdmViTW9fVGNHOTlKSGtmN3hJOWgwLWI1ZEhNeXI0RzRnMW5Gdk1VdFIwdVpha2d0X2NxNXEyWWFWV1hORGpabXBMNG9JaVhqY3cwR2k3U1RSaTZXWnpia05SMWlCZVpRSmMweUhrOThVMzBDUVlacHFXXzd5Z0NucGxnZw?oc=5",
-      "published_ts": 1798712472,
       "edition_date": "31 декабря"
     },
     {
@@ -445,6 +425,26 @@
       "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPd0lpTkRjY2UtSFkwRDRUYnJDNDlTOGtyOGY3NU9Lc3I5Q0VpSHhMeF90eDBzOUlJbm51NmltM2c1R1VHOWhFWW5TZjdOc2VDb3NOUXByRFg3aUctTjE0SHkxelFhaGZSdFNVMV9CUkduSUNaM00yR3dvRF9zMXBwT0xxdllpZjluVDhfamQ3dkhNTkNnQndidE1GalRJWmxMaUY5V3Byd2dtbV95M1B2Qk8tQzUwTS1JcFFibXRfcEw2SDd0Y2hMMkdRWFp6M2dTUUdTZ0NTeVJIaWpxbHQ1TkRFTVNXMy13VXlkZjZUeEJ2b1VaMjg0cTBn?oc=5",
       "published_ts": 1798655343,
       "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798708342_1001",
+      "news_key": "UMAC:northland securities maintains unusual machines(umac.us) with buy rating, cuts target price to $24",
+      "company": "Unusual Machines",
+      "ticker": "UMAC",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Аналитики Northland Securities подтвердили рейтинг акций UMAC",
+      "summary": "Инвестиционная компания Northland Securities сохранила рекомендацию покупать акции Unusual Machines и снизила целевую цену до 24 долларов.",
+      "source": "Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa1dabVJ3V2VSOFJuaTBYb09IR242MnVGX1RkUzhWdk9zaU9MZUx0VzR5SXM5R09RWlpzaVBBUmZ2OGVLZVBkZy0zTEFLTGZYTGZxRldsYmU4UUo1ODJqZ05jVHZnakJ0LXMyOXpUOWNGNlh4bXlOMWFseEFtaHdaVlR4RGFYMS1yekpZWUI5OU1IQmphNFFDQkMteGU3dk9lZzNiZEloMnVOUlhXN2RGdVhkeV8waDlELWRV?oc=5",
+      "published_ts": 1798654620,
+      "edition_date": "31 декабря"
     },
     {
       "id": "n1798661597_4",
@@ -796,26 +796,6 @@
       "edition_date": "30 декабря"
     },
     {
-      "id": "n1798708342_1001",
-      "news_key": "UMAC:northland securities maintains unusual machines(umac.us) with buy rating, cuts target price to $24",
-      "company": "Unusual Machines",
-      "ticker": "UMAC",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Аналитики Northland Securities подтвердили рейтинг акций UMAC",
-      "summary": "Инвестиционная компания Northland Securities сохранила рекомендацию покупать акции Unusual Machines и снизила целевую цену до 24 долларов.",
-      "source": "Moomoo",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa1dabVJ3V2VSOFJuaTBYb09IR242MnVGX1RkUzhWdk9zaU9MZUx0VzR5SXM5R09RWlpzaVBBUmZ2OGVLZVBkZy0zTEFLTGZYTGZxRldsYmU4UUo1ODJqZ05jVHZnakJ0LXMyOXpUOWNGNlh4bXlOMWFseEFtaHdaVlR4RGFYMS1yekpZWUI5OU1IQmphNFFDQkMteGU3dk9lZzNiZEloMnVOUlhXN2RGdVhkeV8waDlELWRV?oc=5",
-      "published_ts": 1798654620,
-      "edition_date": "31 декабря"
-    },
-    {
       "id": "n1798661597_1000",
       "news_key": "SPCE:where do bears find their case against virgin galactic (nyse:spce) ahead of 2027 flights?",
       "company": "Virgin Galactic",
@@ -852,26 +832,6 @@
       "summary": "Акции Virgin Galactic попали в поле зрения продавцов коротких позиций наряду с другими дешевыми бумагами.",
       "source": "Kalkine",
       "link": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOR2t0OEFWcFZwc0NENVBtLUlUd25SYjQzX0lWd1dGZ00xTXdkYTRxY2FPTUJEUDlKOVhNUkFwdlB5X0xZVVYtOFk4d2g4REFqaGFVYzhfMnE0TExTWXpZMVVCR3dxbzNuNWMwQjA1STJ4WmdTdUUzbzRDOEZoTjVLVUtjUml4dnVmbmsyajZYbGpqMERGNWVRYXNvN2xGMjIzZjZmdTA4cVZLSjFXeHBlQzF3VXRVYmZtRVdOdVJiNU05NWdYaEQ4UVBtUVpxdXJ2b2JWZU9wZTZNbS1Xcm1pUG9La2VGNjVLMDhzMVZWdzBma3I2djJ2Q0tDeVJzOEpwMG91dTRJUURONjJCNEpEcDctaWc3ZFd1NDUwUVhnSUdTY1RTaEZtbjQ3bkR0YUJmaFFhd0MxR25HZw?oc=5",
-      "published_ts": 1798647180,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798708342_1000",
-      "news_key": "SPCE:which risks keep short sellers circling virgin galactic (nyse:spce) at usd 1.09?",
-      "company": "Virgin Galactic",
-      "ticker": "SPCE",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Обзор рисков шорт-позиций по акциям Virgin Galactic",
-      "summary": "Аналитический обзор рассматривает текущие факторы риска для коротких продавцов по акциям Virgin Galactic.",
-      "source": "Kalkine",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVTl6Sm5rbEVVcUNsc2hFeHpnTE9kVkpuMkVIVWE0dU5oVWhZbm5vNV9VaDBPZERWMG9uQXc4NzVYeml3RWdYZTdIWjR1U2dWSlBETzZPdDc3XzFhRVA0Qmp0ZWxUVlB3dWJMdTYyQWV4c0FVQ1dLdVlaOVlfaVhuZG85ajJVMktIZlFCdnZYTjJoU2YwSzY2anUyajVoMEJZZTRRTHcwWmhrc2ZnVlBSazVxUjlHUQ?oc=5",
       "published_ts": 1798647180,
       "edition_date": "31 декабря"
     },
@@ -1060,26 +1020,29 @@
       "profile": "Американский разработчик электрических аппаратов вертикального взлёта и посадки (аэротакси Midnight). Ключевые ориентиры: сертификация FAA, запуск серийного производства, оборонные и авиационные контракты, а также запас наличных.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731770,
+      "market_ts": 1798732676,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 2.64,
-      "change_pct": -3.3,
+      "price": 2.63,
+      "change_pct": -3.66,
       "low_52w": 2.57,
       "high_52w": 9.29,
-      "volume": 6338474,
+      "volume": 8065576,
       "avg_volume_20d": 22729355,
-      "volume_ratio": 0.28,
+      "volume_ratio": 0.35,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 16733571.36,
+      "turnover": 21212464.88,
+      "market_cap_usd": 2560368609,
+      "cap_tier": "mid",
+      "price_risk": "",
       "sparkline": [
         2.93,
         2.99,
         2.84,
         2.86,
         2.73,
-        2.64
+        2.63
       ],
       "history": [
         [
@@ -1340,7 +1303,7 @@
         ],
         [
           1798727400,
-          2.64
+          2.63
         ]
       ],
       "earnings": {
@@ -1361,26 +1324,29 @@
       "profile": "Один из двух крупнейших производителей гражданских самолётов в мире и крупный оборонно-космический подрядчик США. Для динамики бизнеса важны темпы поставок лайнеров 737/787, проверки регулятора FAA и новые заказы авиакомпаний.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731774,
+      "market_ts": 1798732677,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 159.29,
-      "change_pct": -0.81,
+      "price": 158.92,
+      "change_pct": -1.04,
       "low_52w": 147.97,
       "high_52w": 254.35,
-      "volume": 1262544,
+      "volume": 1417831,
       "avg_volume_20d": 7761060,
-      "volume_ratio": 0.16,
+      "volume_ratio": 0.18,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 201110633.76,
+      "turnover": 225321702.52,
+      "market_cap_usd": 127259534757,
+      "cap_tier": "large",
+      "price_risk": "",
       "sparkline": [
         161.19,
         162.22,
         161.74,
         160.87,
         160.59,
-        159.29
+        158.92
       ],
       "history": [
         [
@@ -1641,7 +1607,7 @@
         ],
         [
           1798727400,
-          159.29
+          158.92
         ]
       ],
       "earnings": {
@@ -1662,26 +1628,29 @@
       "profile": "Дочерняя компания авиапроизводителя Embraer, создающая электрические аэротакси eVTOL и софт для управления воздушным движением. В фокусе: лётные испытания прототипа, сертификация и перевод предзаказов в твёрдые контракты.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731771,
+      "market_ts": 1798732623,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 1.21,
-      "change_pct": -0.82,
+      "price": 1.199,
+      "change_pct": -1.72,
       "low_52w": 1.04,
       "high_52w": 4.78,
-      "volume": 133101,
+      "volume": 150640,
       "avg_volume_20d": 1372590,
-      "volume_ratio": 0.1,
+      "volume_ratio": 0.11,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 161052.21,
+      "turnover": 180617.36,
+      "market_cap_usd": 425168521,
+      "cap_tier": "small",
+      "price_risk": "near_1",
       "sparkline": [
         1.19,
         1.34,
         1.22,
         1.21,
         1.22,
-        1.21
+        1.199
       ],
       "history": [
         [
@@ -1942,7 +1911,7 @@
         ],
         [
           1798727400,
-          1.21
+          1.199
         ]
       ],
       "earnings": {
@@ -1963,26 +1932,29 @@
       "profile": "Британский разработчик электрического аэротакси VX4, ориентированный на рынок Европы и США. Главные факторы для компании — успешные испытания, привлечение финансирования и сроки сертификации.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731782,
+      "market_ts": 1798732668,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 0.2306,
-      "change_pct": -10.27,
-      "low_52w": 0.2306,
+      "price": 0.2336,
+      "change_pct": -9.11,
+      "low_52w": 0.23,
       "high_52w": 6.85,
-      "volume": 1214822,
+      "volume": 1384740,
       "avg_volume_20d": 1862580,
-      "volume_ratio": 0.65,
+      "volume_ratio": 0.74,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 280137.95,
+      "turnover": 323475.26,
+      "market_cap_usd": 43357577,
+      "cap_tier": "micro",
+      "price_risk": "below_1",
       "sparkline": [
         0.288,
         0.297,
         0.283,
         0.271,
         0.257,
-        0.2306
+        0.2336
       ],
       "history": [
         [
@@ -2243,7 +2215,7 @@
         ],
         [
           1798727400,
-          0.2306
+          0.2336
         ]
       ],
       "earnings": {
@@ -2264,26 +2236,29 @@
       "profile": "Американская компания суборбитальных туристических полётов, строящая новое поколение космопланов класса Delta. Инвесторы следят за графиком первых полётов Delta, расходом денежных средств и дополнительными выпусками акций.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731781,
+      "market_ts": 1798732688,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 1.09,
-      "change_pct": 3.81,
+      "price": 1.075,
+      "change_pct": 2.38,
       "low_52w": 0.927,
       "high_52w": 8.9,
-      "volume": 7252928,
+      "volume": 7622570,
       "avg_volume_20d": 7766595,
-      "volume_ratio": 0.93,
+      "volume_ratio": 0.98,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 7905691.52,
+      "turnover": 8194262.75,
+      "market_cap_usd": 159266084,
+      "cap_tier": "micro",
+      "price_risk": "near_1",
       "sparkline": [
         1.13,
         1.14,
         1.12,
         1.08,
         1.05,
-        1.09
+        1.075
       ],
       "history": [
         [
@@ -2544,7 +2519,7 @@
         ],
         [
           1798727400,
-          1.09
+          1.075
         ]
       ],
       "earnings": {
@@ -2555,7 +2530,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 1,
-      "noise_count": 5
+      "noise_count": 4
     },
     {
       "ticker": "SPCX",
@@ -2565,26 +2540,29 @@
       "profile": "Мировой лидер космических запусков (Falcon 9, сверхтяжёлая ракета Starship) и оператор спутникового интернета Starlink. Ключевые события: испытания многоразовой системы Starship, рост абонентской базы Starlink и государственные контракты.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "market_ts": 1798731791,
+      "market_ts": 1798732693,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 149.738,
-      "change_pct": -0.84,
+      "price": 149.8,
+      "change_pct": -0.79,
       "low_52w": 104.83,
       "high_52w": 225.64,
-      "volume": 15529830,
+      "volume": 17388986,
       "avg_volume_20d": 110912010,
-      "volume_ratio": 0.14,
+      "volume_ratio": 0.16,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 2325405684.54,
+      "turnover": 2604870102.8,
+      "market_cap_usd": 2050740589500,
+      "cap_tier": "large",
+      "price_risk": "",
       "sparkline": [
         154.91,
         155.15,
         154.47,
         154.5,
         151.0,
-        149.738
+        149.8
       ],
       "history": [
         [
@@ -2845,7 +2823,7 @@
         ],
         [
           1798727400,
-          149.738
+          149.8
         ]
       ],
       "earnings": {
@@ -2866,26 +2844,29 @@
       "profile": "Разработчик платформ анализа больших данных и корпоративного ИИ (AIP) для оборонных ведомств и крупного бизнеса. Главные ориентиры: рост коммерческого сегмента в США, крупные государственные контракты и маржинальность.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "market_ts": 1798731793,
+      "market_ts": 1798732698,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 210.583,
-      "change_pct": -1.1,
+      "price": 210.31,
+      "change_pct": -1.23,
       "low_52w": 106.37,
       "high_52w": 216.19,
-      "volume": 4265601,
+      "volume": 4760123,
       "avg_volume_20d": 17766960,
-      "volume_ratio": 0.24,
+      "volume_ratio": 0.27,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 898263055.38,
+      "turnover": 1001101468.13,
+      "market_cap_usd": 513030165445,
+      "cap_tier": "large",
+      "price_risk": "",
       "sparkline": [
         207.83,
         208.16,
         206.82,
         208.53,
         212.92,
-        210.583
+        210.31
       ],
       "history": [
         [
@@ -3146,7 +3127,7 @@
         ],
         [
           1798727400,
-          210.583
+          210.31
         ]
       ],
       "earnings": {
@@ -3167,26 +3148,29 @@
       "profile": "Американский производитель комплектующих для FPV-дронов (моторы, видеошлемы, контроллеры), делающий ставку на замещение китайских деталей в США. В фокусе: оборонные заказы, расширение производства в США и финансовая подушка.",
       "currency": "$",
       "exchange": "NYSE American",
-      "market_ts": 1798731780,
+      "market_ts": 1798732701,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 10.96,
-      "change_pct": -5.03,
+      "price": 10.97,
+      "change_pct": -4.94,
       "low_52w": 7.94,
       "high_52w": 34.926,
-      "volume": 480024,
+      "volume": 572541,
       "avg_volume_20d": 2549930,
-      "volume_ratio": 0.19,
+      "volume_ratio": 0.22,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 5261063.04,
+      "turnover": 6280774.77,
+      "market_cap_usd": 599061074,
+      "cap_tier": "small",
+      "price_risk": "",
       "sparkline": [
         11.63,
         12.21,
         12.32,
         11.85,
         11.54,
-        10.96
+        10.97
       ],
       "history": [
         [
@@ -3447,7 +3431,7 @@
         ],
         [
           1798727400,
-          10.96
+          10.97
         ]
       ],
       "earnings": {
@@ -3457,8 +3441,8 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 0,
-      "noise_count": 2
+      "news_count": 1,
+      "noise_count": 1
     },
     {
       "ticker": "XTND",
@@ -3468,26 +3452,29 @@
       "profile": "Разработчик автономных дронов и операционной системы физического ИИ (XOS) для обороны, безопасности и сложных операций. Важны объём портфеля заказов (backlog), новые контракты с армиями и масштабирование поставок.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731735,
+      "market_ts": 1798732630,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 2.145,
-      "change_pct": -3.38,
+      "price": 2.165,
+      "change_pct": -2.48,
       "low_52w": 0.8,
       "high_52w": 7.15,
-      "volume": 671597,
+      "volume": 715371,
       "avg_volume_20d": 5386185,
-      "volume_ratio": 0.12,
+      "volume_ratio": 0.13,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 1440575.56,
+      "turnover": 1548778.22,
+      "market_cap_usd": 582283826,
+      "cap_tier": "small",
+      "price_risk": "",
       "sparkline": [
         2.6,
         2.89,
         3.03,
         2.6,
         2.22,
-        2.145
+        2.165
       ],
       "history": [
         [
@@ -3748,7 +3735,7 @@
         ],
         [
           1798727400,
-          2.145
+          2.165
         ]
       ],
       "earnings": {
@@ -3769,26 +3756,29 @@
       "profile": "Крупнейший поставщик корпоративных баз данных и быстрорастущей облачной инфраструктуры (OCI) для обучения ИИ-моделей. Главные драйверы: темпы роста облачного сегмента, портфель контрактов и капитальные расходы на дата-центры.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731791,
+      "market_ts": 1798732707,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 110.76,
-      "change_pct": -2.35,
+      "price": 110.865,
+      "change_pct": -2.25,
       "low_52w": 92.27,
       "high_52w": 250.25,
-      "volume": 4088922,
+      "volume": 4803394,
       "avg_volume_20d": 36304110,
-      "volume_ratio": 0.11,
+      "volume_ratio": 0.13,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 452889000.72,
+      "turnover": 532528275.81,
+      "market_cap_usd": 356076075428,
+      "cap_tier": "large",
+      "price_risk": "",
       "sparkline": [
         117.82,
         120.04,
         117.71,
         115.26,
         113.42,
-        110.76
+        110.865
       ],
       "history": [
         [
@@ -4049,7 +4039,7 @@
         ],
         [
           1798727400,
-          110.76
+          110.865
         ]
       ],
       "earnings": {
@@ -4070,26 +4060,29 @@
       "profile": "Один из крупнейших телекоммуникационных операторов США (мобильная связь 5G и оптоволоконный интернет). Ключевые показатели: приток абонентов, свободный денежный поток, дивидендная устойчивость и судебные/регуляторные расходы.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798731794,
+      "market_ts": 1798732710,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 24.055,
-      "change_pct": -0.64,
+      "price": 24.105,
+      "change_pct": -0.43,
       "low_52w": 19.89,
       "high_52w": 29.44,
-      "volume": 2911533,
+      "volume": 3380094,
       "avg_volume_20d": 42535900,
-      "volume_ratio": 0.07,
+      "volume_ratio": 0.08,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 70036926.31,
+      "turnover": 81477165.87,
+      "market_cap_usd": 163090020483,
+      "cap_tier": "large",
+      "price_risk": "",
       "sparkline": [
         24.18,
         24.44,
         24.48,
         24.41,
         24.21,
-        24.055
+        24.105
       ],
       "history": [
         [
@@ -4350,7 +4343,7 @@
         ],
         [
           1798727400,
-          24.055
+          24.105
         ]
       ],
       "earnings": {
@@ -4384,6 +4377,9 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 138831.97,
+      "market_cap_usd": 7148751,
+      "cap_tier": "micro",
+      "price_risk": "",
       "sparkline": [
         2.83,
         2.81,
@@ -4681,6 +4677,9 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 169418.7,
+      "market_cap_usd": 21112239,
+      "cap_tier": "micro",
+      "price_risk": "",
       "sparkline": [
         10.75,
         11.3,
@@ -4978,6 +4977,9 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 66596.95,
+      "market_cap_usd": 151557637251,
+      "cap_tier": "large",
+      "price_risk": "",
       "sparkline": [
         36.99,
         36.195,
@@ -5251,7 +5253,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 5,
       "noise_count": 0
     }
   ],
@@ -5465,10 +5467,10 @@
       "label": "S&P 500",
       "short": "S&P",
       "kind": "index",
-      "price": 7267.28,
-      "change_pct": -0.88,
-      "change_1m_pct": -1.85,
-      "market_ts": 1798731812,
+      "price": 7262.82,
+      "change_pct": -0.94,
+      "change_1m_pct": -1.91,
+      "market_ts": 1798732729,
       "history": [
         [
           1797345000,
@@ -5516,7 +5518,7 @@
         ],
         [
           1798727400,
-          7267.28
+          7262.82
         ]
       ]
     },
@@ -5525,10 +5527,10 @@
       "label": "Nasdaq",
       "short": "Nasdaq",
       "kind": "index",
-      "price": 24462.701,
-      "change_pct": -1.08,
-      "change_1m_pct": -1.36,
-      "market_ts": 1798731810,
+      "price": 24454.014,
+      "change_pct": -1.12,
+      "change_1m_pct": -1.4,
+      "market_ts": 1798732733,
       "history": [
         [
           1797345000,
@@ -5576,7 +5578,7 @@
         ],
         [
           1798727400,
-          24462.701
+          24454.014
         ]
       ]
     },
@@ -5645,10 +5647,10 @@
       "label": "USD/SEK",
       "short": "USD/SEK",
       "kind": "fx",
-      "price": 10.6252,
-      "change_pct": 0.59,
-      "change_1m_pct": 3.2,
-      "market_ts": 1798731816,
+      "price": 10.6367,
+      "change_pct": 0.7,
+      "change_1m_pct": 3.31,
+      "market_ts": 1798732756,
       "history": [
         [
           1797292800,
@@ -5696,7 +5698,7 @@
         ],
         [
           1798675200,
-          10.6252
+          10.6367
         ]
       ]
     },
@@ -5705,10 +5707,10 @@
       "label": "EUR/SEK",
       "short": "EUR/SEK",
       "kind": "fx",
-      "price": 11.2337,
-      "change_pct": 0.09,
-      "change_1m_pct": 0.25,
-      "market_ts": 1798731817,
+      "price": 11.2431,
+      "change_pct": 0.17,
+      "change_1m_pct": 0.34,
+      "market_ts": 1798732763,
       "history": [
         [
           1797292800,
@@ -5756,7 +5758,7 @@
         ],
         [
           1798675200,
-          11.2337
+          11.2431
         ]
       ]
     }

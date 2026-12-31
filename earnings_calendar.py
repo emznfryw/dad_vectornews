@@ -314,3 +314,50 @@ def needs_earnings_refresh(prev_data, companies, today=None):
             except ValueError:
                 return True
     return not has_any
+
+
+def fetch_tradingview_market_caps(companies):
+    """
+    Одним быстрым JSON-запросом забираем публичную рыночную капитализацию (в USD)
+    для всех 14 компаний портфеля (0 запросов к ИИ, без API-ключей).
+    """
+    symbol_to_ticker = {}
+    symbols = []
+    for comp in companies:
+        tv_sym = comp.get("tv_symbol")
+        if tv_sym:
+            symbol_to_ticker[tv_sym] = comp["ticker"]
+            symbols.append(tv_sym)
+
+    if not symbols:
+        return {}
+
+    payload = json.dumps(
+        {
+            "symbols": {"tickers": symbols, "query": {"types": []}},
+            "columns": ["name", "market_cap_basic"],
+        }
+    ).encode("utf-8")
+
+    raw = _http_request(
+        "https://scanner.tradingview.com/global/scan",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        timeout=15,
+    )
+    data = json.loads(raw)
+
+    caps = {}
+    for row in data.get("data") or []:
+        tv_sym = row.get("s")
+        ticker = symbol_to_ticker.get(tv_sym)
+        if not ticker:
+            continue
+        vals = row.get("d") or []
+        if len(vals) < 2:
+            continue
+        mcap = vals[1]
+        if isinstance(mcap, (int, float)) and mcap > 0:
+            caps[ticker] = round(float(mcap))
+    return caps
+
