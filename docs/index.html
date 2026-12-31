@@ -160,6 +160,36 @@
     }
     .market-bar::-webkit-scrollbar { display: none; }
 
+    .mkt-toggle {
+      appearance: none;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(214, 184, 124, 0.12);
+      border: 1px solid rgba(214, 184, 124, 0.34);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mkt-toggle:active { transform: scale(0.95); }
+    .mkt-toggle .dim { opacity: 0.42; font-weight: 500; }
+
+    .mkt-divider {
+      flex-shrink: 0;
+      width: 1px;
+      height: 16px;
+      align-self: center;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 0 2px;
+    }
+
     .mkt-chip {
       flex-shrink: 0;
       display: inline-flex;
@@ -174,12 +204,148 @@
       font-size: 10.5px;
     }
 
+    .mkt-chip.fx {
+      background: rgba(214, 184, 124, 0.065);
+      border-color: rgba(214, 184, 124, 0.22);
+    }
+
     .mkt-name { color: var(--text-3); font-weight: 500; }
+    .mkt-chip.fx .mkt-name { color: var(--gold); }
     .mkt-val { color: var(--text-2); font-weight: 600; }
     .mkt-chg { font-weight: 600; }
     .mkt-chg.up { color: var(--pos); }
     .mkt-chg.down { color: var(--risk); }
     .mkt-chg.flat { color: var(--neu); }
+
+    .asset-context-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .ctx-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      color: var(--text-2);
+    }
+
+    .ctx-pill.fx {
+      background: rgba(214, 184, 124, 0.075);
+      border-color: rgba(214, 184, 124, 0.24);
+    }
+
+    .ctx-lbl { color: var(--text-3); }
+    .ctx-pill.fx .ctx-lbl { color: var(--gold); }
+    .ctx-val { font-weight: 600; }
+    .ctx-val.up { color: var(--pos); }
+    .ctx-val.down { color: var(--risk); }
+    .ctx-val.flat { color: var(--neu); }
+
+    .vol-meter-track {
+      position: relative;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 6px 0 4px;
+      overflow: visible;
+    }
+
+    .vol-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--text-2);
+      transition: width 0.3s ease;
+    }
+    .vol-meter-fill.surge { background: linear-gradient(90deg, var(--gold), #fbbf24); }
+    .vol-meter-fill.high { background: var(--gold); }
+    .vol-meter-fill.low { background: var(--text-3); }
+
+    .vol-meter-tick {
+      position: absolute;
+      left: 33.3%;
+      top: -2px;
+      width: 1.5px;
+      height: 8px;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .asset-badges-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .asset-badges-row .asset-news-badge,
+    .asset-badges-row .asset-news-quiet {
+      margin-top: 0;
+    }
+
+    .vol-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .vol-badge.surge {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+    }
+    .vol-badge.high {
+      color: var(--gold-bright);
+      background: rgba(214, 184, 124, 0.13);
+      border: 1px solid rgba(214, 184, 124, 0.3);
+    }
+    .vol-badge.thin {
+      color: var(--text-3);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-soft);
+    }
+
+    .weekly-bench-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 13px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(7, 8, 11, 0.48);
+      border: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+    }
+
+    .wb-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-right: 6px;
+    }
+    .wb-name { color: var(--text-3); }
+    .wb-val { font-weight: 600; }
+    .wb-val.up { color: var(--pos); }
+    .wb-val.down { color: var(--risk); }
+    .wb-val.flat { color: var(--neu); }
 
     .penny-pill {
       display: inline-flex;
@@ -1830,6 +1996,7 @@
           <button class="range-btn active" data-range="1M" type="button">1М</button>
           <button class="range-btn" data-range="3M" type="button">3М</button>
         </div>
+        <div class="asset-context-row" id="asset-context-row" style="display:none;"></div>
       </div>
 
       <div class="move-alert-card" id="asset-move-alert" style="display:none;">
@@ -1988,6 +2155,20 @@
       return `${Math.round(n)}`;
     }
 
+    function formatCompactTurnover(amount, currency) {
+      if (amount === null || amount === undefined || Number.isNaN(Number(amount)) || Number(amount) <= 0) return "";
+      const txt = formatCompactVolume(amount);
+      if (currency === "$") return `~$${txt}`;
+      if (currency === "€") return `~€${txt}`;
+      if (currency === "kr") return `~${txt} kr`;
+      return `~${txt}`;
+    }
+
+    function getBenchmarkBySymbol(sym) {
+      const items = state.data ? (state.data.market_context || []) : [];
+      return items.find((m) => m.symbol === sym) || null;
+    }
+
     function renderMarketContext() {
       const wrap = document.getElementById("market-bar-wrap");
       const bar = document.getElementById("market-bar");
@@ -1997,21 +2178,43 @@
         return;
       }
       wrap.style.display = "block";
-      bar.innerHTML = items
-        .map((m) => {
-          const pct = formatPct(m.change_pct);
-          const valHtml = m.kind === "fx"
-            ? `<span class="mkt-val">${Number(m.price).toFixed(2)}</span>`
-            : "";
-          return `
-            <span class="mkt-chip">
-              <span class="mkt-name">${escapeHtml(m.label)}</span>
-              ${valHtml}
-              <span class="mkt-chg ${pct.cls}">${escapeHtml(pct.text)}</span>
-            </span>
-          `;
-        })
-        .join("");
+      const is1M = state.marketPeriod === "1M";
+      const toggleHtml = `
+        <button class="mkt-toggle" id="mkt-period-toggle" type="button" title="Переключить 1 день / 1 месяц">
+          <span class="${is1M ? "dim" : ""}">1Д</span><span class="dim">/</span><span class="${is1M ? "" : "dim"}">1М</span>
+        </button>
+      `;
+
+      const idxItems = items.filter((m) => m.kind !== "fx");
+      const fxItems = items.filter((m) => m.kind === "fx");
+      const buildChip = (m) => {
+        const rawPct = is1M && m.change_1m_pct !== null && m.change_1m_pct !== undefined
+          ? m.change_1m_pct
+          : m.change_pct;
+        const pct = formatPct(rawPct);
+        const valHtml = m.kind === "fx"
+          ? `<span class="mkt-val">${Number(m.price).toFixed(2)}</span>`
+          : "";
+        return `
+          <span class="mkt-chip${m.kind === "fx" ? " fx" : ""}">
+            <span class="mkt-name">${escapeHtml(m.label)}</span>
+            ${valHtml}
+            <span class="mkt-chg ${pct.cls}">${escapeHtml(pct.text)}</span>
+          </span>
+        `;
+      };
+
+      const divider = idxItems.length && fxItems.length ? `<span class="mkt-divider"></span>` : "";
+      bar.innerHTML = toggleHtml + idxItems.map(buildChip).join("") + divider + fxItems.map(buildChip).join("");
+
+      const btn = document.getElementById("mkt-period-toggle");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          haptic();
+          state.marketPeriod = state.marketPeriod === "1D" ? "1M" : "1D";
+          renderMarketContext();
+        });
+      }
     }
 
     function pluralRu(n, one, few, many) {
@@ -2092,6 +2295,7 @@
       tone: null,
       selectedTicker: null,
       chartRange: "1M",
+      marketPeriod: "1D",
       quoteMap: {},
     };
 
@@ -2178,7 +2382,57 @@
 
       showDefaultPrice();
 
-      // Обновляем 4 метрики под графиком (Мин, Макс, Объём к средн. 20Д, Новости)
+      // Обновляем контекст сравнения с рынком (Alpha) и точный пересчёт в SEK (мультипликативно)
+      const ctxRow = document.getElementById("asset-context-row");
+      const ctxPills = [];
+      const use1M = state.chartRange === "1M" && pts.length >= 15;
+      const horizonTag = use1M ? "1М" : "1Д";
+      const stockRefPct = use1M ? periodPct : asset.change_pct;
+
+      let idxSym = null;
+      if (asset.currency === "kr") idxSym = "^OMX";
+      else if (asset.currency === "$") idxSym = (asset.ticker === "BA" || asset.ticker === "T") ? "^GSPC" : "^IXIC";
+      const bench = idxSym ? getBenchmarkBySymbol(idxSym) : null;
+      if (bench && stockRefPct !== null && stockRefPct !== undefined) {
+        const bPct = use1M ? bench.change_1m_pct : bench.change_pct;
+        if (bPct !== null && bPct !== undefined) {
+          const alpha = Number(stockRefPct) - Number(bPct);
+          const aObj = formatPct(alpha);
+          ctxPills.push(`
+            <span class="ctx-pill">
+              <span class="ctx-lbl">vs ${escapeHtml(bench.short || bench.label)} (${horizonTag})</span>
+              <span class="ctx-val ${aObj.cls}">${escapeHtml(aObj.text)}</span>
+            </span>
+          `);
+        }
+      }
+
+      if ((asset.currency === "$" || asset.currency === "€") && stockRefPct !== null && stockRefPct !== undefined) {
+        const fxSym = asset.currency === "$" ? "SEK=X" : "EURSEK=X";
+        const fx = getBenchmarkBySymbol(fxSym);
+        if (fx) {
+          const fxPct = use1M ? fx.change_1m_pct : fx.change_pct;
+          if (fxPct !== null && fxPct !== undefined) {
+            const sekPct = ((1 + Number(stockRefPct) / 100) * (1 + Number(fxPct) / 100) - 1) * 100;
+            const sObj = formatPct(sekPct);
+            ctxPills.push(`
+              <span class="ctx-pill fx">
+                <span class="ctx-lbl">В SEK (${horizonTag})</span>
+                <span class="ctx-val ${sObj.cls}">${escapeHtml(sObj.text)}</span>
+              </span>
+            `);
+          }
+        }
+      }
+
+      if (ctxPills.length) {
+        ctxRow.style.display = "flex";
+        ctxRow.innerHTML = ctxPills.join("");
+      } else {
+        ctxRow.style.display = "none";
+      }
+
+      // Обновляем 4 метрики под графиком (Мин, Макс, Объём к средн. 20Д со шкалой и оборотом, Новости)
       const prices = pts.map((p) => p[1]);
       const pMin = prices.length ? Math.min(...prices) : null;
       const pMax = prices.length ? Math.max(...prices) : null;
@@ -2187,19 +2441,34 @@
       let volMain = "—";
       let volSub = "нет данных";
       let volCls = "";
+      let volMeterHtml = "";
+      const turnoverTxt = formatCompactTurnover(
+        asset.turnover || (asset.volume && asset.price ? asset.volume * asset.price : null),
+        asset.currency
+      );
       if (asset.volume && asset.volume > 0) {
         if (asset.volume_partial) {
           volMain = formatCompactVolume(asset.volume);
-          volSub = "идут торги · неполный день";
+          volSub = turnoverTxt ? `${turnoverTxt} · торги идут` : "торги идут · неполный день";
         } else if (asset.volume_ratio !== null && asset.volume_ratio !== undefined) {
           const vr = Number(asset.volume_ratio);
-          volMain = `${vr.toFixed(1)}×`;
-          volSub = `${formatCompactVolume(asset.volume)} · средн. ${formatCompactVolume(asset.avg_volume_20d)}`;
-          if (vr >= 1.8) volCls = "color:var(--gold-bright);";
-          else if (vr <= 0.65) volCls = "color:var(--text-2);";
+          const sig = asset.volume_signal || (vr >= 2.5 ? "surge" : (vr >= 1.6 ? "high" : (vr <= 0.6 ? "low" : "normal")));
+          const sigLabel = sig === "surge" ? "Всплеск" : (sig === "high" ? "Высокий" : (sig === "low" ? "Низкий" : "Обычный"));
+          volMain = `${sigLabel} · ${vr.toFixed(1)}×`;
+          if (sig === "surge") volCls = "color:#fbbf24;";
+          else if (sig === "high") volCls = "color:var(--gold-bright);";
+          else if (sig === "low") volCls = "color:var(--text-2);";
+          const fillPct = Math.max(4, Math.min(100, (vr / 3.0) * 100));
+          volMeterHtml = `
+            <div class="vol-meter-track" title="Риска = средний объём за 20 дней (1.0×)">
+              <div class="vol-meter-fill ${sig}" style="width:${fillPct.toFixed(0)}%;"></div>
+              <div class="vol-meter-tick"></div>
+            </div>
+          `;
+          volSub = `${formatCompactVolume(asset.volume)}${turnoverTxt ? ` (${turnoverTxt})` : ""}`;
         } else {
           volMain = formatCompactVolume(asset.volume);
-          volSub = "оборот за сессию";
+          volSub = turnoverTxt ? `${turnoverTxt} · за сессию` : "оборот за сессию";
         }
       }
 
@@ -2215,6 +2484,7 @@
         <div class="metric-box">
           <div class="metric-label">Объём к средн. 20Д</div>
           <div class="metric-val" style="${volCls}">${escapeHtml(volMain)}</div>
+          ${volMeterHtml}
           <div class="metric-sub">${escapeHtml(volSub)}</div>
         </div>
         <div class="metric-box">
@@ -2617,6 +2887,21 @@
         `
         : "";
 
+      const weeklyBench = weekly.benchmarks || [];
+      const benchBarHtml = weeklyBench.length
+        ? `
+          <div class="weekly-bench-bar">
+            ${weeklyBench
+              .map((b) => {
+                const p = formatPct(b.week_pct);
+                const valBit = b.kind === "fx" ? ` ${Number(b.price).toFixed(2)}` : "";
+                return `<span class="wb-item"><span class="wb-name">${escapeHtml(b.short || b.label)}${valBit}</span><span class="wb-val ${p.cls}">${escapeHtml(p.text)}</span></span>`;
+              })
+              .join("")}
+          </div>
+        `
+        : "";
+
       const body = document.getElementById("weekly-body");
       body.innerHTML = `
         ${weekly.overview ? `<p class="weekly-overview">${escapeHtml(weekly.overview)}</p>` : ""}
@@ -2630,6 +2915,7 @@
             ${buildMoverRows(losers, "down")}
           </div>
         </div>
+        ${benchBarHtml}
         ${eventsHtml}
         <div class="weekly-foot">
           <span>🟢 ${ns.pos || 0} · ⚪ ${ns.neu || 0} · 🔴 ${ns.risk || 0}</span>
@@ -2913,6 +3199,17 @@
                 : ((asset.noise_count || 0) > 0
                     ? `<span class="asset-news-quiet">○ Рыночный фон: ${asset.noise_count} →</span>`
                     : `<span class="asset-news-quiet">Без свежих событий</span>`);
+              let volBadgeHtml = "";
+              if (!asset.volume_partial && asset.volume_ratio !== null && asset.volume_ratio !== undefined) {
+                const vr = Number(asset.volume_ratio);
+                if (vr >= 2.5) {
+                  volBadgeHtml = `<span class="vol-badge surge">🔥 ${vr.toFixed(1)}× об.</span>`;
+                } else if (vr >= 1.6) {
+                  volBadgeHtml = `<span class="vol-badge high">⚡ ${vr.toFixed(1)}× об.</span>`;
+                } else if (vr <= 0.55 && Math.abs(Number(asset.change_pct || 0)) >= 3) {
+                  volBadgeHtml = `<span class="vol-badge thin">тонкий об. ${vr.toFixed(1)}×</span>`;
+                }
+              }
               return `
                 <div class="asset-row" data-open-ticker="${escapeHtml(asset.ticker)}">
                   <div class="asset-info">
@@ -2920,7 +3217,7 @@
                     <div class="asset-text">
                       <div class="asset-name">${escapeHtml(asset.name)}</div>
                       <div class="asset-sub">${escapeHtml(asset.sector_note || asset.ticker)}</div>
-                      ${newsStatus}
+                      <div class="asset-badges-row">${newsStatus}${volBadgeHtml}</div>
                     </div>
                   </div>
                   <div class="spark-wrap">${buildSparklineSvg(asset.sparkline)}</div>

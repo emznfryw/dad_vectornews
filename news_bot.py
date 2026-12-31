@@ -254,6 +254,20 @@ def fetch_quote(company):
         is_open_now = bool(trading_start and trading_end and trading_start <= now_live_ts <= trading_end)
         volume_partial = bool(is_open_now and avg_vol_20d and latest_vol and latest_vol < avg_vol_20d)
         volume_ratio = round(latest_vol / avg_vol_20d, 2) if (latest_vol and avg_vol_20d) else None
+        turnover = round(latest_vol * float(price), 2) if (latest_vol and price) else None
+
+        if volume_partial:
+            volume_signal = "partial"
+        elif volume_ratio is None:
+            volume_signal = ""
+        elif volume_ratio >= 2.5:
+            volume_signal = "surge"
+        elif volume_ratio >= 1.6:
+            volume_signal = "high"
+        elif volume_ratio <= 0.6:
+            volume_signal = "low"
+        else:
+            volume_signal = "normal"
 
         return {
             "price": round(float(price), 4) if price is not None else None,
@@ -266,6 +280,8 @@ def fetch_quote(company):
             "avg_volume_20d": avg_vol_20d,
             "volume_ratio": volume_ratio,
             "volume_partial": volume_partial,
+            "volume_signal": volume_signal,
+            "turnover": turnover,
             "exchange": exchange,
             "market_ts": last_trade_ts,
             "trading_start": trading_start,
@@ -283,6 +299,8 @@ def fetch_quote(company):
             "avg_volume_20d": None,
             "volume_ratio": None,
             "volume_partial": False,
+            "volume_signal": "",
+            "turnover": None,
             "exchange": "",
             "market_ts": None,
             "trading_start": None,
@@ -291,21 +309,26 @@ def fetch_quote(company):
 
 
 MARKET_BENCHMARKS = [
-    {"symbol": "^GSPC", "label": "S&P 500", "kind": "index"},
-    {"symbol": "^IXIC", "label": "Nasdaq", "kind": "index"},
-    {"symbol": "^OMX", "label": "OMXS30", "kind": "index"},
-    {"symbol": "SEK=X", "label": "USD/SEK", "kind": "fx"},
-    {"symbol": "EURSEK=X", "label": "EUR/SEK", "kind": "fx"},
+    {"symbol": "^GSPC", "label": "S&P 500", "short": "S&P", "kind": "index"},
+    {"symbol": "^IXIC", "label": "Nasdaq", "short": "Nasdaq", "kind": "index"},
+    {"symbol": "^OMX", "label": "OMXS30", "short": "OMX", "kind": "index"},
+    {"symbol": "SEK=X", "label": "USD/SEK", "short": "USD/SEK", "kind": "fx"},
+    {"symbol": "EURSEK=X", "label": "EUR/SEK", "short": "EUR/SEK", "kind": "fx"},
 ]
 
 
 def fetch_market_context(prev_context=None):
-    """Забираем 5 рыночных ориентиров (индексы + курсы к кроне) для контекста инвестора в Стокгольме (0% ИИ)."""
+    """
+    Забираем 5 рыночных ориентиров (индексы + курсы к шведской кроне) за 2 месяца (0% ИИ):
+    - 1Д (%) — точное изменение к прошлой сессии;
+    - 1М (%) — точное изменение за 30 календарных дней (критично для USD/SEK и сравнения с рынком);
+    - history (последние 12 торговых дней) — база для точного недельного расчёта в Воскресной сводке.
+    """
     prev_by_sym = {item.get("symbol"): item for item in (prev_context or []) if isinstance(item, dict)}
     results = []
     for item in MARKET_BENCHMARKS:
         sym = item["symbol"]
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&range=10d"
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&range=2mo"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         entry = None
         try:
@@ -331,36 +354,60 @@ def fetch_market_context(prev_context=None):
             except Exception:
                 ex_tz = TIMEZONE
 
-            hist = []
+            by_day = {}
             for ts, close in zip(timestamps, raw_closes):
                 if close is not None:
-                    hist.append([int(ts), round(float(close), 4)])
+                    d_key = datetime.fromtimestamp(int(ts), tz=ex_tz).date()
+                    by_day[d_key] = [int(ts), round(float(close), 4)]
+
+            ordered_days = sorted(by_day.keys())
+            hist = [by_day[d] for d in ordered_days]
 
             price = meta.get("regularMarketPrice")
             if price is None and hist:
                 price = hist[-1][1]
+            mts = int(meta.get("regularMarketTime") or (hist[-1][0] if hist else time.time()))
+            market_day = datetime.fromtimestamp(mts, tz=ex_tz).date()
             if price is not None:
                 rounded = round(float(price), 4)
-                mts = int(meta.get("regularMarketTime") or (hist[-1][0] if hist else time.time()))
-                if hist:
-                    ld = datetime.fromtimestamp(hist[-1][0], tz=ex_tz).date()
-                    md = datetime.fromtimestamp(mts, tz=ex_tz).date()
-                    if md <= ld:
-                        hist[-1][1] = rounded
-                    else:
-                        hist.append([mts, rounded])
+                if ordered_days and market_day <= ordered_days[-1]:
+                    by_day[ordered_days[-1]][1] = rounded
                 else:
-                    hist.append([mts, rounded])
+                    by_day[market_day] = [mts, rounded]
+                ordered_days = sorted(by_day.keys())
+                hist = [by_day[d] for d in ordered_days]
 
             prev_close = hist[-2][1] if len(hist) >= 2 else meta.get("chartPreviousClose")
-            chg = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
+            chg_1d = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
+
+            # Изменение за 1 месяц (~30 календарных дней: берём последнюю точку <= market_day - 30d)
+            target_1m_day = market_day - timedelta(days=30)
+            base_1m_days = [d for d in ordered_days if d <= target_1m_day]
+            if base_1m_days:
+                base_1m_price = by_day[base_1m_days[-1]][1]
+            elif len(hist) >= 22:
+                base_1m_price = hist[-22][1]
+            elif hist:
+                base_1m_price = hist[0][1]
+            else:
+                base_1m_price = None
+            chg_1m = (
+                round((price - base_1m_price) / base_1m_price * 100.0, 2)
+                if (price and base_1m_price)
+                else None
+            )
+
             if price is not None:
                 entry = {
                     "symbol": sym,
                     "label": item["label"],
+                    "short": item["short"],
                     "kind": item["kind"],
                     "price": round(float(price), 4),
-                    "change_pct": round(float(chg), 2),
+                    "change_pct": round(float(chg_1d), 2),
+                    "change_1m_pct": chg_1m,
+                    "market_ts": mts,
+                    "history": hist[-12:],
                 }
         except Exception:
             entry = prev_by_sym.get(sym)
@@ -369,6 +416,82 @@ def fetch_market_context(prev_context=None):
             results.append(entry)
         time.sleep(0.1)
     return results
+
+
+def compute_weekly_benchmarks(market_context, week_monday, week_end):
+    """Точный недельный % close-to-close для 5 рыночных ориентиров за ту же неделю, что и портфель."""
+    weekly_list = []
+    for item in market_context or []:
+        hist = item.get("history") or []
+        by_day = {}
+        for pt in hist:
+            if not isinstance(pt, (list, tuple)) or len(pt) < 2 or pt[1] is None:
+                continue
+            ts, val = int(pt[0]), float(pt[1])
+            d = datetime.fromtimestamp(ts, tz=TIMEZONE).date()
+            if d not in by_day or ts >= by_day[d][0]:
+                by_day[d] = (ts, val)
+
+        ordered = sorted(by_day.keys())
+        base_days = [d for d in ordered if d < week_monday]
+        week_days = [d for d in ordered if week_monday <= d <= week_end]
+        if not base_days or not week_days:
+            continue
+        base_p = by_day[base_days[-1]][1]
+        end_p = by_day[week_days[-1]][1]
+        if base_p <= 0:
+            continue
+        weekly_list.append(
+            {
+                "symbol": item.get("symbol", ""),
+                "label": item.get("label", ""),
+                "short": item.get("short") or item.get("label", ""),
+                "kind": item.get("kind", "index"),
+                "price": round(end_p, 4),
+                "week_pct": round((end_p - base_p) / base_p * 100.0, 2),
+            }
+        )
+    return weekly_list
+
+
+def format_market_line_telegram(items, pct_key="change_pct", prefix="Рынок"):
+    """Компактная 1-строчная рыночная сводка (индексы + USD/SEK) для Telegram."""
+    if not items:
+        return ""
+    parts = []
+    for item in items:
+        pct = item.get(pct_key)
+        if pct is None:
+            continue
+        short = item.get("short") or item.get("label", "")
+        if item.get("kind") == "fx":
+            if short == "EUR/SEK":
+                continue  # В компактной строке Telegram держим USD/SEK, а EUR/SEK виден в Mini App
+            parts.append(f"{short} {float(item['price']):.2f} ({pct:+.1f}%)")
+        else:
+            parts.append(f"{short} {pct:+.1f}%")
+    if not parts:
+        return ""
+    return f"{prefix}: " + " · ".join(parts)
+
+
+def format_volume_surge_line_telegram(quotes):
+    """Если по какой-то бумаге закрылся аномальный объём >= 2.0× — добавляем 1 короткую строку-радар."""
+    surges = []
+    for comp in COMPANIES:
+        t = comp["ticker"]
+        q = (quotes or {}).get(t) or {}
+        ratio = q.get("volume_ratio")
+        if not q.get("volume_partial") and ratio is not None and ratio >= 2.0:
+            surges.append((ratio, t, q.get("change_pct")))
+    if not surges:
+        return ""
+    surges.sort(reverse=True)
+    bits = []
+    for ratio, t, chg in surges[:3]:
+        chg_txt = f" ({chg:+.1f}%)" if chg is not None else ""
+        bits.append(f"<code>{t}</code> <b>{ratio:.1f}×</b>{chg_txt}")
+    return "⚡ Повышенный объём: " + " · ".join(bits)
 
 
 def fetch_all_quotes():
@@ -540,7 +663,7 @@ def save_webapp_data(
 
     with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(payload, file, ensure_ascii=False, indent=2)
-    return len(important_cards), len(noise_cards)
+    return len(important_cards), len(noise_cards), market_context
 
 
 def build_merged_top_cards(new_important, prev_top, important_cards, date_str, now_ts, limit=3):
@@ -713,6 +836,8 @@ def build_portfolio_snapshot(
                 "avg_volume_20d": src.get("avg_volume_20d"),
                 "volume_ratio": src.get("volume_ratio"),
                 "volume_partial": bool(src.get("volume_partial")),
+                "volume_signal": src.get("volume_signal", ""),
+                "turnover": src.get("turnover"),
                 "sparkline": src.get("sparkline", []),
                 "history": src.get("history", []),
                 "earnings": earnings,
@@ -1420,6 +1545,9 @@ def build_weekly_digest(data, env, now=None):
     period_label = _format_period_ru(week_monday, week_end)
 
     mover_stats = compute_weekly_movers(portfolio, week_monday, week_end)
+    weekly_benchmarks = compute_weekly_benchmarks(
+        (data or {}).get("market_context"), week_monday, week_end
+    )
     week_events = collect_week_important_events(data, week_monday, week_end)
     upcoming_earnings = collect_upcoming_earnings(portfolio, current.date(), days=14)
 
@@ -1494,6 +1622,10 @@ def build_weekly_digest(data, env, now=None):
                     for m in mover_stats["top_losers"]
                 ],
             },
+            "market_benchmarks": [
+                {"label": b["label"], "price": b["price"], "week_pct": b["week_pct"]}
+                for b in weekly_benchmarks
+            ],
             "events": ai_events_input,
         }
         try:
@@ -1546,6 +1678,7 @@ def build_weekly_digest(data, env, now=None):
         "down_count": mover_stats["down_count"],
         "flat_count": mover_stats["flat_count"],
         "tracked_count": mover_stats["tracked_count"],
+        "benchmarks": weekly_benchmarks,
         "news_stats": news_stats,
         "key_events": key_events,
         "upcoming_earnings": upcoming_earnings,
@@ -1589,6 +1722,11 @@ def format_weekly_telegram_blocks(weekly):
         f"Событий за неделю: <b>{ns.get('total_important', 0)}</b> "
         f"(🟢 {ns.get('pos', 0)} · ⚪ {ns.get('neu', 0)} · 🔴 {ns.get('risk', 0)})"
     )
+    bench_line = format_market_line_telegram(
+        weekly.get("benchmarks"), pct_key="week_pct", prefix="Ориентиры недели"
+    )
+    if bench_line:
+        mover_lines.append(f"<i>{html.escape(bench_line)}</i>")
     blocks.append("\n".join(mover_lines))
 
     key_events = weekly.get("key_events") or []
@@ -2053,7 +2191,7 @@ def main():
                     break
 
     # Сохраняем полный выпуск + котировки + портфель для Telegram Mini App
-    total_important, _total_noise = save_webapp_data(
+    total_important, _total_noise, market_context = save_webapp_data(
         date_str,
         time_str,
         edition,
@@ -2110,6 +2248,12 @@ def main():
         ]
     if total_important > len(important_flat):
         summary_lines.append(f"Всего в ленте Mini App: {total_important}")
+    vol_surge_line = format_volume_surge_line_telegram(quotes)
+    if vol_surge_line:
+        summary_lines.append(vol_surge_line)
+    mkt_line = format_market_line_telegram(market_context, pct_key="change_pct", prefix="Рынок")
+    if mkt_line:
+        summary_lines.append(f"<i>{html.escape(mkt_line)}</i>")
     blocks.append("\n".join(summary_lines))
 
     webapp_url = env.get("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or None
