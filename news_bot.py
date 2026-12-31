@@ -170,24 +170,26 @@ def fetch_quote(company):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=3mo"
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(request, timeout=12) as response:
-            data = json.loads(response.read().decode("utf-8"))
+        raw_body = None
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(request, timeout=12) as response:
+                    raw_body = response.read().decode("utf-8")
+                break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(1.0)
+                    continue
+                raise
+        data = json.loads(raw_body)
         result = data["chart"]["result"][0]
         meta = result["meta"]
         timestamps = result.get("timestamp") or []
-        raw_closes = result["indicators"]["quote"][0].get("close") or []
+        quote_block = result["indicators"]["quote"][0]
+        raw_closes = quote_block.get("close") or []
+        raw_vols = quote_block.get("volume") or []
 
-        history = []
-        for ts, close in zip(timestamps, raw_closes):
-            if close is not None:
-                history.append([int(ts), round(float(close), 4)])
-
-        price = meta.get("regularMarketPrice")
-        if price is None and history:
-            price = history[-1][1]
-
-        # Сначала синхронизируем текущую/последнюю биржевую цену с хвостом графика по regularMarketTime
-        # в часовом поясе САМОЙ БИРЖИ (America/New_York / Europe/Stockholm / Europe/Berlin),
+        # Часовой пояс САМОЙ БИРЖИ (America/New_York / Europe/Stockholm / Europe/Berlin),
         # чтобы поздние сделки США после 23:00 UTC не создавали лишний календарный день в Стокгольме
         exch_tz_name = meta.get("exchangeTimezoneName")
         try:
@@ -195,18 +197,39 @@ def fetch_quote(company):
         except Exception:
             exch_tz = TIMEZONE
 
+        history = []
+        vol_by_day = {}
+        for idx, ts in enumerate(timestamps):
+            close = raw_closes[idx] if idx < len(raw_closes) else None
+            vol = raw_vols[idx] if idx < len(raw_vols) else None
+            if close is not None:
+                history.append([int(ts), round(float(close), 4)])
+            if vol is not None and vol >= 0:
+                d_key = datetime.fromtimestamp(int(ts), tz=exch_tz).date()
+                vol_by_day[d_key] = max(int(vol), vol_by_day.get(d_key, 0))
+
+        price = meta.get("regularMarketPrice")
+        if price is None and history:
+            price = history[-1][1]
+
+        market_ts = int(meta.get("regularMarketTime") or (history[-1][0] if history else time.time()))
+        market_day = datetime.fromtimestamp(market_ts, tz=exch_tz).date()
+
         if price is not None:
             rounded_price = round(float(price), 4)
-            market_ts = int(meta.get("regularMarketTime") or (history[-1][0] if history else time.time()))
             if history:
                 last_day = datetime.fromtimestamp(history[-1][0], tz=exch_tz).date()
-                market_day = datetime.fromtimestamp(market_ts, tz=exch_tz).date()
                 if market_day <= last_day:
                     history[-1][1] = rounded_price
                 else:
                     history.append([market_ts, rounded_price])
             else:
                 history.append([market_ts, rounded_price])
+
+        # Синхронизируем regularMarketVolume с хвостом объёмов (у Frankfurt Yahoo часто отдаёт 0 в баре)
+        reg_vol = meta.get("regularMarketVolume")
+        if isinstance(reg_vol, (int, float)) and reg_vol > 0:
+            vol_by_day[market_day] = max(int(reg_vol), vol_by_day.get(market_day, 0))
 
         prev_close = history[-2][1] if len(history) >= 2 else meta.get("chartPreviousClose")
         change_pct = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
@@ -222,6 +245,16 @@ def fetch_quote(company):
         trading_end = int(regular_period["end"]) if regular_period.get("end") else None
         last_trade_ts = int(meta["regularMarketTime"]) if meta.get("regularMarketTime") else None
 
+        # Считаем объём последней сессии относительно среднего за предыдущие 20 завершённых торговых дней
+        ordered_vol_days = sorted(d for d, v in vol_by_day.items() if v > 0)
+        latest_vol = vol_by_day[ordered_vol_days[-1]] if ordered_vol_days else None
+        prior_vols = [vol_by_day[d] for d in ordered_vol_days[:-1]][-20:]
+        avg_vol_20d = int(round(sum(prior_vols) / len(prior_vols))) if len(prior_vols) >= 5 else None
+        now_live_ts = int(time.time())
+        is_open_now = bool(trading_start and trading_end and trading_start <= now_live_ts <= trading_end)
+        volume_partial = bool(is_open_now and avg_vol_20d and latest_vol and latest_vol < avg_vol_20d)
+        volume_ratio = round(latest_vol / avg_vol_20d, 2) if (latest_vol and avg_vol_20d) else None
+
         return {
             "price": round(float(price), 4) if price is not None else None,
             "change_pct": round(float(change_pct), 2),
@@ -229,6 +262,10 @@ def fetch_quote(company):
             "history": history,
             "low_52w": round(float(low_52w), 4) if low_52w is not None else None,
             "high_52w": round(float(high_52w), 4) if high_52w is not None else None,
+            "volume": latest_vol,
+            "avg_volume_20d": avg_vol_20d,
+            "volume_ratio": volume_ratio,
+            "volume_partial": volume_partial,
             "exchange": exchange,
             "market_ts": last_trade_ts,
             "trading_start": trading_start,
@@ -242,11 +279,96 @@ def fetch_quote(company):
             "history": [],
             "low_52w": None,
             "high_52w": None,
+            "volume": None,
+            "avg_volume_20d": None,
+            "volume_ratio": None,
+            "volume_partial": False,
             "exchange": "",
             "market_ts": None,
             "trading_start": None,
             "trading_end": None,
         }
+
+
+MARKET_BENCHMARKS = [
+    {"symbol": "^GSPC", "label": "S&P 500", "kind": "index"},
+    {"symbol": "^IXIC", "label": "Nasdaq", "kind": "index"},
+    {"symbol": "^OMX", "label": "OMXS30", "kind": "index"},
+    {"symbol": "SEK=X", "label": "USD/SEK", "kind": "fx"},
+    {"symbol": "EURSEK=X", "label": "EUR/SEK", "kind": "fx"},
+]
+
+
+def fetch_market_context(prev_context=None):
+    """Забираем 5 рыночных ориентиров (индексы + курсы к кроне) для контекста инвестора в Стокгольме (0% ИИ)."""
+    prev_by_sym = {item.get("symbol"): item for item in (prev_context or []) if isinstance(item, dict)}
+    results = []
+    for item in MARKET_BENCHMARKS:
+        sym = item["symbol"]
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&range=10d"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        entry = None
+        try:
+            raw_body = None
+            for attempt in range(2):
+                try:
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        raw_body = resp.read().decode("utf-8")
+                    break
+                except Exception:
+                    if attempt == 0:
+                        time.sleep(1.0)
+                        continue
+                    raise
+            data = json.loads(raw_body)
+            res = data["chart"]["result"][0]
+            meta = res["meta"]
+            timestamps = res.get("timestamp") or []
+            raw_closes = res["indicators"]["quote"][0].get("close") or []
+            tz_name = meta.get("exchangeTimezoneName")
+            try:
+                ex_tz = ZoneInfo(tz_name) if tz_name else TIMEZONE
+            except Exception:
+                ex_tz = TIMEZONE
+
+            hist = []
+            for ts, close in zip(timestamps, raw_closes):
+                if close is not None:
+                    hist.append([int(ts), round(float(close), 4)])
+
+            price = meta.get("regularMarketPrice")
+            if price is None and hist:
+                price = hist[-1][1]
+            if price is not None:
+                rounded = round(float(price), 4)
+                mts = int(meta.get("regularMarketTime") or (hist[-1][0] if hist else time.time()))
+                if hist:
+                    ld = datetime.fromtimestamp(hist[-1][0], tz=ex_tz).date()
+                    md = datetime.fromtimestamp(mts, tz=ex_tz).date()
+                    if md <= ld:
+                        hist[-1][1] = rounded
+                    else:
+                        hist.append([mts, rounded])
+                else:
+                    hist.append([mts, rounded])
+
+            prev_close = hist[-2][1] if len(hist) >= 2 else meta.get("chartPreviousClose")
+            chg = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
+            if price is not None:
+                entry = {
+                    "symbol": sym,
+                    "label": item["label"],
+                    "kind": item["kind"],
+                    "price": round(float(price), 4),
+                    "change_pct": round(float(chg), 2),
+                }
+        except Exception:
+            entry = prev_by_sym.get(sym)
+
+        if entry:
+            results.append(entry)
+        time.sleep(0.1)
+    return results
 
 
 def fetch_all_quotes():
@@ -330,14 +452,35 @@ def save_webapp_data(
         except Exception:
             prev_data = {}
 
+    def _short_sig(card):
+        raw = (card.get("short_line") or "").lower().strip()
+        cleaned = re.sub(r"[^a-zа-яё0-9]+", " ", raw).strip()
+        if len(cleaned) < 18:
+            return None
+        return f"{card.get('ticker', '')}:{cleaned}"
+
     def merge_cards(fresh, old, limit):
         seen_keys = set()
+        by_sig = {}
         merged = []
         for card in fresh + old:
             key = card.get("news_key") or card.get("link") or card.get("summary")
             if key in seen_keys:
                 continue
+            sig = _short_sig(card)
+            if sig and sig in by_sig:
+                prev_idx = by_sig[sig]
+                prev_card = merged[prev_idx]
+                time_gap = abs(int(card.get("published_ts") or 0) - int(prev_card.get("published_ts") or 0))
+                if time_gap <= 48 * 3600:
+                    # Если новая карточка — официальный первоисточник, заменяем ею обычную СМИ-заметку
+                    if card.get("is_official") and not prev_card.get("is_official"):
+                        merged[prev_idx] = card
+                        seen_keys.add(key)
+                    continue
             seen_keys.add(key)
+            if sig:
+                by_sig[sig] = len(merged)
             merged.append(card)
         merged.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
         return merged[:limit]
@@ -368,6 +511,7 @@ def save_webapp_data(
         noise_count_by_ticker[t] = noise_count_by_ticker.get(t, 0) + 1
 
     earnings_map, earnings_updated_date = resolve_earnings(prev_data)
+    market_context = fetch_market_context(prev_context=prev_data.get("market_context"))
     portfolio = build_portfolio_snapshot(
         quotes,
         news_count_by_ticker,
@@ -383,6 +527,7 @@ def save_webapp_data(
         "edition": edition,
         "updated_ts": now_ts,
         "earnings_updated_date": earnings_updated_date,
+        "market_context": market_context,
         "fresh_count": len(new_important),
         "fresh_noise_count": len(new_noise),
         "top": top_cards,
@@ -564,6 +709,10 @@ def build_portfolio_snapshot(
                 "change_pct": src.get("change_pct"),
                 "low_52w": src.get("low_52w"),
                 "high_52w": src.get("high_52w"),
+                "volume": src.get("volume"),
+                "avg_volume_20d": src.get("avg_volume_20d"),
+                "volume_ratio": src.get("volume_ratio"),
+                "volume_partial": bool(src.get("volume_partial")),
                 "sparkline": src.get("sparkline", []),
                 "history": src.get("history", []),
                 "earnings": earnings,
@@ -852,7 +1001,7 @@ def fetch_news(company, window="when:7d"):
             title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
             pub_date = (item.findtext("pubDate") or "").strip()
-            source = (item.findtext("source") or "").strip()
+            source = (item.findtext("source") or "").strip(" |-·•")
             snippet = clean_html(item.findtext("description"))[:180]
 
             title_lower = title.lower()
@@ -1501,9 +1650,10 @@ def run_weekly_digest(send_telegram_flag=True, scheduled_mode=False, force_mode=
             print(f"Недельная сводка за {current_week_id} уже отправлена ранее — пропускаю повтор.")
             return
 
-    # Подтягиваем свежие котировки (100% актуальные закрытия пятницы) и календарь отчётов
+    # Подтягиваем свежие котировки (100% актуальные закрытия пятницы), бенчмарки и календарь отчётов
     quotes = fetch_all_quotes()
     earnings_map, earnings_updated_date = resolve_earnings(prev_data, force=True)
+    market_context = fetch_market_context(prev_context=prev_data.get("market_context"))
 
     news_counts = {}
     noise_counts = {}
@@ -1527,6 +1677,7 @@ def run_weekly_digest(send_telegram_flag=True, scheduled_mode=False, force_mode=
     prev_data["tz"] = get_tz_label(now)
     prev_data["updated_ts"] = int(time.time())
     prev_data["earnings_updated_date"] = earnings_updated_date
+    prev_data["market_context"] = market_context
     prev_data["portfolio"] = portfolio
 
     # Заодно подстраховываем архив текущими важными карточками из data.json
@@ -1571,6 +1722,7 @@ def refresh_quotes_only(force_earnings=False):
 
     quotes = fetch_all_quotes()
     earnings_map, earnings_updated_date = resolve_earnings(data, force=force_earnings)
+    market_context = fetch_market_context(prev_context=data.get("market_context"))
     news_counts = {}
     noise_counts = {}
     for card in data.get("important", []):
@@ -1593,6 +1745,7 @@ def refresh_quotes_only(force_earnings=False):
     data["tz"] = get_tz_label()
     data["updated_ts"] = int(time.time())
     data["earnings_updated_date"] = earnings_updated_date
+    data["market_context"] = market_context
     data["portfolio"] = portfolio
 
     if data.get("important") and not os.path.exists(WEEKLY_ARCHIVE_FILE):
@@ -1601,6 +1754,57 @@ def refresh_quotes_only(force_earnings=False):
     with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)
     print(f"Готово! Обновил 3-месячные графики, даты отчётов и досье для 14 компаний в {WEBAPP_DATA_FILE}.")
+
+
+def load_recent_sent_by_ticker(days=3, per_ticker=8):
+    """
+    Собираем короткий список тем, которые бот уже присылал за последние 3 дня по каждой компании,
+    чтобы ИИ не пропускал в ленту пересказы одной и той же истории из других СМИ.
+    """
+    cutoff_ts = int(time.time()) - days * 86400
+    pool = []
+    if os.path.exists(WEEKLY_ARCHIVE_FILE):
+        try:
+            with open(WEEKLY_ARCHIVE_FILE, encoding="utf-8") as file:
+                loaded = json.load(file)
+                if isinstance(loaded, list):
+                    pool.extend(loaded)
+        except Exception:
+            pass
+    if os.path.exists(WEBAPP_DATA_FILE):
+        try:
+            with open(WEBAPP_DATA_FILE, encoding="utf-8") as file:
+                data = json.load(file)
+            pool.extend(data.get("important") or [])
+            pool.extend(data.get("noise") or [])
+        except Exception:
+            pass
+
+    pool.sort(key=lambda c: int(c.get("published_ts") or 0), reverse=True)
+    by_ticker = {}
+    seen_sigs = set()
+    for card in pool:
+        if not isinstance(card, dict):
+            continue
+        ts = int(card.get("published_ts") or 0)
+        if ts < cutoff_ts:
+            continue
+        ticker = card.get("ticker")
+        if not ticker:
+            continue
+        text = (card.get("short_line") or card.get("summary", "").split(".")[0]).strip().rstrip(".")
+        if not text:
+            continue
+        sig = f"{ticker}:{re.sub(r'[^a-zа-яё0-9]+', ' ', text.lower()).strip()}"
+        if sig in seen_sigs:
+            continue
+        seen_sigs.add(sig)
+        bucket = by_ticker.setdefault(ticker, [])
+        if len(bucket) >= per_ticker:
+            continue
+        day_str = _format_date_ru_short(datetime.fromtimestamp(ts, tz=TIMEZONE).date())
+        bucket.append(f"{text[:95]} ({day_str})")
+    return by_ticker
 
 
 def main():
@@ -1647,6 +1851,7 @@ def main():
         return
 
     seen = {} if test_mode else load_seen()
+    recent_sent_by_ticker = {} if test_mode else load_recent_sent_by_ticker(days=3, per_ticker=8)
     seen_norm = {
         normalize_news_id(k.split(":", 1)[0], k.split(":", 1)[1])
         for k in seen
@@ -1739,13 +1944,15 @@ def main():
 
         if fresh_candidates:
             company_order.append(company)
-            ai_input.append(
-                {
-                    "ticker": company["ticker"],
-                    "company": company["name"],
-                    "candidates": fresh_candidates,
-                }
-            )
+            company_payload = {
+                "ticker": company["ticker"],
+                "company": company["name"],
+                "candidates": fresh_candidates,
+            }
+            recent_topics = recent_sent_by_ticker.get(company["ticker"])
+            if recent_topics:
+                company_payload["already_sent"] = recent_topics
+            ai_input.append(company_payload)
         off_count = sum(1 for c in fresh_candidates if c.get("is_official"))
         off_note = f" (официальных: {off_count})" if off_count else ""
         print(f"  {company['ticker']}: отобрано кандидатов — {len(fresh_candidates)}{off_note}")

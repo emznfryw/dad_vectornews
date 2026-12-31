@@ -141,8 +141,65 @@
 
     /* ===== LIVE WATCHLIST TICKER STRIP ===== */
     .ticker-strip-wrap {
-      margin: 0 -16px 18px;
+      margin: 0 -16px 10px;
       padding: 0 16px;
+    }
+
+    /* ===== MARKET & FX BENCHMARK BAR ===== */
+    .market-bar-wrap {
+      margin: 0 -16px 16px;
+      padding: 0 16px;
+    }
+
+    .market-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+    .market-bar::-webkit-scrollbar { display: none; }
+
+    .mkt-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+    }
+
+    .mkt-name { color: var(--text-3); font-weight: 500; }
+    .mkt-val { color: var(--text-2); font-weight: 600; }
+    .mkt-chg { font-weight: 600; }
+    .mkt-chg.up { color: var(--pos); }
+    .mkt-chg.down { color: var(--risk); }
+    .mkt-chg.flat { color: var(--neu); }
+
+    .penny-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-3);
+      margin-top: 2px;
     }
 
     .ticker-strip {
@@ -1634,6 +1691,11 @@
       <div class="ticker-strip" id="ticker-strip"></div>
     </div>
 
+    <!-- Market & FX Context Bar -->
+    <div class="market-bar-wrap" id="market-bar-wrap" style="display:none;">
+      <div class="market-bar" id="market-bar"></div>
+    </div>
+
     <!-- TAB 1: BRIEFING -->
     <section class="tab-panel active" id="tab-briefing">
       <div class="hero">
@@ -1745,6 +1807,7 @@
         <div>
           <h1 class="asset-hero-title" id="asset-name">SpaceX</h1>
           <p class="asset-hero-sub" id="asset-sector-note">Ракеты Starship и Starlink</p>
+          <div class="penny-pill" id="asset-penny-pill" style="display:none;">⚠ Цена ниже $1 · зона требований биржи США</div>
         </div>
       </div>
 
@@ -1916,6 +1979,41 @@
       return formatDateShort(ts);
     }
 
+    function formatCompactVolume(vol) {
+      if (vol === null || vol === undefined || Number.isNaN(Number(vol)) || Number(vol) <= 0) return "—";
+      const n = Number(vol);
+      if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
+      if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`;
+      if (n >= 1e3) return `${(n / 1e3).toFixed(0)}K`;
+      return `${Math.round(n)}`;
+    }
+
+    function renderMarketContext() {
+      const wrap = document.getElementById("market-bar-wrap");
+      const bar = document.getElementById("market-bar");
+      const items = state.data ? (state.data.market_context || []) : [];
+      if (!items.length || state.tab === "asset") {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "block";
+      bar.innerHTML = items
+        .map((m) => {
+          const pct = formatPct(m.change_pct);
+          const valHtml = m.kind === "fx"
+            ? `<span class="mkt-val">${Number(m.price).toFixed(2)}</span>`
+            : "";
+          return `
+            <span class="mkt-chip">
+              <span class="mkt-name">${escapeHtml(m.label)}</span>
+              ${valHtml}
+              <span class="mkt-chg ${pct.cls}">${escapeHtml(pct.text)}</span>
+            </span>
+          `;
+        })
+        .join("");
+    }
+
     function pluralRu(n, one, few, many) {
       const abs = Math.abs(Number(n)) % 100;
       const last = abs % 10;
@@ -2018,6 +2116,7 @@
         btn.classList.toggle("active", btn.getAttribute("data-tab") === activeTab);
       });
       renderTickerStrip();
+      renderMarketContext();
       syncTelegramBackButton();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2079,12 +2178,30 @@
 
       showDefaultPrice();
 
-      // Обновляем 4 метрики под графиком
+      // Обновляем 4 метрики под графиком (Мин, Макс, Объём к средн. 20Д, Новости)
       const prices = pts.map((p) => p[1]);
       const pMin = prices.length ? Math.min(...prices) : null;
       const pMax = prices.length ? Math.max(...prices) : null;
-      const dayPctObj = formatPct(asset.change_pct);
       const totalNews = (asset.news_count || 0) + (asset.noise_count || 0);
+
+      let volMain = "—";
+      let volSub = "нет данных";
+      let volCls = "";
+      if (asset.volume && asset.volume > 0) {
+        if (asset.volume_partial) {
+          volMain = formatCompactVolume(asset.volume);
+          volSub = "идут торги · неполный день";
+        } else if (asset.volume_ratio !== null && asset.volume_ratio !== undefined) {
+          const vr = Number(asset.volume_ratio);
+          volMain = `${vr.toFixed(1)}×`;
+          volSub = `${formatCompactVolume(asset.volume)} · средн. ${formatCompactVolume(asset.avg_volume_20d)}`;
+          if (vr >= 1.8) volCls = "color:var(--gold-bright);";
+          else if (vr <= 0.65) volCls = "color:var(--text-2);";
+        } else {
+          volMain = formatCompactVolume(asset.volume);
+          volSub = "оборот за сессию";
+        }
+      }
 
       document.getElementById("asset-metrics").innerHTML = `
         <div class="metric-box">
@@ -2096,8 +2213,9 @@
           <div class="metric-val">${escapeHtml(formatPrice(pMax, asset.currency))}</div>
         </div>
         <div class="metric-box">
-          <div class="metric-label">За последний день</div>
-          <div class="metric-val ${dayPctObj.cls === "up" ? "tp-pct up" : (dayPctObj.cls === "down" ? "tp-pct down" : "")}">${escapeHtml(dayPctObj.text)}</div>
+          <div class="metric-label">Объём к средн. 20Д</div>
+          <div class="metric-val" style="${volCls}">${escapeHtml(volMain)}</div>
+          <div class="metric-sub">${escapeHtml(volSub)}</div>
         </div>
         <div class="metric-box">
           <div class="metric-label">В ленте сейчас</div>
@@ -2202,6 +2320,9 @@
       document.getElementById("asset-name").textContent = asset.name;
       document.getElementById("asset-sector-note").textContent = `${asset.sector_note || asset.group}`;
       document.getElementById("asset-exch").textContent = `${asset.exchange || asset.ticker} · ${asset.currency}`;
+      const pennyEl = document.getElementById("asset-penny-pill");
+      const isPennyUs = asset.currency === "$" && asset.price !== null && Number(asset.price) > 0 && Number(asset.price) < 1.0;
+      pennyEl.style.display = isPennyUs ? "inline-flex" : "none";
 
       // Статус биржи (открыта / закрыта) и бейдж дневного движения 1Д
       const nowLiveSec = Math.floor(Date.now() / 1000);
@@ -2328,8 +2449,17 @@
         const latestRel = companyNews.length && companyNews[0].published_ts
           ? ` Последняя новость в ленте ниже вышла ${formatRelativeTime(companyNews[0].published_ts)}.`
           : "";
+        let volNote = "";
+        if (!asset.volume_partial && asset.volume_ratio !== null && asset.volume_ratio !== undefined) {
+          const vr = Number(asset.volume_ratio);
+          if (vr >= 1.8) {
+            volNote = ` Объём торгов в ${vr.toFixed(1)}× выше среднего за 20 дней — движение подтверждено крупными оборотами.`;
+          } else if (vr <= 0.65) {
+            volNote = ` Объём торгов низкий (${vr.toFixed(1)}× от среднего за 20 дней) — резкий сдвиг может быть следствием тонкого рынка.`;
+          }
+        }
         document.getElementById("asset-move-alert-text").textContent =
-          `За последние 24 часа по ${asset.name} не выходило свежих новостей. Сильное колебание цены может быть связано с общим рынком, фиксацией позиций или низкой ликвидностью бумаги.${latestRel}`;
+          `За последние 24 часа по ${asset.name} не выходило свежих новостей. Сильное колебание цены может быть связано с общим рынком, фиксацией позиций или низкой ликвидностью бумаги.${volNote}${latestRel}`;
       } else {
         moveAlertEl.style.display = "none";
       }
@@ -2868,6 +2998,7 @@
         document.getElementById("edition-title").textContent = state.data.edition || "Дневной брифинг";
 
         renderTickerStrip();
+        renderMarketContext();
         renderPulse();
         renderBrief();
         renderWeeklyDigest();

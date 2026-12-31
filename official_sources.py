@@ -12,8 +12,63 @@ import xml.etree.ElementTree as ET
 SEC_USER_AGENT = "VectorNewsResearch nikolay.vectornews@gmail.com"
 BROWSER_USER_AGENT = "Mozilla/5.0"
 
-# Важные официальные формы SEC (существенные события и финансовые отчёты — без мелких Form 4)
-SEC_IMPORTANT_FORMS = {"8-K", "8-K/A", "6-K", "10-Q", "10-K", "20-F"}
+# Важные официальные формы SEC:
+# - существенные события и отчётность (8-K, 6-K, 10-Q, 10-K, 20-F)
+# - риск размытия / допэмиссия / перепродажа акций (S-3, F-3, 424B5, 424B7)
+# - вход/выход крупных акционеров >5% и фондов-активистов (SCHEDULE 13D/13G, SC 13D/13G)
+SEC_IMPORTANT_FORMS = {
+    "8-K",
+    "8-K/A",
+    "6-K",
+    "10-Q",
+    "10-K",
+    "20-F",
+    "S-3",
+    "S-3ASR",
+    "S-3/A",
+    "F-3",
+    "F-3ASR",
+    "424B5",
+    "424B7",
+    "SCHEDULE 13D",
+    "SCHEDULE 13D/A",
+    "SC 13D",
+    "SC 13D/A",
+    "SCHEDULE 13G",
+    "SCHEDULE 13G/A",
+    "SC 13G",
+    "SC 13G/A",
+}
+
+SEC_DILUTION_FORMS = {"S-3", "S-3ASR", "S-3/A", "F-3", "F-3ASR", "424B5", "424B7"}
+SEC_WHALE_FORMS = {
+    "SCHEDULE 13D",
+    "SCHEDULE 13D/A",
+    "SC 13D",
+    "SC 13D/A",
+    "SCHEDULE 13G",
+    "SCHEDULE 13G/A",
+    "SC 13G",
+    "SC 13G/A",
+}
+
+SEC_FORM_LABELS = {
+    "S-3": "регистрация выпуска акций (риск размытия)",
+    "S-3ASR": "автоматическая регистрация выпуска акций (риск размытия)",
+    "S-3/A": "поправка к регистрации выпуска акций",
+    "F-3": "регистрация выпуска акций (риск размытия)",
+    "F-3ASR": "регистрация выпуска акций (риск размытия)",
+    "424B5": "размещение / продажа акций (ATM / допэмиссия)",
+    "424B7": "проспект перепродажи акций акционерами",
+    "SCHEDULE 13D": "крупная доля >5% (активист / стратег)",
+    "SCHEDULE 13D/A": "изменение крупной доли >5% (активист / стратег)",
+    "SC 13D": "крупная доля >5% (активист / стратег)",
+    "SC 13D/A": "изменение крупной доли >5% (активист / стратег)",
+    "SCHEDULE 13G": "крупная доля >5% (институциональный фонд)",
+    "SCHEDULE 13G/A": "изменение крупной доли >5% (фонд)",
+    "SC 13G": "крупная доля >5% (институциональный фонд)",
+    "SC 13G/A": "изменение крупной доли >5% (фонд)",
+}
 
 SEC_ITEM_LABELS = {
     "1.01": "существенное соглашение",
@@ -139,11 +194,44 @@ def _parse_sec_timestamp(acceptance_dt, filing_date):
     return 0.0
 
 
-def _extract_sec_body(raw_html, max_chars=MAX_TEXT_CHARS):
+def _extract_sec_body(raw_html, form="", max_chars=MAX_TEXT_CHARS):
     """Достаём суть документа SEC, пропуская стандартную титульную шапку формы."""
     text = _strip_html(raw_html)
     if not text:
         return ""
+    form_u = (form or "").upper()
+
+    if form_u in SEC_WHALE_FORMS:
+        # Сохраняем имя эмитента (чьи именно акции!), чтобы не путать случаи, когда сама компания
+        # (например, Boeing или Unusual Machines) выступает покупателем доли в другой компании
+        issuer_prefix = ""
+        m_issuer = re.search(
+            r"Act\s+of\s+1934\s+(?:\([^)]{0,60}\)\s*)?(.{2,110}?)\s*\(Name\s+of\s+Issuer\)",
+            text[:1400],
+            flags=re.I,
+        )
+        if m_issuer:
+            issuer_name = re.sub(r"\s+", " ", m_issuer.group(1)).strip(" ,;:-")
+            if issuer_name:
+                issuer_prefix = f"Эмитент (чьи акции): {issuer_name} | "
+
+        # Для Schedule 13D/13G сразу переходим к блоку с именем крупного акционера и его % доли
+        m_person = re.search(r"1\s+Names?\s+of\s+Reporting\s+Persons?", text, flags=re.I)
+        if m_person:
+            text = text[m_person.start() :]
+        else:
+            m_cusip = re.search(r"CUSIP\s+Number(?:\(s\))?\s*:", text, flags=re.I)
+            if m_cusip:
+                text = text[m_cusip.start() :]
+        return (issuer_prefix + text.strip())[:max_chars]
+
+    if form_u in SEC_DILUTION_FORMS:
+        # Для S-3 / 424B5 / 424B7 переходим к шапке проспекта с объёмом акций / суммой размещения
+        m_prosp = re.search(r"\bPROSPECTUS\s+SUPPLEMENT\b|\bPROSPECTUS\b|\bThis\s+prospectus", text, flags=re.I)
+        if m_prosp and m_prosp.start() < 2500:
+            text = text[m_prosp.start() :]
+        return text.strip()[:max_chars]
+
     # Для 8-K/6-K стараемся сразу перейти к разделу Item X.XX (суть события)
     match = re.search(r"\bItem\s+[1-8]\.\d{2}\b", text, flags=re.I)
     if match:
@@ -202,7 +290,8 @@ def fetch_sec_filings(company, max_age_days=7, max_items=3):
     cik_int = int(cik)
     results = []
 
-    for i in range(min(40, len(forms))):
+    # Сканируем до 80 последних подач, чтобы пачка мелких Form 4 за неделю не вытеснила 8-K/424B5/13D
+    for i in range(min(80, len(forms))):
         form = (forms[i] or "").strip().upper()
         if form not in SEC_IMPORTANT_FORMS:
             continue
@@ -226,12 +315,15 @@ def fetch_sec_filings(company, max_age_days=7, max_items=3):
         else:
             codes = []
 
-        # Подбираем понятное описание пунктов 8-K (игнорируем технический 9.01 Exhibits, если есть суть)
+        # Подбираем понятное описание пунктов 8-K или типа формы размытия/13D/13G
         meaningful_codes = [c for c in codes if c != "9.01"] or codes
         item_notes = [SEC_ITEM_LABELS[c] for c in meaningful_codes if c in SEC_ITEM_LABELS]
+        form_label = SEC_FORM_LABELS.get(form, "")
         if item_notes:
             desc_part = ", ".join(dict.fromkeys(item_notes[:2]))
             title = f"{company['name']}: SEC Form {form} ({fdate}) — {desc_part}"
+        elif form_label:
+            title = f"{company['name']}: SEC {form} ({fdate}) — {form_label}"
         else:
             title = f"{company['name']}: официальный отчёт SEC Form {form} ({fdate})"
 
@@ -239,13 +331,18 @@ def fetch_sec_filings(company, max_age_days=7, max_items=3):
         link = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/{doc}"
 
         is_earnings_doc = form in ("10-Q", "10-K", "20-F") or "2.02" in codes
-        text_limit = MAX_REPORT_CHARS if is_earnings_doc else MAX_TEXT_CHARS
+        if is_earnings_doc:
+            text_limit = MAX_REPORT_CHARS
+        elif form in SEC_WHALE_FORMS or form in SEC_DILUTION_FORMS:
+            text_limit = 2600
+        else:
+            text_limit = MAX_TEXT_CHARS
 
         snippet = ""
         try:
             time.sleep(0.15)
             doc_html = _http_get_text(link, headers={"User-Agent": SEC_USER_AGENT}, timeout=20)
-            snippet = _extract_sec_body(doc_html, max_chars=text_limit)
+            snippet = _extract_sec_body(doc_html, form=form, max_chars=text_limit)
             # Для 8-K с отчётностью (2.02), пресс-релизом (7.01) или ссылкой на Exhibit 99.1
             # стараемся вытащить сам текст пресс-релиза из Exhibit 99.1 — там все реальные цифры
             wants_exhibit = form.startswith("8-K") and (
@@ -260,10 +357,11 @@ def fetch_sec_filings(company, max_age_days=7, max_items=3):
         except Exception:
             snippet = title
 
+        short_form = form.replace("SCHEDULE ", "SC ")
         item_dict = {
             "title": title,
             "link": link,
-            "source": f"SEC {form}",
+            "source": f"SEC {short_form}",
             "snippet": snippet or title,
             "timestamp": ts,
             "is_official": True,
