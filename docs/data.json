@@ -1,45 +1,65 @@
 {
   "date": "31 декабря",
-  "time": "10:12",
+  "time": "12:37",
   "tz": "CET",
-  "edition": "Утренний брифинг",
-  "updated_ts": 1798708342,
+  "edition": "Дневной брифинг",
+  "updated_ts": 1798717042,
   "earnings_updated_date": "2026-12-31",
-  "fresh_count": 7,
-  "fresh_noise_count": 2,
+  "fresh_count": 4,
+  "fresh_noise_count": 6,
   "top": [
     {
-      "id": "n1798708342_0",
-      "news_key": "ACHR:archer aviation receives faa special airworthiness certificate for midnight",
-      "company": "Archer Aviation",
-      "ticker": "ACHR",
-      "tone": "Позитив",
+      "id": "n1798717042_0",
+      "news_key": "BA:faa orders wing inspections on certain boeing 757s after cracks are detected",
+      "company": "Boeing",
+      "ticker": "BA",
+      "tone": "Риск",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Archer получил спецсертификат летной годности FAA для Midnight"
+      "short_line": "FAA предписала срочные проверки крыльев самолетов Boeing 757"
     },
     {
-      "id": "n1798708342_3",
-      "news_key": "PLTR:uscis palantir order hits $28.8 million under dhs-wide deal",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "tone": "Позитив",
-      "is_official": false,
-      "event_type": "news",
-      "short_line": "Объем заказа Palantir от USCIS достиг 28.8 млн долларов"
-    },
-    {
-      "id": "n1798708342_4",
-      "news_key": "ORCL:oracle could borrow $15.7 billion at 5.5% for openai's chips",
+      "id": "n1798717042_2",
+      "news_key": "ORCL:broadcom to lend oracle up to $15.7b for custom ai chips: report",
       "company": "Oracle",
       "ticker": "ORCL",
       "tone": "Риск",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Oracle может привлечь до 15.7 млрд долларов кредита"
+      "short_line": "Oracle привлекает миллиардный долг на закупку ИИ-чипов"
+    },
+    {
+      "id": "n1798717042_3",
+      "news_key": "CATL:catl-backed autoflight's 2-ton hybrid evtol sets world record with 905.6 km single flight",
+      "company": "CATL",
+      "ticker": "CATL",
+      "tone": "Позитив",
+      "is_official": false,
+      "event_type": "news",
+      "short_line": "Гибридный eVTOL при поддержке CATL установил рекорд дальности"
     }
   ],
   "important": [
+    {
+      "id": "n1798717042_3",
+      "news_key": "CATL:catl-backed autoflight's 2-ton hybrid evtol sets world record with 905.6 km single flight",
+      "company": "CATL",
+      "ticker": "CATL",
+      "currency": "€",
+      "group": "Аккумуляторы (€)",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Гибридный eVTOL при поддержке CATL установил рекорд дальности",
+      "summary": "Поддерживаемый CATL двухтонный гибридный аппарат вертикального взлета и посадки AutoFlight установил мировой рекорд, совершив единичный полет на расстояние 905,6 км.",
+      "source": "CnEVPost",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUGtic2xIeVN5TkJVY2tTUkxYc3hTak1QejAtdmViTW9fVGNHOTlKSGtmN3hJOWgwLWI1ZEhNeXI0RzRnMW5Gdk1VdFIwdVpha2d0X2NxNXEyWWFWV1hORGpabXBMNG9JaVhqY3cwR2k3U1RSaTZXWnpia05SMWlCZVpRSmMweUhrOThVMzBDUVlacHFXXzd5Z0NucGxnZw?oc=5",
+      "published_ts": 1798712472,
+      "edition_date": "31 декабря"
+    },
     {
       "id": "n1798708342_0",
       "news_key": "ACHR:archer aviation receives faa special airworthiness certificate for midnight",
@@ -141,6 +161,26 @@
       "edition_date": "31 декабря"
     },
     {
+      "id": "n1798717042_0",
+      "news_key": "BA:faa orders wing inspections on certain boeing 757s after cracks are detected",
+      "company": "Boeing",
+      "ticker": "BA",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "FAA предписала срочные проверки крыльев самолетов Boeing 757",
+      "summary": "Федеральное управление гражданской авиации США (FAA) выпустило распоряжение о проведении срочных проверок крыльев определенных самолетов Boeing 757 из-за риска обнаружения трещин.",
+      "source": "Aviación al Día",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLVk5d1ZWSzlfeFlhR3QyV05NZlBpbllmeVl2cVZMRkE4bFAzUVczc1RseGFRN0ZQMW0wcUlMemF3MTlBZzVPZUZnYjM0M3pWWDVBM0ExeTJJUHloMzFxWk5jMFo0Qjc3SHpfWkFxZ19BeTFwQ3VjVGVha0pFbkoyVHhRWk55b2RLczFPdk5tSzVxQ3BGUmxwY19YM1k2cTFURHlWSldCSGlZVE94SEJiYk4waFhqbXAwNVHSAb8BQVVfeXFMUHdZaDBxODZlY2JTU1NsQVJFaTYxVGNPNl9FcnRxRmIxXzFzMmFjcW1mV2F1Y2cwVTZ2LXBPcXAwckNOZ2Q2dUowS0RGdHB5MXNXMzNEWGVGZzljTzU4cmdlOUFuTUlGdEI4c3lBMTRlbEZRN2F1MTRDZHN2LUJHd1NoTkJ2dXI2dVdUSnFQWTJCNEVmZUxuRlRvdFVHWE5vdHpYYlM4OWpQMUgtUGg1NWFsQm41QTNwbU1aeFY0SFU?oc=5",
+      "published_ts": 1798680766,
+      "edition_date": "31 декабря"
+    },
+    {
       "id": "n1798708342_4",
       "news_key": "ORCL:oracle could borrow $15.7 billion at 5.5% for openai's chips",
       "company": "Oracle",
@@ -158,6 +198,26 @@
       "source": "Yahoo Finance",
       "link": "https://finance.yahoo.com/technology/ai/articles/oracle-could-borrow-15-7-220739716.html",
       "published_ts": 1798668459,
+      "edition_date": "31 декабря"
+    },
+    {
+      "id": "n1798717042_1",
+      "news_key": "SPCX:elon musk says spacex's anthropic access restored after dispute",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Доступ сотрудников SpaceX к моделям Anthropic восстановлен",
+      "summary": "Илон Маск заявил о восстановлении доступа сотрудников SpaceX к искусственному интеллекту от Anthropic после урегулирования возникшего спора.",
+      "source": "Bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRF81aGU5d2Njb0hPdkRza2VhUDUzLWgwRzJsRUN5Z0FtcFZtaTVPeFZWamxXSE1peHVFUjdOVy1HWUsybzYwdEprWEFHWE9CQmJBVVhGLVVXU2lHbWNLSWs4ajAxWG42SFhXQ3hQS0YwYjByN21SWWlVYkVQU2pHOVdsUU1MdVA4ZnVidTY1WHFmeGNjUGl3SE5CdXJFQkd2ZkJYMTc3TXpkb1JuREV2UFZvODN0SHM1aHpMVXhsa2Q?oc=5",
+      "published_ts": 1798663745,
       "edition_date": "31 декабря"
     },
     {
@@ -265,6 +325,26 @@
       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYkZ6eHJTb2RJY2pNcXZLLVNHTDhzVTYzSkFYZ0lpWEhCRUNrNDRObExaeU5HXzB0UWJuZUwxQ3Q2NXFXNUtjZ0ZiTE9KbFNUcEN2bHFXVlpET2V5dHZiQmdSMlBoNDVLYzNMVXpsQlNUWE90MTVFbnN0SDBiTHVpdGdCRjRNMWJBbXdpYzNLbS1uaWRZMUg2UFRNYVRTNDcwZkRZdlpISE1Ob0RXcXVxUlA5VnZ3bkFZVG9ndU9tLUZ3TTlnQmdOTzZSZkpCWkE?oc=5",
       "published_ts": 1798653705,
       "edition_date": "30 декабря"
+    },
+    {
+      "id": "n1798717042_2",
+      "news_key": "ORCL:broadcom to lend oracle up to $15.7b for custom ai chips: report",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Oracle привлекает миллиардный долг на закупку ИИ-чипов",
+      "summary": "Broadcom планирует предоставить Oracle кредит в размере до 15,7 млрд долларов на покупку заказных чипов для искусственного интеллекта. Сделка увеличивает долговую нагрузку компании для финансирования инфраструктуры под проекты OpenAI.",
+      "source": "Orange County Business Journal",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONVJkNndzUWNzLUJFd3NZemVTRWxIVWx1T196S1oyYTlwcy1YM3RjeWZ5ZkJMdWxvVzBEeE1qVVpqajVCMHF5SnZZS081aF94clZHRVRXOEozaEQ0djNUa3NlTVNadGJDY0N0aUJ5aFprS04zRGYtaENFUElib1dKNmZhc1dWX3phT3FNSlJrTzlHQTM5SkZMS0tWdERTY1RrRHc?oc=5",
+      "published_ts": 1798650081,
+      "edition_date": "31 декабря"
     },
     {
       "id": "n1798641929_5",
@@ -603,73 +683,49 @@
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQNWs3cnN4Qjk3aFFxZXBkeERwUm95b0pHWlRwX0NLekdhdUEtbEM0b0o3ajRseEFMZjRJYVdkd191Rk5Qai1Hd1FORHdGeDJZZGd3WVVjWkFQVDdPVnQ0QmlUVWliQ0NOQU1BT25IWmdiOW9nMUtHeTZlRlFiemQxU1RTXzhwU1lDNG96OFJqQmZIM1o2OFh3?oc=5",
       "published_ts": 1798567928,
       "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798571593_6",
-      "news_key": "SPCX:spacex starship’s first double catch marks start of full reusability - payload space",
-      "company": "SpaceX",
-      "ticker": "SPCX",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Позитив",
-      "is_noise": false,
-      "short_line": "SpaceX совершила первый двойной захват Starship",
-      "summary": "SpaceX успешно осуществила первый двойной перехват элементов системы Starship на стартовом комплексе. Это знаменует практический шаг к полной и быстрой многоразовости космических систем.",
-      "source": "Payload Space",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdXI1X3JUQUhqdnZVX1JBT0lKSXZKSE5HcXViQ2V1QnNKLVhqNzJnOHlGWnhGYnFBeUlDTE9IWExrNVl1ZFVOZ3BNV1plVmNiazJ2dzdwa19PRGFkTzlNaW9VRzFmNGNCSnNKcmZHSUV6R01KQXJVY0Rac2dzRTZjdFVtUE1mTW52ZWx6akJFUUxtbmg2ZENzMA?oc=5",
-      "published_ts": 1798567315,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798571593_0",
-      "news_key": "ACHR:archer aviation is down 62% this year and 12% in the past month. can achr stock get back to $4 by 2028? - yahoo finance",
-      "company": "Archer Aviation",
-      "ticker": "ACHR",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": false,
-      "short_line": "Акции Archer упали на 62% за год",
-      "summary": "Акции компании снизились на 62% с начала года и на 12% за последний месяц. Такое падение усиливает давление инвесторов на фоне неопределенности будущей стоимости бумаг.",
-      "source": "Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcWtidXJXUmd6QTBDcU1qZ1YxQ1g4UzlOa0RoZ0VjT214YVZtMUNfdldQWUJ2WGdzNDA5bEU3Q3g3d0Jpb2JKano3YTJsRlFtSEh5eDhnT1B3Yk5QNG5TUTc5dEppenludmJXMEljUVJFVzFMSmpfaXJDMnVTUjFxODZWSmlCcGdsSnE5OVdGWFZwSERnM1E?oc=5",
-      "published_ts": 1798566868,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798575065_9",
-      "news_key": "CATL:global battery leader catl wants to speed sodium-ion adoption in europe - power magazine",
-      "company": "CATL",
-      "ticker": "CATL",
-      "currency": "€",
-      "group": "Аккумуляторы (€)",
-      "tone": "Позитив",
-      "is_noise": false,
-      "short_line": "CATL и Entech разворачивают хранилища на натрий-ионных батареях в Европе",
-      "summary": "Компания CATL объединяет усилия с Entech для масштабного развертывания систем хранения энергии на натрий-ионных батареях в Европе. Это расширяет присутствие компании на европейском рынке накопителей энергии и укрепляет позиции альтернативных технологий.",
-      "source": "POWER Magazine",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNT2JjT0o2SDNZd2xWei1PTTFOVjZldjR0dEpwN2VleUtZa01nWXJpU2FJaDlYZFBpT2tnQTFNbkFXem9FTmFXRlRlQVltWWtvVkZmVGRBV3JEWVRnVE8wdEFXZlZwdGEybW5Tc0h3dWVQNnJxaHdrazlTMzZzVzlUQ2dsUHB1ZXVzSE1raDZJQktXNy1UVkExdlNVTzd0dw?oc=5",
-      "published_ts": 1798566578,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798575065_5",
-      "news_key": "SPCX:spacex seeks us approval for lunarlink satellite network around moon - reuters",
-      "company": "SpaceX",
-      "ticker": "SPCX",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Позитив",
-      "is_noise": false,
-      "short_line": "SpaceX запросила одобрение сети Lunarlink для Луны",
-      "summary": "SpaceX подала заявку на получение разрешения США для развертывания спутниковой сети Lunarlink из 605 аппаратов вокруг Луны. Проект открывает для компании новые перспективы внеземной космической инфраструктуры.",
-      "source": "Reuters",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNTRSMnZlZkt2WGdEMkVpQ25yWkVxUUQ4emtZRE9IUF8xTmllR1BHOGZjVUdXcVVNZGFOby1qWEp3RHhWWFVTV1hmUVVtWm1OLTZfTFBuMmRLZVExQ25TU2NDeHh5cndkWFVjNjBkUlh5MFFmN0ZlWUtOZFh2a2sxRzI5aW9KbE1PWHhEWk5fZmMxM25HOFpSdW5CZ2lhSVpnZzJBVjY3emZaQQ?oc=5",
-      "published_ts": 1798566487,
-      "edition_date": "29 декабря"
     }
   ],
   "noise": [
+    {
+      "id": "n1798717042_1002",
+      "news_key": "PLTR:dan ives sees 17% upside for palantir stock heading into 2027",
+      "company": "Palantir",
+      "ticker": "PLTR",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Аналитик видит потенциал роста акций Palantir",
+      "summary": "Аналитик Дэн Айвз сохраняет бычий настрой по отношению к Palantir в преддверии 2027 года на фоне высокого спроса на решения в сфере ИИ.",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-sees-17-upside-111352313.html",
+      "published_ts": 1798715632,
+      "edition_date": "31 декабря"
+    },
+    {
+      "id": "n1798717042_1004",
+      "news_key": "XTND:xtend ai robotics (xtnd) stock still looks undervalued despite its 71% slump",
+      "company": "XTEND AI Robotics",
+      "ticker": "XTND",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Оценка стоимости акций Xtend AI Robotics после падения",
+      "summary": "Аналитический материал рассматривает текущую оценку компании на фоне снижения котировок на 71%.",
+      "source": "Simply Wall St",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMTlLUml5S0x1VHozNmJHeEVSYkREOUNFcGY1RmNRQ092UEFOUV93a0ZVWHdOUWc1a3c4ZHRiaUhVMS1QRWdYVHRjbVc5ZGZOUURwcERlTDlYMzU4ZkR1c25ZcTQwOUNfZnJYNUc3Q2xObmJGNVlpRzNWdFM3RnNKd0JBbG5XUlRoTzZtTkMtR3FUQXBycnRLbU1jTEUwQU1BMTh5TWhNOHNwUkk4ZlpRdll5QzAwTm45UWJ0N3dfSGhvdmx4WHBrTF9kX1BXTkxxSXpjQVZn0gHbAUFVX3lxTFBsYmFMTEdDOFVoSlZHekItSTB4UUtaVEVRSksxSFFsMUhQaDhaZllTQ1hUTTk0N1RPOUNaOEo1aG9wclNKVzBEZWJaTEtvU3NONmd4UndJN3Nnc0V3V09DSG1vcWttd2JQOG01UDRwYkNkU1lOVEQ2Q3FySnE3bnNpZnZaTUdxWnU4ejlWdkV6M05lTVVOZ3llYWpjRnJfczR2c3VNT3lJQVBnYmpfYWRSNGhraHlVZjVFdmlzTnk2cXJOV0xBZnZvVmpreGJ5MHh3by1PRVJoTm8tVQ?oc=5",
+      "published_ts": 1798711686,
+      "edition_date": "31 декабря"
+    },
     {
       "id": "n1798661597_1002",
       "news_key": "XTND:inside the merger, third quarter results and segment revenue: xtend ai robotics (nyse:xtnd) stock actively traded today",
@@ -731,6 +787,26 @@
       "edition_date": "30 декабря"
     },
     {
+      "id": "n1798717042_1001",
+      "news_key": "SPCE:top 5 cheap stocks in short sellers' sights: what lies ahead for faraday future (nasdaq:ffai), cable one (otc:cabo), xerox (nasdaq:xrx), virgin galactic (nyse:spce) and eos energy (nasdaq:eose)?",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Virgin Galactic в поле зрения шортистов",
+      "summary": "Акции Virgin Galactic попали в поле зрения продавцов коротких позиций наряду с другими дешевыми бумагами.",
+      "source": "Kalkine",
+      "link": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOR2t0OEFWcFZwc0NENVBtLUlUd25SYjQzX0lWd1dGZ00xTXdkYTRxY2FPTUJEUDlKOVhNUkFwdlB5X0xZVVYtOFk4d2g4REFqaGFVYzhfMnE0TExTWXpZMVVCR3dxbzNuNWMwQjA1STJ4WmdTdUUzbzRDOEZoTjVLVUtjUml4dnVmbmsyajZYbGpqMERGNWVRYXNvN2xGMjIzZjZmdTA4cVZLSjFXeHBlQzF3VXRVYmZtRVdOdVJiNU05NWdYaEQ4UVBtUVpxdXJ2b2JWZU9wZTZNbS1Xcm1pUG9La2VGNjVLMDhzMVZWdzBma3I2djJ2Q0tDeVJzOEpwMG91dTRJUURONjJCNEpEcDctaWc3ZFd1NDUwUVhnSUdTY1RTaEZtbjQ3bkR0YUJmaFFhd0MxR25HZw?oc=5",
+      "published_ts": 1798647180,
+      "edition_date": "31 декабря"
+    },
+    {
       "id": "n1798708342_1000",
       "news_key": "SPCE:which risks keep short sellers circling virgin galactic (nyse:spce) at usd 1.09?",
       "company": "Virgin Galactic",
@@ -748,6 +824,26 @@
       "source": "Kalkine",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVTl6Sm5rbEVVcUNsc2hFeHpnTE9kVkpuMkVIVWE0dU5oVWhZbm5vNV9VaDBPZERWMG9uQXc4NzVYeml3RWdYZTdIWjR1U2dWSlBETzZPdDc3XzFhRVA0Qmp0ZWxUVlB3dWJMdTYyQWV4c0FVQ1dLdVlaOVlfaVhuZG85ajJVMktIZlFCdnZYTjJoU2YwSzY2anUyajVoMEJZZTRRTHcwWmhrc2ZnVlBSazVxUjlHUQ?oc=5",
       "published_ts": 1798647180,
+      "edition_date": "31 декабря"
+    },
+    {
+      "id": "n1798717042_1005",
+      "news_key": "T:how a roth ira could save retirees $4,110 a year in taxes on pfizer and at&t dividends",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Налоговое планирование дивидендов AT&T через счета Roth IRA",
+      "summary": "Публикация рассматривает возможности снижения налоговой нагрузки на дивиденды компании с помощью пенсионных счетов.",
+      "source": "24/7 Wall St.",
+      "link": "https://247wallst.com/investing/2026/12/30/how-a-roth-ira-could-save-retirees-4110-a-year-in-taxes-on-pfizer-and-att-dividends/",
+      "published_ts": 1798643820,
       "edition_date": "31 декабря"
     },
     {
@@ -919,72 +1015,6 @@
       "source": "Yahoo Finance",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcWtidXJXUmd6QTBDcU1qZ1YxQ1g4UzlOa0RoZ0VjT214YVZtMUNfdldQWUJ2WGdzNDA5bEU3Q3g3d0Jpb2JKano3YTJsRlFtSEh5eDhnT1B3Yk5QNG5TUTc5dEppenludmJXMEljUVJFVzFMSmpfaXJDMnVTUjFxODZWSmlCcGdsSnE5OVdGWFZwSERnM1E?oc=5",
       "published_ts": 1798566868,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798621994_1002",
-      "news_key": "SPCE:why is virgin galactic (nyse:spce) drawing bearish bets on 33.83% of its float?",
-      "company": "Virgin Galactic",
-      "ticker": "SPCE",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": true,
-      "is_top": false,
-      "short_line": "Высокий уровень открытых коротких позиций по акциям",
-      "summary": "Доля коротких позиций по бумагам Virgin Galactic достигла 33.83% от общего объема акций в свободном обращении.",
-      "source": "kalkine.ca",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUlB2c0pvWHg2YVdzX21jUy13bVdIRGZRSEdHNTNORXV0dFVTSjRBQjFPZlozQ05pUjNobmt2S2pmeHB4LXVrZVByMldjdzFZSFFVYVA1RUtUTHBzOVRna1FxYUdRMk9yaVNXRGp5VlROLVF2Q2xfMHQ3UEJtY2dCZTJIbWxvR2JLMnIxT2RqalJleEtVaVI3R19pbF94MWlZUzN0QzFEb3dUYXp5R3c?oc=5",
-      "published_ts": 1798566180,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798575065_1001",
-      "news_key": "SPCE:why are bears piling into virgin galactic (nyse:spce) with a 33.83% float short? - kalkine",
-      "company": "Virgin Galactic",
-      "ticker": "SPCE",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "short_line": "Высокая доля коротких позиций по акциям",
-      "summary": "Объем коротких позиций по акциям Virgin Galactic достиг 33,83% от свободного обращения. Высокий интерес шортистов отражает сохраняющийся скептицизм рынка в отношении бизнес-модели компании.",
-      "source": "Kalkine",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObzl0R0JFaVNiTzNpZnRlTVRWWGN2Y0d5UHI5d0FGWVd0SnhDajkxeXNjWWNCREUzT0haU3RkNzVVSU9vVFlyYmZMTEdkVVRNWV9kdVRHUmNRc2FmWDZreXdCVXp6VFlPQVRacm1XMHV2N3ZFYmNrUWZKQ2pqbm03WHlYRk1FdEJpbi1ERUN2b3NRMjJZejFHWnU3TGE1emhncE53RVhLUThSOWM5LTNZQmJFbk8?oc=5",
-      "published_ts": 1798566060,
-      "edition_date": "29 декабря"
-    },
-    {
-      "id": "n1798621994_1003",
-      "news_key": "PLTR:palantir's market cap has reached $500 billion. could it hit $1 trillion in 2027?",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "is_top": false,
-      "short_line": "Обсуждения рыночной капитализации Palantir на горизонте 2027 года",
-      "summary": "Аналитики и инвесторы публикуют спекулятивные мнения о возможном росте капитализации компании до 1 триллиона долларов к 2027 году.",
-      "source": "The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa0hNUDV4dUswZHhITkdIbkJUR09VRjc2Y2ZIVFliZWwxdnUySF80TlhlVV9Rd2ZVam9rRDYzR3FvSm5fYllfLU9ZRFlTYklpSUx5VTFwODZRb01IS3AxdmU0aVFEdm0tc0JMSFNsWWZPMTJTekFERTlpOVBIbXZ0QnhCQTZMMWxHR3Q2M1ZyTTBJLUgxeS1SR1FKSUVWaW5jcG9XNUFyN1lIZUIzaFRkdnpJWlJFNi04VFBTWnp6OVVlVFpz?oc=5",
-      "published_ts": 1798561381,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798575065_1002",
-      "news_key": "PLTR:michael burry just shorted palantir at $208. jpmorgan sees $262. i’m still buying - yahoo finance",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "short_line": "Разногласия аналитиков и инвесторов относительно перспектив Palantir",
-      "summary": "Аналитики и инвесторы расходятся в оценках Palantir, включая сообщения о коротких позициях Майкла Бьюрри и целевых ценах JPMorgan. Эти мнения отражают высокую волатильность ожиданий рынка относительно будущей капитализации компании.",
-      "source": "Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMW1pWWdhcEg5T1JKWXVjajlESEZPUWlUU0k1ZVdpbm5mRlpnSWVPeFRSVXgxcVZicnhZNk8xUDJQVnhGX0dlODIteUlRU3p0WWMxQTlYNVR5ZEswb0EzSWdwQU9aQlZkeFlqWE1XQzNMZ2RXNzk0b29fcjZEMnRpMWYxVFhGOWxuY3NfbU9Gc2JSeGZleDRMdlpMMlczbXd1Z1E?oc=5",
-      "published_ts": 1798559853,
       "edition_date": "29 декабря"
     }
   ],
@@ -1277,7 +1307,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 3,
+      "news_count": 2,
       "noise_count": 2
     },
     {
@@ -1568,7 +1598,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 7,
       "noise_count": 1
     },
     {
@@ -2442,7 +2472,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 1,
-      "noise_count": 6
+      "noise_count": 5
     },
     {
       "ticker": "SPCX",
@@ -2732,7 +2762,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 4,
+      "news_count": 3,
       "noise_count": 0
     },
     {
@@ -3024,7 +3054,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 4,
-      "noise_count": 2
+      "noise_count": 1
     },
     {
       "ticker": "UMAC",
@@ -3606,7 +3636,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 0,
-      "noise_count": 1
+      "noise_count": 2
     },
     {
       "ticker": "ORCL",
@@ -3896,7 +3926,7 @@
         "period": "период до фев 2027",
         "source": "Календарь биржи"
       },
-      "news_count": 8,
+      "news_count": 9,
       "noise_count": 2
     },
     {
@@ -4188,7 +4218,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 3,
-      "noise_count": 2
+      "noise_count": 3
     },
     {
       "ticker": "ACTI",

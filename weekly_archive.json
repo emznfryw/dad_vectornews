@@ -1,5 +1,21 @@
 [
   {
+    "news_key": "CATL:catl-backed autoflight's 2-ton hybrid evtol sets world record with 905.6 km single flight",
+    "ticker": "CATL",
+    "company": "CATL",
+    "group": "Аккумуляторы (€)",
+    "tone": "Позитив",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "Гибридный eVTOL при поддержке CATL установил рекорд дальности",
+    "summary": "Поддерживаемый CATL двухтонный гибридный аппарат вертикального взлета и посадки AutoFlight установил мировой рекорд, совершив единичный полет на расстояние 905,6 км.",
+    "source": "CnEVPost",
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUGtic2xIeVN5TkJVY2tTUkxYc3hTak1QejAtdmViTW9fVGNHOTlKSGtmN3hJOWgwLWI1ZEhNeXI0RzRnMW5Gdk1VdFIwdVpha2d0X2NxNXEyWWFWV1hORGpabXBMNG9JaVhqY3cwR2k3U1RSaTZXWnpia05SMWlCZVpRSmMweUhrOThVMzBDUVlacHFXXzd5Z0NucGxnZw?oc=5",
+    "published_ts": 1798712472,
+    "edition_date": "31 декабря"
+  },
+  {
     "news_key": "ACHR:archer aviation receives faa special airworthiness certificate for midnight",
     "ticker": "ACHR",
     "company": "Archer Aviation",
@@ -80,6 +96,22 @@
     "edition_date": "31 декабря"
   },
   {
+    "news_key": "BA:faa orders wing inspections on certain boeing 757s after cracks are detected",
+    "ticker": "BA",
+    "company": "Boeing",
+    "group": "Авиация и космос",
+    "tone": "Риск",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "FAA предписала срочные проверки крыльев самолетов Boeing 757",
+    "summary": "Федеральное управление гражданской авиации США (FAA) выпустило распоряжение о проведении срочных проверок крыльев определенных самолетов Boeing 757 из-за риска обнаружения трещин.",
+    "source": "Aviación al Día",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLVk5d1ZWSzlfeFlhR3QyV05NZlBpbllmeVl2cVZMRkE4bFAzUVczc1RseGFRN0ZQMW0wcUlMemF3MTlBZzVPZUZnYjM0M3pWWDVBM0ExeTJJUHloMzFxWk5jMFo0Qjc3SHpfWkFxZ19BeTFwQ3VjVGVha0pFbkoyVHhRWk55b2RLczFPdk5tSzVxQ3BGUmxwY19YM1k2cTFURHlWSldCSGlZVE94SEJiYk4waFhqbXAwNVHSAb8BQVVfeXFMUHdZaDBxODZlY2JTU1NsQVJFaTYxVGNPNl9FcnRxRmIxXzFzMmFjcW1mV2F1Y2cwVTZ2LXBPcXAwckNOZ2Q2dUowS0RGdHB5MXNXMzNEWGVGZzljTzU4cmdlOUFuTUlGdEI4c3lBMTRlbEZRN2F1MTRDZHN2LUJHd1NoTkJ2dXI2dVdUSnFQWTJCNEVmZUxuRlRvdFVHWE5vdHpYYlM4OWpQMUgtUGg1NWFsQm41QTNwbU1aeFY0SFU?oc=5",
+    "published_ts": 1798680766,
+    "edition_date": "31 декабря"
+  },
+  {
     "news_key": "ORCL:oracle could borrow $15.7 billion at 5.5% for openai's chips",
     "ticker": "ORCL",
     "company": "Oracle",
@@ -93,6 +125,22 @@
     "source": "Yahoo Finance",
     "link": "https://finance.yahoo.com/technology/ai/articles/oracle-could-borrow-15-7-220739716.html",
     "published_ts": 1798668459,
+    "edition_date": "31 декабря"
+  },
+  {
+    "news_key": "SPCX:elon musk says spacex's anthropic access restored after dispute",
+    "ticker": "SPCX",
+    "company": "SpaceX",
+    "group": "Авиация и космос",
+    "tone": "Позитив",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "Доступ сотрудников SpaceX к моделям Anthropic восстановлен",
+    "summary": "Илон Маск заявил о восстановлении доступа сотрудников SpaceX к искусственному интеллекту от Anthropic после урегулирования возникшего спора.",
+    "source": "Bloomberg.com",
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRF81aGU5d2Njb0hPdkRza2VhUDUzLWgwRzJsRUN5Z0FtcFZtaTVPeFZWamxXSE1peHVFUjdOVy1HWUsybzYwdEprWEFHWE9CQmJBVVhGLVVXU2lHbWNLSWs4ajAxWG42SFhXQ3hQS0YwYjByN21SWWlVYkVQU2pHOVdsUU1MdVA4ZnVidTY1WHFmeGNjUGl3SE5CdXJFQkd2ZkJYMTc3TXpkb1JuREV2UFZvODN0SHM1aHpMVXhsa2Q?oc=5",
+    "published_ts": 1798663745,
     "edition_date": "31 декабря"
   },
   {
@@ -174,6 +222,22 @@
     "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYkZ6eHJTb2RJY2pNcXZLLVNHTDhzVTYzSkFYZ0lpWEhCRUNrNDRObExaeU5HXzB0UWJuZUwxQ3Q2NXFXNUtjZ0ZiTE9KbFNUcEN2bHFXVlpET2V5dHZiQmdSMlBoNDVLYzNMVXpsQlNUWE90MTVFbnN0SDBiTHVpdGdCRjRNMWJBbXdpYzNLbS1uaWRZMUg2UFRNYVRTNDcwZkRZdlpISE1Ob0RXcXVxUlA5VnZ3bkFZVG9ndU9tLUZ3TTlnQmdOTzZSZkpCWkE?oc=5",
     "published_ts": 1798653705,
     "edition_date": "30 декабря"
+  },
+  {
+    "news_key": "ORCL:broadcom to lend oracle up to $15.7b for custom ai chips: report",
+    "ticker": "ORCL",
+    "company": "Oracle",
+    "group": "Технологии и телеком",
+    "tone": "Риск",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "Oracle привлекает миллиардный долг на закупку ИИ-чипов",
+    "summary": "Broadcom планирует предоставить Oracle кредит в размере до 15,7 млрд долларов на покупку заказных чипов для искусственного интеллекта. Сделка увеличивает долговую нагрузку компании для финансирования инфраструктуры под проекты OpenAI.",
+    "source": "Orange County Business Journal",
+    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONVJkNndzUWNzLUJFd3NZemVTRWxIVWx1T196S1oyYTlwcy1YM3RjeWZ5ZkJMdWxvVzBEeE1qVVpqajVCMHF5SnZZS081aF94clZHRVRXOEozaEQ0djNUa3NlTVNadGJDY0N0aUJ5aFprS04zRGYtaENFUElib1dKNmZhc1dWX3phT3FNSlJrTzlHQTM5SkZMS0tWdERTY1RrRHc?oc=5",
+    "published_ts": 1798650081,
+    "edition_date": "31 декабря"
   },
   {
     "news_key": "ORCL:oracle's bbb- rating leaves no cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
