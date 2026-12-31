@@ -123,12 +123,12 @@ def is_scheduled_slot(now=None):
 
 
 def is_weekly_scheduled_slot(now=None):
-    """Воскресенье 19:00 по Стокгольму (окно [-5, +50] мин, работает и в CET, и в CEST)."""
+    """Воскресенье 19:00 по Стокгольму (окно [-5, +54] мин, работает и в CET, и в CEST)."""
     current = now or datetime.now(TIMEZONE)
     if current.weekday() != 6:
         return False
     now_min = current.hour * 60 + current.minute
-    return -5 <= (now_min - WEEKLY_SLOT_MINUTES) <= 50
+    return -5 <= (now_min - WEEKLY_SLOT_MINUTES) <= 54
 
 
 def get_edition_info():
@@ -323,16 +323,18 @@ MARKET_BENCHMARKS = [
 
 def fetch_market_context(prev_context=None):
     """
-    Забираем 5 рыночных ориентиров (индексы + курсы к шведской кроне) за 2 месяца (0% ИИ):
+    Забираем 5 рыночных ориентиров (индексы + курсы к шведской кроне) за 3 месяца (0% ИИ):
     - 1Д (%) — точное изменение к прошлой сессии;
-    - 1М (%) — точное изменение за 30 календарных дней (критично для USD/SEK и сравнения с рынком);
+    - 1Н (%) — точное изменение за 6 торговых точек (синхронно с графиком 1Н);
+    - 1М (%) — точное изменение за 30 календарных дней (синхронно с графиком 1М);
+    - 3М (%) — точное изменение за 3 месяца (синхронно с графиком 3М);
     - history (последние 12 торговых дней) — база для точного недельного расчёта в Воскресной сводке.
     """
     prev_by_sym = {item.get("symbol"): item for item in (prev_context or []) if isinstance(item, dict)}
     results = []
     for item in MARKET_BENCHMARKS:
         sym = item["symbol"]
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&range=2mo"
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&range=3mo"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         entry = None
         try:
@@ -384,6 +386,14 @@ def fetch_market_context(prev_context=None):
             prev_close = hist[-2][1] if len(hist) >= 2 else meta.get("chartPreviousClose")
             chg_1d = ((price - prev_close) / prev_close * 100.0) if (price and prev_close) else 0.0
 
+            # Изменение за 1 неделю (6 торговых точек — синхронно с графиком 1Н)
+            base_1w_price = hist[-6][1] if len(hist) >= 6 else (hist[0][1] if hist else None)
+            chg_1w = (
+                round((price - base_1w_price) / base_1w_price * 100.0, 2)
+                if (price and base_1w_price)
+                else None
+            )
+
             # Изменение за 1 месяц (~30 календарных дней: берём последнюю точку <= market_day - 30d)
             target_1m_day = market_day - timedelta(days=30)
             base_1m_days = [d for d in ordered_days if d <= target_1m_day]
@@ -401,6 +411,14 @@ def fetch_market_context(prev_context=None):
                 else None
             )
 
+            # Изменение за 3 месяца (от старта 3-месячного окна — синхронно с графиком 3М)
+            base_3m_price = hist[0][1] if len(hist) >= 25 else None
+            chg_3m = (
+                round((price - base_3m_price) / base_3m_price * 100.0, 2)
+                if (price and base_3m_price)
+                else None
+            )
+
             if price is not None:
                 entry = {
                     "symbol": sym,
@@ -409,7 +427,9 @@ def fetch_market_context(prev_context=None):
                     "kind": item["kind"],
                     "price": round(float(price), 4),
                     "change_pct": round(float(chg_1d), 2),
+                    "change_1w_pct": chg_1w,
                     "change_1m_pct": chg_1m,
+                    "change_3m_pct": chg_3m,
                     "market_ts": mts,
                     "history": hist[-12:],
                 }
@@ -479,14 +499,40 @@ def format_market_line_telegram(items, pct_key="change_pct", prefix="Рынок"
     return f"{prefix}: " + " · ".join(parts)
 
 
+MIN_LIQUID_TURNOVER = {
+    "$": 250_000,
+    "€": 230_000,
+    "kr": 2_500_000,
+}
+
+
+def is_liquid_turnover(currency, turnover):
+    """Отсекаем тонкий стакан (например, Франкфурт C7A0.F на €67K или шведский микрокап) от ложных всплесков объёма."""
+    if turnover is None:
+        return False
+    try:
+        val = float(turnover)
+    except (TypeError, ValueError):
+        return False
+    min_req = MIN_LIQUID_TURNOVER.get(currency, 250_000)
+    return val >= min_req
+
+
 def format_volume_surge_line_telegram(quotes):
-    """Если по какой-то бумаге закрылся аномальный объём >= 2.0× — добавляем 1 короткую строку-радар."""
+    """Если по ликвидной бумаге закрылся аномальный объём >= 2.0× — добавляем 1 короткую строку-радар."""
     surges = []
     for comp in COMPANIES:
         t = comp["ticker"]
+        cur = comp.get("currency", "$")
         q = (quotes or {}).get(t) or {}
         ratio = q.get("volume_ratio")
-        if not q.get("volume_partial") and ratio is not None and ratio >= 2.0:
+        turnover = q.get("turnover")
+        if (
+            not q.get("volume_partial")
+            and ratio is not None
+            and ratio >= 2.0
+            and is_liquid_turnover(cur, turnover)
+        ):
             surges.append((ratio, t, q.get("change_pct")))
     if not surges:
         return ""
@@ -721,6 +767,68 @@ def should_promote_to_important(
     return False, None
 
 
+STORY_STOP_WORDS = {
+    # English generic / filler
+    "the", "and", "for", "with", "that", "this", "from", "over", "after", "into",
+    "about", "under", "more", "than", "says", "said", "report", "reports", "reported",
+    "stock", "stocks", "share", "shares", "company", "could", "would", "will", "amid",
+    "near", "some", "have", "been", "were", "their", "they", "what", "when", "where",
+    "which", "while", "just", "also", "back", "still", "days", "week", "year", "years",
+    "month", "million", "billion", "state", "states", "news", "update", "market",
+    "parts", "less", "away", "getting", "major", "certain", "multiple", "according",
+    "deal", "agreement", "order", "orders", "plans", "says", "could", "slips",
+    # Company names (ticker already scopes comparison!)
+    "boeing", "oracle", "palantir", "archer", "aviation", "virgin", "galactic",
+    "spacex", "unusual", "machines", "xtend", "robotics", "active", "biotech",
+    "xbrane", "biopharma", "catl", "vertical", "aerospace", "mobility", "tesla", "at&t",
+    # Russian generic / filler
+    "для", "под", "при", "без", "над", "что", "как", "или", "его", "это", "уже", "все",
+    "акци", "компан", "рынк", "котиров", "доллар", "млрд", "млн", "миллиа", "миллио",
+    "фон", "фоне", "посл", "может", "через", "такж", "данн", "сша", "год", "года",
+    "нов", "крупн", "новост", "сообщ", "заяв", "провед", "рассматр", "привле",
+    "участ", "выпуск", "работ", "итог", "рамк", "ряде", "часть", "более", "менее",
+    "размер", "закупк", "связи", "самоле", "контра", "объем", "затрат", "капита",
+    "сделк", "рыноч", "информ", "текущ", "сторон", "основ", "различ", "против",
+}
+
+STORY_CONCEPT_ALIASES = {
+    # Кросс-языковые и синонимичные якоря для склейки пересказов одного события
+    "inspections": "inspect", "inspection": "inspect", "checks": "inspect", "провер": "inspect",
+    "cracks": "crack", "crack": "crack", "трещин": "crack", "дефект": "crack",
+    "wings": "wing", "wing": "wing", "крыл": "wing",
+    "757s": "757", "757-200": "757",
+    "broadcom": "broadcom", "openai": "openai", "jalapeno": "jalapeno", "jalapeño": "jalapeno",
+    "chips": "chip", "chip": "chip", "чип": "chip",
+    "loan": "debt", "borrow": "debt", "borrowing": "debt", "lend": "debt",
+    "кредит": "debt", "заем": "debt", "заём": "debt", "долг": "debt",
+    "copper": "copper", "медн": "copper",
+    "landlines": "landline", "landline": "landline", "телефон": "landline",
+    "settlement": "settle", "урегулир": "settle",
+    "attorneys": "ag_law", "attorney": "ag_law", "ag": "ag_law", "прокурор": "ag_law", "генпрокурор": "ag_law",
+    "breach": "breach", "breaches": "breach",
+    "anthropic": "anthropic",
+    "autoflight": "autoflight", "905": "905",
+    "entech": "entech", "sodium": "sodium", "натри": "sodium",
+    "pentagon": "pentagon", "пентагон": "pentagon",
+    "tinci": "tinci", "electrolyte": "electrolyte", "электролит": "electrolyte",
+    "uscis": "uscis", "maven": "maven",
+    "burry": "burry", "бьюрр": "burry",
+    "midnight": "midnight", "airworthiness": "airworth", "годност": "airworth",
+}
+
+TIER1_SOURCES = {
+    "reuters",
+    "bloomberg",
+    "bloomberg.com",
+    "wsj",
+    "financial times",
+    "cnbc",
+    "yahoo finance",
+    "di.se",
+    "dagens industri",
+}
+
+
 def _short_sig(card):
     raw = (card.get("short_line") or "").lower().strip()
     cleaned = re.sub(r"[^a-zа-яё0-9]+", " ", raw).strip()
@@ -729,10 +837,125 @@ def _short_sig(card):
     return f"{card.get('ticker', '')}:{cleaned}"
 
 
+def _extract_tokens_from_text(text, ticker=""):
+    """Извлекаем очищенные смысловые токены и канонические якоря из короткого текста."""
+    blob = (text or "").lower().replace("ё", "е")
+    t_low = (ticker or "").lower()
+    tokens = set()
+    for word in re.findall(r"[a-zа-я0-9][a-zа-я0-9.\-]{1,}", blob):
+        w = word.strip(".-")
+        if len(w) < 2 or w == t_low:
+            continue
+        if w in STORY_CONCEPT_ALIASES:
+            tokens.add(STORY_CONCEPT_ALIASES[w])
+            continue
+        if len(w) < 3:
+            continue
+        # Числовые якоря (757, 15, 59, 905 и т.п.)
+        if re.fullmatch(r"\d+(?:\.\d+)?[bm]?", w):
+            num_core = re.sub(r"[bm]$", "", w).split(".")[0]
+            if len(num_core) >= 2 and num_core not in ("10", "20", "2025", "2026", "2027"):
+                tokens.add(num_core)
+            continue
+
+        mapped = None
+        for prefix, canonical in STORY_CONCEPT_ALIASES.items():
+            if len(prefix) >= 3 and w.startswith(prefix):
+                mapped = canonical
+                break
+        if mapped:
+            tokens.add(mapped)
+            continue
+
+        stem = w[:6] if len(w) > 6 else w
+        if w in STORY_STOP_WORDS or stem in STORY_STOP_WORDS:
+            continue
+        tokens.add(stem)
+    return tokens
+
+
+def _story_tokens(card):
+    """Раздельно достаём токены английского оригинала (news_key) и русской выжимки (short_line + summary)."""
+    ticker = (card.get("ticker") or "").lower()
+    raw_key = str(card.get("news_key") or "")
+    en_title = raw_key.split(":", 1)[1] if ":" in raw_key else raw_key
+    ru_head = str(card.get("short_line") or "")
+    ru_full = f"{ru_head} {str(card.get('summary') or '')[:190]}"
+    en_tok = _extract_tokens_from_text(en_title, ticker)
+    ru_tok = _extract_tokens_from_text(ru_head, ticker)
+    all_tok = en_tok | _extract_tokens_from_text(ru_full, ticker)
+    return en_tok, ru_tok, all_tok
+
+
+def _is_same_story(card_a, card_b, max_gap_sec=72 * 3600):
+    """Определяем, пересказывают ли две карточки одного тикера одно и то же событие в пределах 72ч."""
+    if (card_a.get("ticker") or "") != (card_b.get("ticker") or ""):
+        return False
+
+    # Два разных официальных документа SEC / MFN / CATL никогда не склеиваем между собой
+    if card_a.get("is_official") and card_b.get("is_official"):
+        return (card_a.get("news_key") or "") == (card_b.get("news_key") or "")
+
+    # Реальный квартальный отчёт (earnings) не склеиваем с обычной новостной заметкой
+    if (card_a.get("event_type") == "earnings") != (card_b.get("event_type") == "earnings"):
+        return False
+
+    ts_a = int(card_a.get("published_ts") or 0)
+    ts_b = int(card_b.get("published_ts") or 0)
+    if ts_a and ts_b and abs(ts_a - ts_b) > max_gap_sec:
+        return False
+
+    sig_a = _short_sig(card_a)
+    if sig_a and sig_a == _short_sig(card_b):
+        return True
+
+    en_a, ru_a, all_a = _story_tokens(card_a)
+    en_b, ru_b, all_b = _story_tokens(card_b)
+
+    # 1) Сравнение чистых английских заголовков (устойчиво для любых новых историй без словарей)
+    if en_a and en_b:
+        en_inter = en_a & en_b
+        en_min = min(len(en_a), len(en_b))
+        if len(en_inter) >= 3 and (len(en_inter) / en_min) >= 0.42:
+            return True
+        if len(en_inter) >= 2 and en_min <= 4 and (len(en_inter) / en_min) >= 0.50:
+            return True
+        # Два редких смысловых якоря (например, copper+landline или settle+ag_law)
+        canonical_vals = set(STORY_CONCEPT_ALIASES.values())
+        if len(en_inter & canonical_vals) >= 2:
+            return True
+
+    # 2) Сравнение коротких русских заголовков
+    if ru_a and ru_b:
+        ru_inter = ru_a & ru_b
+        if len(ru_inter) >= 3 and (len(ru_inter) / min(len(ru_a), len(ru_b))) >= 0.45:
+            return True
+
+    # 3) Общее пересечение по заголовку + выжимке (нужно минимум 4 значимых слова)
+    if len(all_a) >= 4 and len(all_b) >= 4:
+        all_inter = all_a & all_b
+        if len(all_inter) >= 4 and (len(all_inter) / min(len(all_a), len(all_b))) >= 0.30:
+            return True
+
+    return False
+
+
+def _card_quality_rank(card):
+    """При выборе лучшей карточки из дублей предпочитаем официальный документ → деловые СМИ → свежесть."""
+    src_low = clean_source_name(card.get("source")).lower()
+    is_tier1 = 1 if src_low in TIER1_SOURCES else 0
+    return (
+        1 if card.get("is_official") else 0,
+        1 if card.get("event_type") in ("earnings", "speech") else 0,
+        is_tier1,
+        int(card.get("published_ts") or 0),
+        len(card.get("summary") or ""),
+    )
+
+
 def merge_cards_clean(fresh, old, limit):
-    """Сливаем карточки без дублей (по ключу, точному short_line за 48ч и чистим source)."""
+    """Сливаем карточки без дублей (по ключу, точному short_line и смысловым токенам за 72ч) и чистим source."""
     seen_keys = set()
-    by_sig = {}
     by_source_ts = set()
     merged = []
     for raw_card in fresh + old:
@@ -751,22 +974,22 @@ def merge_cards_clean(fresh, old, limit):
         )
         if src_ts_key and src_ts_key in by_source_ts:
             continue
-        sig = _short_sig(card)
-        if sig and sig in by_sig:
-            prev_idx = by_sig[sig]
-            prev_card = merged[prev_idx]
-            time_gap = abs(pub_ts - int(prev_card.get("published_ts") or 0))
-            if time_gap <= 48 * 3600:
-                # Если новая карточка — официальный первоисточник, заменяем ею обычную СМИ-заметку
-                if card.get("is_official") and not prev_card.get("is_official"):
-                    merged[prev_idx] = card
-                    seen_keys.add(key)
-                continue
+
+        dup_idx = None
+        for idx, prev_card in enumerate(merged):
+            if _is_same_story(card, prev_card):
+                dup_idx = idx
+                break
+
+        if dup_idx is not None:
+            if _card_quality_rank(card) > _card_quality_rank(merged[dup_idx]):
+                merged[dup_idx] = card
+            seen_keys.add(key)
+            continue
+
         seen_keys.add(key)
         if src_ts_key:
             by_source_ts.add(src_ts_key)
-        if sig:
-            by_sig[sig] = len(merged)
         merged.append(card)
     merged.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
     return merged[:limit]
@@ -1483,6 +1706,18 @@ def send_telegram(token, chat_id, blocks, webapp_url=None):
                 raise
 
 
+def send_telegram_many(token, chat_ids, blocks, webapp_url=None):
+    """Изолированная отправка всем получателям: сбой у одного чата не ломает доставку остальным и сохранение памяти."""
+    delivered = 0
+    for idx, chat_id in enumerate(chat_ids, 1):
+        try:
+            send_telegram(token, chat_id, blocks, webapp_url=webapp_url)
+            delivered += 1
+        except Exception as err:
+            print(f"  Не удалось отправить получателю #{idx} ({err})")
+    return delivered
+
+
 def pack_blocks(blocks, limit):
     """Склеиваем блоки в сообщения длиной до limit символов, не разрывая блок пополам."""
     parts = []
@@ -1546,23 +1781,22 @@ def update_weekly_archive(cards):
         "edition_date",
     )
 
-    merged = []
-    seen_keys = set()
+    raw_pool = []
     for card in list(cards or []) + existing:
         if not isinstance(card, dict) or card.get("is_noise"):
             continue
         ts = int(card.get("published_ts") or 0)
         if ts and ts < cutoff_ts:
             continue
-        key = card.get("news_key") or card.get("link") or card.get("summary")
-        if not key or key in seen_keys:
-            continue
-        seen_keys.add(key)
-        merged.append({k: card.get(k) for k in compact_keys if card.get(k) is not None})
+        raw_pool.append(card)
 
-    merged.sort(key=lambda c: c.get("published_ts", 0), reverse=True)
+    deduped = merge_cards_clean([], raw_pool, MAX_WEEKLY_ARCHIVE)
+    compact = [
+        {k: card.get(k) for k in compact_keys if card.get(k) is not None}
+        for card in deduped
+    ]
     with open(WEEKLY_ARCHIVE_FILE, "w", encoding="utf-8") as file:
-        json.dump(merged[:MAX_WEEKLY_ARCHIVE], file, ensure_ascii=False, indent=2)
+        json.dump(compact, file, ensure_ascii=False, indent=2)
 
 
 def _format_price_text(price, currency):
@@ -2069,16 +2303,39 @@ def run_weekly_digest(send_telegram_flag=True, scheduled_mode=False, force_mode=
             print(f"Недельная сводка за {current_week_id} уже отправлена ранее — пропускаю повтор.")
             return
 
-    # Подтягиваем свежие котировки (100% актуальные закрытия пятницы), бенчмарки и календарь отчётов
+    # Подтягиваем свежие котировки (100% актуальные закрытия пятницы), бенчмарки, капитализацию и календарь отчётов
     quotes = fetch_all_quotes()
     earnings_map, earnings_updated_date = resolve_earnings(prev_data, force=True)
     market_context = fetch_market_context(prev_context=prev_data.get("market_context"))
+    market_caps = {}
+    try:
+        market_caps = fetch_tradingview_market_caps(COMPANIES)
+    except Exception as err:
+        print(f"  Капитализация TradingView временно недоступна ({err})")
+
+    clean_important, clean_noise = sanitize_feed_cards(
+        prev_data.get("important", []),
+        prev_data.get("noise", []),
+    )
+    prev_data["important"] = clean_important
+    prev_data["noise"] = clean_noise
+
+    date_str, time_str, edition = get_edition_info()
+    now_ts = int(time.time())
+    prev_data["top"] = build_merged_top_cards(
+        [],
+        prev_data.get("top", []),
+        clean_important,
+        date_str,
+        now_ts,
+        limit=3,
+    )
 
     news_counts = {}
     noise_counts = {}
-    for card in prev_data.get("important", []):
+    for card in clean_important:
         news_counts[card["ticker"]] = news_counts.get(card["ticker"], 0) + 1
-    for card in prev_data.get("noise", []):
+    for card in clean_noise:
         noise_counts[card["ticker"]] = noise_counts.get(card["ticker"], 0) + 1
 
     portfolio = build_portfolio_snapshot(
@@ -2087,21 +2344,21 @@ def run_weekly_digest(send_telegram_flag=True, scheduled_mode=False, force_mode=
         noise_counts,
         prev_portfolio=prev_portfolio,
         earnings_by_ticker=earnings_map,
+        market_caps=market_caps,
     )
 
-    date_str, time_str, edition = get_edition_info()
     prev_data.setdefault("date", date_str)
     prev_data.setdefault("time", time_str)
     prev_data.setdefault("edition", edition)
     prev_data["tz"] = get_tz_label(now)
-    prev_data["updated_ts"] = int(time.time())
+    prev_data["updated_ts"] = now_ts
     prev_data["earnings_updated_date"] = earnings_updated_date
     prev_data["market_context"] = market_context
     prev_data["portfolio"] = portfolio
 
-    # Заодно подстраховываем архив текущими важными карточками из data.json
-    if prev_data.get("important"):
-        update_weekly_archive(prev_data["important"])
+    # Заодно синхронизируем и очищаем от дублей недельный архив
+    if clean_important:
+        update_weekly_archive(clean_important)
 
     env = load_env()
     weekly = build_weekly_digest(prev_data, env, now=now)
@@ -2115,10 +2372,12 @@ def run_weekly_digest(send_telegram_flag=True, scheduled_mode=False, force_mode=
             print("Проверь настройки: должны быть заполнены и BOT_TOKEN, и CHAT_ID.")
             return
         webapp_url = env.get("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or None
-        for chat_id in chat_ids:
-            send_telegram(token, chat_id, blocks, webapp_url=webapp_url)
-        weekly["sent"] = True
-        print(f"Готово! Недельная сводка ({weekly['period_label']}) отправлена в Telegram.")
+        delivered = send_telegram_many(token, chat_ids, blocks, webapp_url=webapp_url)
+        if delivered > 0:
+            weekly["sent"] = True
+            print(f"Готово! Недельная сводка ({weekly['period_label']}) отправлена ({delivered}/{len(chat_ids)}).")
+        else:
+            print("Внимание: не удалось доставить недельную сводку ни одному получателю.")
     else:
         print("\n--- ПРЕДПРОСМОТР НЕДЕЛЬНОЙ СВОДКИ (в Telegram не отправлено) ---")
         print("\n\n".join(blocks))
@@ -2192,7 +2451,7 @@ def refresh_quotes_only(force_earnings=False):
     data["market_context"] = market_context
     data["portfolio"] = portfolio
 
-    if data.get("important") and not os.path.exists(WEEKLY_ARCHIVE_FILE):
+    if data.get("important"):
         update_weekly_archive(data["important"])
 
     with open(WEBAPP_DATA_FILE, "w", encoding="utf-8") as file:
@@ -2525,6 +2784,15 @@ def main():
         merge_history=not test_mode,
     )
 
+    # Если важных событий нет (только фоновые блоги), тихо обновляем Mini App и память, не беспокоя пушем
+    if not important_flat and not test_mode and not force_mode:
+        save_seen(seen)
+        print(
+            f"Важных событий нет (только рыночный фон: {len(noise_entries)}) — "
+            f"обновил Mini App и память ({SEEN_FILE}), в Telegram не беспокою."
+        )
+        return
+
     # Считаем баланс тональности строго по важным событиям выпуска (без шума — как в Mini App)
     pos_c = neu_c = risk_c = 0
     for _, ai_data in important_flat:
@@ -2581,14 +2849,21 @@ def main():
     blocks.append("\n".join(summary_lines))
 
     webapp_url = env.get("WEBAPP_URL", DEFAULT_WEBAPP_URL).strip() or None
-    for chat_id in chat_ids:
-        send_telegram(token, chat_id, blocks, webapp_url=webapp_url)
+    delivered = send_telegram_many(token, chat_ids, blocks, webapp_url=webapp_url)
+    if delivered == 0:
+        raise RuntimeError("Не удалось отправить сводку ни одному получателю Telegram.")
 
     if not test_mode:
         save_seen(seen)
-        print(f"Готово! Отправлено важных новостей: {sent_count}. Память обновлена ({SEEN_FILE}).")
+        print(
+            f"Готово! Отправлено ({delivered}/{len(chat_ids)}), событий: {len(important_flat)}. "
+            f"Память обновлена ({SEEN_FILE})."
+        )
     else:
-        print(f"Тестовая сводка отправлена ({sent_count} важных новостей). Память {SEEN_FILE} не менял.")
+        print(
+            f"Тестовая сводка отправлена ({delivered}/{len(chat_ids)}, событий: {len(important_flat)}). "
+            f"Память {SEEN_FILE} не менял."
+        )
 
 
 if __name__ == "__main__":

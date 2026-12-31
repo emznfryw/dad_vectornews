@@ -1,9 +1,9 @@
 {
   "date": "31 декабря",
-  "time": "16:59",
+  "time": "17:17",
   "tz": "CET",
   "edition": "Перед открытием США",
-  "updated_ts": 1798732769,
+  "updated_ts": 1798733852,
   "earnings_updated_date": "2026-12-31",
   "fresh_count": 9,
   "fresh_noise_count": 2,
@@ -221,46 +221,6 @@
       "edition_date": "31 декабря"
     },
     {
-      "id": "n1798708342_5",
-      "news_key": "T:at&t copper landlines, in parts of 10 states, are less than a month away from getting shut off",
-      "company": "AT&T",
-      "ticker": "T",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "AT&T готовится отключить медные линии связи в ряде штатов",
-      "summary": "Компания AT&T планирует в течение месяца полностью отключить устаревшие медные проводные линии связи в частях 10 американских штатов.",
-      "source": "PhoneArena",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMU5HOE5JOHRFaXFDcFpxMm50WEZXSGZiREZQS0NMN2NrWno1eEt3LUFja1cyZ01pdVpNXzBfaDV5SjZqQXN0dm53TVdPd2NBMWljNWxNdlpwaV9qdzY2clpzNmIwNXN0UmV1NGdIWG50R1lvQXBFbXZPWmt3di1UQl84UmhOVzR6WVQ1c1VBMVN6RzhEaVRfcUt3SDFWSTZqalBKaFRxbnpzbzBhRzFJaERtaUV2cU5LbE1iU2E4bHJ3YnU1NHlBTVJDbXdGbVVQVnc?oc=5",
-      "published_ts": 1798695011,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798708342_1",
-      "news_key": "BA:faa orders emergency inspections of boeing jets over potentially catastrophic wing cracks",
-      "company": "Boeing",
-      "ticker": "BA",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "FAA потребовало экстренных проверок самолетов Boeing из-за трещин",
-      "summary": "FAA выпустило предписание об экстренных проверках самолетов Boeing из-за потенциально опасных трещин в крыльях. Это создает дополнительные регуляторные риски для производителя.",
-      "source": "New York Post",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVTUtRDFLc2FEdjByelY0N2hPd2taU1MyM0s4RUd1XzlrT09QR3FMZVJHNGJ2TXhYVDZfM1EtakFialdlTXdsMmZaZ0xmNEljRDZRUzhvdVhCaDlVQk1lRllOaTVrcUJiU0pXTGdpRFFZbHRMWTNPeDltYnRNY0JQRzU5R2R4cmNMQzJOQjAzVE9oUTZCRzlJUVNXOTZ6V2NjX29abWI2azNlQQ?oc=5",
-      "published_ts": 1798691220,
-      "edition_date": "31 декабря"
-    },
-    {
       "id": "n1798708342_3",
       "news_key": "PLTR:uscis palantir order hits $28.8 million under dhs-wide deal",
       "company": "Palantir",
@@ -281,46 +241,6 @@
       "edition_date": "31 декабря"
     },
     {
-      "id": "n1798708342_2",
-      "news_key": "SPCX:'i cut them off': elon musk says tesla and spacex lost anthropic access over 'tainted data', but got it back within days",
-      "company": "SpaceX",
-      "ticker": "SPCX",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Илон Маск прокомментировал ситуацию с доступом SpaceX к моделям Anthropic",
-      "summary": "Илон Маск заявил, что SpaceX временно ограничивала доступ к моделям Anthropic из-за использования данных, но ситуация была урегулирована в течение нескольких дней.",
-      "source": "Yahoo Finance",
-      "link": "https://finance.yahoo.com/technology/ai/articles/cut-them-off-elon-musk-024401743.html",
-      "published_ts": 1798685041,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798717042_0",
-      "news_key": "BA:faa orders wing inspections on certain boeing 757s after cracks are detected",
-      "company": "Boeing",
-      "ticker": "BA",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "FAA предписала срочные проверки крыльев самолетов Boeing 757",
-      "summary": "Федеральное управление гражданской авиации США (FAA) выпустило распоряжение о проведении срочных проверок крыльев определенных самолетов Boeing 757 из-за риска обнаружения трещин.",
-      "source": "Aviación al Día",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLVk5d1ZWSzlfeFlhR3QyV05NZlBpbllmeVl2cVZMRkE4bFAzUVczc1RseGFRN0ZQMW0wcUlMemF3MTlBZzVPZUZnYjM0M3pWWDVBM0ExeTJJUHloMzFxWk5jMFo0Qjc3SHpfWkFxZ19BeTFwQ3VjVGVha0pFbkoyVHhRWk55b2RLczFPdk5tSzVxQ3BGUmxwY19YM1k2cTFURHlWSldCSGlZVE94SEJiYk4waFhqbXAwNVHSAb8BQVVfeXFMUHdZaDBxODZlY2JTU1NsQVJFaTYxVGNPNl9FcnRxRmIxXzFzMmFjcW1mV2F1Y2cwVTZ2LXBPcXAwckNOZ2Q2dUowS0RGdHB5MXNXMzNEWGVGZzljTzU4cmdlOUFuTUlGdEI4c3lBMTRlbEZRN2F1MTRDZHN2LUJHd1NoTkJ2dXI2dVdUSnFQWTJCNEVmZUxuRlRvdFVHWE5vdHpYYlM4OWpQMUgtUGg1NWFsQm41QTNwbU1aeFY0SFU?oc=5",
-      "published_ts": 1798680766,
-      "edition_date": "31 декабря"
-    },
-    {
       "id": "n1798708342_4",
       "news_key": "ORCL:oracle could borrow $15.7 billion at 5.5% for openai's chips",
       "company": "Oracle",
@@ -338,26 +258,6 @@
       "source": "Yahoo Finance",
       "link": "https://finance.yahoo.com/technology/ai/articles/oracle-could-borrow-15-7-220739716.html",
       "published_ts": 1798668459,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798717042_1",
-      "news_key": "SPCX:elon musk says spacex's anthropic access restored after dispute",
-      "company": "SpaceX",
-      "ticker": "SPCX",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Доступ сотрудников SpaceX к моделям Anthropic восстановлен",
-      "summary": "Илон Маск заявил о восстановлении доступа сотрудников SpaceX к искусственному интеллекту от Anthropic после урегулирования возникшего спора.",
-      "source": "Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRF81aGU5d2Njb0hPdkRza2VhUDUzLWgwRzJsRUN5Z0FtcFZtaTVPeFZWamxXSE1peHVFUjdOVy1HWUsybzYwdEprWEFHWE9CQmJBVVhGLVVXU2lHbWNLSWs4ajAxWG42SFhXQ3hQS0YwYjByN21SWWlVYkVQU2pHOVdsUU1MdVA4ZnVidTY1WHFmeGNjUGl3SE5CdXJFQkd2ZkJYMTc3TXpkb1JuREV2UFZvODN0SHM1aHpMVXhsa2Q?oc=5",
-      "published_ts": 1798663745,
       "edition_date": "31 декабря"
     },
     {
@@ -447,86 +347,6 @@
       "edition_date": "31 декабря"
     },
     {
-      "id": "n1798661597_4",
-      "news_key": "ORCL:broadcom could lend oracle $15.7 billion for openai's nvidia rival",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Oracle рассматривает крупный заем от Broadcom",
-      "summary": "Oracle изучает возможность получения кредита в размере 15,7 млрд долларов от Broadcom под 5,5% для закупки специализированных чипов. Это позволит расширить ИИ-инфраструктуру без дополнительной нагрузки на текущие денежные резервы.",
-      "source": "Yahoo Finance",
-      "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-could-lend-oracle-15-181551924.html",
-      "published_ts": 1798654551,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798661597_5",
-      "news_key": "T:ag fitch secures stronger data security for at&t consumers in settlement over two major data breaches",
-      "company": "AT&T",
-      "ticker": "T",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Соглашение о защите данных потребителей AT&T",
-      "summary": "Генеральный прокурор заключил сделку с AT&T об усилении мер безопасности потребительских данных после двух крупных утечек.",
-      "source": "Picayune Item",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYkZ6eHJTb2RJY2pNcXZLLVNHTDhzVTYzSkFYZ0lpWEhCRUNrNDRObExaeU5HXzB0UWJuZUwxQ3Q2NXFXNUtjZ0ZiTE9KbFNUcEN2bHFXVlpET2V5dHZiQmdSMlBoNDVLYzNMVXpsQlNUWE90MTVFbnN0SDBiTHVpdGdCRjRNMWJBbXdpYzNLbS1uaWRZMUg2UFRNYVRTNDcwZkRZdlpISE1Ob0RXcXVxUlA5VnZ3bkFZVG9ndU9tLUZ3TTlnQmdOTzZSZkpCWkE?oc=5",
-      "published_ts": 1798653705,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798717042_2",
-      "news_key": "ORCL:broadcom to lend oracle up to $15.7b for custom ai chips: report",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Oracle привлекает миллиардный долг на закупку ИИ-чипов",
-      "summary": "Broadcom планирует предоставить Oracle кредит в размере до 15,7 млрд долларов на покупку заказных чипов для искусственного интеллекта. Сделка увеличивает долговую нагрузку компании для финансирования инфраструктуры под проекты OpenAI.",
-      "source": "Orange County Business Journal",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONVJkNndzUWNzLUJFd3NZemVTRWxIVWx1T196S1oyYTlwcy1YM3RjeWZ5ZkJMdWxvVzBEeE1qVVpqajVCMHF5SnZZS081aF94clZHRVRXOEozaEQ0djNUa3NlTVNadGJDY0N0aUJ5aFprS04zRGYtaENFUElib1dKNmZhc1dWX3phT3FNSlJrTzlHQTM5SkZMS0tWdERTY1RrRHc?oc=5",
-      "published_ts": 1798650081,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798728344_5",
-      "news_key": "ORCL:oracle stock slips as reported $15.7 billion broadcom deal highlights openai exposure",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Снижение акций на фоне крупной сделки с Broadcom",
-      "summary": "Акции Oracle снизились из-за сообщений о сделке с Broadcom на сумму 15,7 миллиарда долларов, которая подчеркивает риски экспозиции на OpenAI.",
-      "source": "Benzinga",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSVhmZG5fTTY3WjhlWUZWVURxMGF3ckRORjZvRFB3NGpfMWdYRWFOMUpWQWo4dzRFX04tdEpPUExKbW9xVjBOX001TGd0Wm1sY1FNWFMzZDdUTkVubG05TnBTb2xaR3owRFEwNW1JMXZFQXBmTVZpMXFDaXVtTmFZS2ZPdmZkTTVRZFFPRFJxWXJ1WHo2d0xWa1NxT0xQOWY4NnBBd3lQdzBNdlppdFhUNnpFcFVtcUs3a21EOTkyUGc2aG0yWS1EQUV4NWRsZHhvXzAw?oc=5",
-      "published_ts": 1798649414,
-      "edition_date": "31 декабря"
-    },
-    {
       "id": "n1798641929_5",
       "news_key": "ORCL:oracle's bbb- rating leaves no cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
       "company": "Oracle",
@@ -541,23 +361,6 @@
       "source": "BigGo Finance",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9VMllwa0c1ZUZkT05BcWFXa1pSQ1hweTdKNWZIM0FHeGNfcjA4R2ZaNnNGczV1NFZvZEhtU25BeGs3bTl2WVZQUUI5MmhsWEprQTFhSWlqb1FxOXBKV2VOQVBZX0pOWE4yV1NxaWgtdGROZDdkU0E?oc=5",
       "published_ts": 1798639500,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798641929_4",
-      "news_key": "ORCL:oracle said to be exploring $15.7 billion broadcom loan for openai's jalapeño chips",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Обсуждение кредита на чипы Broadcom для OpenAI",
-      "summary": "Oracle изучает возможность привлечения кредита на сумму 15,7 млрд долларов от Broadcom для закупки чипов OpenAI.",
-      "source": "Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQQ19IaGd1MkNFR1dVWW1QNnNWWWRURHFBRkJuMnN1Ylo4ZnNvU01ZSEJ2TDNOZ00zUEtDVGtUaHJuX1l4X0dRYksyVXNRQnpIU19HTUhoNnhzMHZONHR0bHkxazhrMzV5TGIwX3pIMU54THBNcWEyMEVSa1J4VXM0Zkw2a1RiV2NUSE5jNDBhRkR4VXdX?oc=5",
-      "published_ts": 1798639020,
       "edition_date": "30 декабря"
     },
     {
@@ -592,23 +395,6 @@
       "source": "TaiyangNews",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVm1OVVFVdEpTLThTVXczTWtMOUVUWVlZZnl0dlVJLXRFNVZZUVJZdEx4dUV1QXFoUDFEMUw4WDl1VEFqdmh1TTkyeHVrZFNHeS1LWHZoZnVQaXl5Z3ozT0ZUdEVKT1JRYld5Q09DZ2JKRWdXRzNrd0s3RnlsZVJkdDZ4UEZ4ZlpQMWJQNEl3MXM5TkE?oc=5",
       "published_ts": 1798629980,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798621994_1",
-      "news_key": "BA:faa orders boeing 757 wing crack checks after 13 reports",
-      "company": "Boeing",
-      "ticker": "BA",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Предписание FAA на проверки трещин крыла Боинг 757",
-      "summary": "Федеральное авиационное управление США потребовало провести проверки крыльев самолетов Boeing 757 после поступления 13 сообщений о дефектах.",
-      "source": "MiGFlug",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQN21NcEFqYTM0WFJYb082TXlrZERlUURqS3VVTTRyU3luaTZoRWQ3OGlGcEVtTDkzX1hLSzNoYzg0bGZVN2M5MFpxeW1HR2ZBc3hLM1JzeDZNWWphQXhLRXZ1Y3IzOThobXlIdUtUNmF1enNoN0VoS21OcU1qem5UT0dUMlZqd0U2MVN1RTB3clNjUXZVTzM1X1JSU1NpaXVWUnRrSg?oc=5",
-      "published_ts": 1798619449,
       "edition_date": "30 декабря"
     },
     {
@@ -660,57 +446,6 @@
       "source": "Gasgoo",
       "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQaVRCWk9zYnA0d3VtSmVNbFVzdGdhZjl0T2UxQ0s5SmNVVWZCR3M2MjREWWhiV2hSb3FtR2lTbG54UEM1QjdycGd5NlZkbUlOMFVEQUVoWnhDcVFudGlfck5OM1V1dGpwd3c2dkRUZEZFLUNmQm1nOW04emdIUEFMRDI4emtEZ0FXT0YxRy1WcmVOVEk2cXdrcXl1NkU0ZW5Id2hkV3BYVWRPSXVrenVGb19zeEtkV1NmeUt2NDVVQUtNQjVxMHg0ZGhtZUFTOFY5U3FFcGF2LW5Jb3VqZkpncmJ0aXo5c0RGR20zTzNqZWFoSDNNYUE?oc=5",
       "published_ts": 1798615358,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798619148_4",
-      "news_key": "ORCL:oracle to secure up to $15.7b from broadcom for openai's jalapeño chips - report (orcl)",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Привлечение крупного кредита на чипы для OpenAI",
-      "summary": "Oracle привлекает кредитную линию до 15.7 миллиарда долларов при поддержке Broadcom для закупки чипов OpenAI Jalapeño. Сделка обеспечит финансирование масштабного расширения инфраструктуры под проекты искусственного интеллекта.",
-      "source": "Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMk9VSmZBRld1SEdoam9ya1ZvWG82Z3paQlpvc0RVY1p1azRzdlU4UUFCZkxmNTlDOGxyMUIwSURvTlZibE5IUXRJTXlpaFpxX1VpSnJxaVh1NkpWMnhHNzN0bDljbnc2OS1UV2tkMFNZUWRiR2tGcXVGUEJQaXBDenpWcDlCeER3amJZLUtzZ1liX29EbzBCQlBGcjFGQ295Vkk1SUlzc0hRbmJlRENUcGlHR0Nydw?oc=5",
-      "published_ts": 1798612038,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798619148_1",
-      "news_key": "BA:faa orders boeing 757 wing inspections after multiple reports of cracks",
-      "company": "Boeing",
-      "ticker": "BA",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Предписание регулятора на внеплановые проверки самолетов",
-      "summary": "Федеральное управление гражданской авиации США (FAA) обязало провести проверки крыльев самолетов Boeing 757 из-за сообщений о трещинах. Это может потребовать дополнительных расходов на техническое обслуживание.",
-      "source": "AeroTime",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOazF6TFl5RUF5TjJGQTdTX1BzRTFxU2ZUcFRtOUN5cjBDV0dkRWpSUjJNei03ODh3VnlnamV4cENfbnpaYWRWR3RiM0hjd3dOV0h6N29uMi02cTRCYTdHdm1xcXB1ckZ5eGJBYkxYVTZZVTZsR1kyeXAtSFIyclFtY2l0N1hjSmg5d3fSAY8BQVVfeXFMTlFWM0tBZW5BYUEtelRNNnBWUFk1dFBUb3pMc3drZXByYnJ1X19MeGsyMlRBR3VhbDEyclM5X1VPVllrbl9uWlpyQ3FYNUZtUzhRclBHTEU3cE85V1d4R05JYW14Uk5pQkNnZVE5TnE5Q0pyczREVC0zVkk2WWNfUnhsRjRySE9kZVZEakpCQ2c?oc=5",
-      "published_ts": 1798603849,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798621994_5",
-      "news_key": "ORCL:oracle borrowing up to $16 billion to buy openai's jalapeño chips, the information reports",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Oracle привлекает кредит до 16 миллиардов на чипы OpenAI",
-      "summary": "Oracle ведет переговоры о привлечении крупного заема в размере до 16 миллиардов долларов для закупки чипов OpenAI. Сделка увеличивает долговую нагрузку компании на фоне текущих рыночных условий.",
-      "source": "Reuters",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYWE4UTVHdE9tWDYyRm8xOG5QTk9oOXFIYnZzXzY0a3VEbVRZUkZqWFFENmthTzRuWVdEUUQ0cEgzcTVaSzgtTVZnQmZjUmstd2JUajNoaHgweFhoNzZ3RWlLc2FCQXBINzhVV3I2d3lDdHlCRWxCampvNElTWi03dG05OUJ6ZVo4aHVPS1IxQlVZcmR1aldmZHVqaFpfcGRpakVnN2tVSjRzeGIxdjJGYXNrczhKWGZXN3RmUXFEM2o?oc=5",
-      "published_ts": 1798602506,
       "edition_date": "30 декабря"
     }
   ],
@@ -1020,19 +755,19 @@
       "profile": "Американский разработчик электрических аппаратов вертикального взлёта и посадки (аэротакси Midnight). Ключевые ориентиры: сертификация FAA, запуск серийного производства, оборонные и авиационные контракты, а также запас наличных.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732676,
+      "market_ts": 1798733828,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 2.63,
-      "change_pct": -3.66,
+      "price": 2.62,
+      "change_pct": -4.03,
       "low_52w": 2.57,
       "high_52w": 9.29,
-      "volume": 8065576,
+      "volume": 9663237,
       "avg_volume_20d": 22729355,
-      "volume_ratio": 0.35,
+      "volume_ratio": 0.43,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 21212464.88,
+      "turnover": 25317680.94,
       "market_cap_usd": 2560368609,
       "cap_tier": "mid",
       "price_risk": "",
@@ -1042,7 +777,7 @@
         2.84,
         2.86,
         2.73,
-        2.63
+        2.62
       ],
       "history": [
         [
@@ -1303,7 +1038,7 @@
         ],
         [
           1798727400,
-          2.63
+          2.62
         ]
       ],
       "earnings": {
@@ -1324,19 +1059,19 @@
       "profile": "Один из двух крупнейших производителей гражданских самолётов в мире и крупный оборонно-космический подрядчик США. Для динамики бизнеса важны темпы поставок лайнеров 737/787, проверки регулятора FAA и новые заказы авиакомпаний.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732677,
+      "market_ts": 1798733826,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 158.92,
-      "change_pct": -1.04,
+      "price": 158.766,
+      "change_pct": -1.14,
       "low_52w": 147.97,
       "high_52w": 254.35,
-      "volume": 1417831,
+      "volume": 1629556,
       "avg_volume_20d": 7761060,
-      "volume_ratio": 0.18,
+      "volume_ratio": 0.21,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 225321702.52,
+      "turnover": 258718087.9,
       "market_cap_usd": 127259534757,
       "cap_tier": "large",
       "price_risk": "",
@@ -1346,7 +1081,7 @@
         161.74,
         160.87,
         160.59,
-        158.92
+        158.766
       ],
       "history": [
         [
@@ -1607,7 +1342,7 @@
         ],
         [
           1798727400,
-          158.92
+          158.766
         ]
       ],
       "earnings": {
@@ -1617,7 +1352,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 2,
       "noise_count": 1
     },
     {
@@ -1628,19 +1363,19 @@
       "profile": "Дочерняя компания авиапроизводителя Embraer, создающая электрические аэротакси eVTOL и софт для управления воздушным движением. В фокусе: лётные испытания прототипа, сертификация и перевод предзаказов в твёрдые контракты.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732623,
+      "market_ts": 1798733826,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 1.199,
-      "change_pct": -1.72,
+      "price": 1.215,
+      "change_pct": -0.41,
       "low_52w": 1.04,
       "high_52w": 4.78,
-      "volume": 150640,
+      "volume": 233450,
       "avg_volume_20d": 1372590,
-      "volume_ratio": 0.11,
+      "volume_ratio": 0.17,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 180617.36,
+      "turnover": 283641.75,
       "market_cap_usd": 425168521,
       "cap_tier": "small",
       "price_risk": "near_1",
@@ -1650,7 +1385,7 @@
         1.22,
         1.21,
         1.22,
-        1.199
+        1.215
       ],
       "history": [
         [
@@ -1911,7 +1646,7 @@
         ],
         [
           1798727400,
-          1.199
+          1.215
         ]
       ],
       "earnings": {
@@ -1932,19 +1667,19 @@
       "profile": "Британский разработчик электрического аэротакси VX4, ориентированный на рынок Европы и США. Главные факторы для компании — успешные испытания, привлечение финансирования и сроки сертификации.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732668,
+      "market_ts": 1798733833,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
       "price": 0.2336,
       "change_pct": -9.11,
       "low_52w": 0.23,
       "high_52w": 6.85,
-      "volume": 1384740,
+      "volume": 1461976,
       "avg_volume_20d": 1862580,
-      "volume_ratio": 0.74,
+      "volume_ratio": 0.78,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 323475.26,
+      "turnover": 341517.59,
       "market_cap_usd": 43357577,
       "cap_tier": "micro",
       "price_risk": "below_1",
@@ -2236,19 +1971,19 @@
       "profile": "Американская компания суборбитальных туристических полётов, строящая новое поколение космопланов класса Delta. Инвесторы следят за графиком первых полётов Delta, расходом денежных средств и дополнительными выпусками акций.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732688,
+      "market_ts": 1798733813,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 1.075,
-      "change_pct": 2.38,
+      "price": 1.069,
+      "change_pct": 1.81,
       "low_52w": 0.927,
       "high_52w": 8.9,
-      "volume": 7622570,
+      "volume": 9122465,
       "avg_volume_20d": 7766595,
-      "volume_ratio": 0.98,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 8194262.75,
+      "volume_ratio": 1.17,
+      "volume_partial": false,
+      "volume_signal": "normal",
+      "turnover": 9751915.08,
       "market_cap_usd": 159266084,
       "cap_tier": "micro",
       "price_risk": "near_1",
@@ -2258,7 +1993,7 @@
         1.12,
         1.08,
         1.05,
-        1.075
+        1.069
       ],
       "history": [
         [
@@ -2519,7 +2254,7 @@
         ],
         [
           1798727400,
-          1.075
+          1.069
         ]
       ],
       "earnings": {
@@ -2540,19 +2275,19 @@
       "profile": "Мировой лидер космических запусков (Falcon 9, сверхтяжёлая ракета Starship) и оператор спутникового интернета Starlink. Ключевые события: испытания многоразовой системы Starship, рост абонентской базы Starlink и государственные контракты.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "market_ts": 1798732693,
+      "market_ts": 1798733835,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 149.8,
-      "change_pct": -0.79,
+      "price": 149.055,
+      "change_pct": -1.29,
       "low_52w": 104.83,
       "high_52w": 225.64,
-      "volume": 17388986,
+      "volume": 19837045,
       "avg_volume_20d": 110912010,
-      "volume_ratio": 0.16,
+      "volume_ratio": 0.18,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 2604870102.8,
+      "turnover": 2956810742.47,
       "market_cap_usd": 2050740589500,
       "cap_tier": "large",
       "price_risk": "",
@@ -2562,7 +2297,7 @@
         154.47,
         154.5,
         151.0,
-        149.8
+        149.055
       ],
       "history": [
         [
@@ -2823,7 +2558,7 @@
         ],
         [
           1798727400,
-          149.8
+          149.055
         ]
       ],
       "earnings": {
@@ -2833,7 +2568,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 4,
+      "news_count": 2,
       "noise_count": 0
     },
     {
@@ -2844,19 +2579,19 @@
       "profile": "Разработчик платформ анализа больших данных и корпоративного ИИ (AIP) для оборонных ведомств и крупного бизнеса. Главные ориентиры: рост коммерческого сегмента в США, крупные государственные контракты и маржинальность.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "market_ts": 1798732698,
+      "market_ts": 1798733836,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 210.31,
-      "change_pct": -1.23,
+      "price": 209.18,
+      "change_pct": -1.76,
       "low_52w": 106.37,
       "high_52w": 216.19,
-      "volume": 4760123,
+      "volume": 5336183,
       "avg_volume_20d": 17766960,
-      "volume_ratio": 0.27,
+      "volume_ratio": 0.3,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 1001101468.13,
+      "turnover": 1116222759.94,
       "market_cap_usd": 513030165445,
       "cap_tier": "large",
       "price_risk": "",
@@ -2866,7 +2601,7 @@
         206.82,
         208.53,
         212.92,
-        210.31
+        209.18
       ],
       "history": [
         [
@@ -3127,7 +2862,7 @@
         ],
         [
           1798727400,
-          210.31
+          209.18
         ]
       ],
       "earnings": {
@@ -3148,19 +2883,19 @@
       "profile": "Американский производитель комплектующих для FPV-дронов (моторы, видеошлемы, контроллеры), делающий ставку на замещение китайских деталей в США. В фокусе: оборонные заказы, расширение производства в США и финансовая подушка.",
       "currency": "$",
       "exchange": "NYSE American",
-      "market_ts": 1798732701,
+      "market_ts": 1798733830,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 10.97,
-      "change_pct": -4.94,
+      "price": 10.99,
+      "change_pct": -4.77,
       "low_52w": 7.94,
       "high_52w": 34.926,
-      "volume": 572541,
+      "volume": 685043,
       "avg_volume_20d": 2549930,
-      "volume_ratio": 0.22,
+      "volume_ratio": 0.27,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 6280774.77,
+      "turnover": 7528622.57,
       "market_cap_usd": 599061074,
       "cap_tier": "small",
       "price_risk": "",
@@ -3170,7 +2905,7 @@
         12.32,
         11.85,
         11.54,
-        10.97
+        10.99
       ],
       "history": [
         [
@@ -3431,7 +3166,7 @@
         ],
         [
           1798727400,
-          10.97
+          10.99
         ]
       ],
       "earnings": {
@@ -3452,19 +3187,19 @@
       "profile": "Разработчик автономных дронов и операционной системы физического ИИ (XOS) для обороны, безопасности и сложных операций. Важны объём портфеля заказов (backlog), новые контракты с армиями и масштабирование поставок.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732630,
+      "market_ts": 1798733779,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
       "price": 2.165,
       "change_pct": -2.48,
       "low_52w": 0.8,
       "high_52w": 7.15,
-      "volume": 715371,
+      "volume": 736457,
       "avg_volume_20d": 5386185,
-      "volume_ratio": 0.13,
+      "volume_ratio": 0.14,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 1548778.22,
+      "turnover": 1594429.41,
       "market_cap_usd": 582283826,
       "cap_tier": "small",
       "price_risk": "",
@@ -3756,19 +3491,19 @@
       "profile": "Крупнейший поставщик корпоративных баз данных и быстрорастущей облачной инфраструктуры (OCI) для обучения ИИ-моделей. Главные драйверы: темпы роста облачного сегмента, портфель контрактов и капитальные расходы на дата-центры.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732707,
+      "market_ts": 1798733840,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 110.865,
-      "change_pct": -2.25,
+      "price": 110.68,
+      "change_pct": -2.42,
       "low_52w": 92.27,
       "high_52w": 250.25,
-      "volume": 4803394,
+      "volume": 5386166,
       "avg_volume_20d": 36304110,
-      "volume_ratio": 0.13,
+      "volume_ratio": 0.15,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 532528275.81,
+      "turnover": 596140852.88,
       "market_cap_usd": 356076075428,
       "cap_tier": "large",
       "price_risk": "",
@@ -3778,7 +3513,7 @@
         117.71,
         115.26,
         113.42,
-        110.865
+        110.68
       ],
       "history": [
         [
@@ -4039,7 +3774,7 @@
         ],
         [
           1798727400,
-          110.865
+          110.68
         ]
       ],
       "earnings": {
@@ -4049,7 +3784,7 @@
         "period": "период до фев 2027",
         "source": "Календарь биржи"
       },
-      "news_count": 9,
+      "news_count": 3,
       "noise_count": 2
     },
     {
@@ -4060,19 +3795,19 @@
       "profile": "Один из крупнейших телекоммуникационных операторов США (мобильная связь 5G и оптоволоконный интернет). Ключевые показатели: приток абонентов, свободный денежный поток, дивидендная устойчивость и судебные/регуляторные расходы.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798732710,
+      "market_ts": 1798733838,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 24.105,
-      "change_pct": -0.43,
+      "price": 24.075,
+      "change_pct": -0.56,
       "low_52w": 19.89,
       "high_52w": 29.44,
-      "volume": 3380094,
+      "volume": 3998925,
       "avg_volume_20d": 42535900,
-      "volume_ratio": 0.08,
+      "volume_ratio": 0.09,
       "volume_partial": true,
       "volume_signal": "partial",
-      "turnover": 81477165.87,
+      "turnover": 96274119.38,
       "market_cap_usd": 163090020483,
       "cap_tier": "large",
       "price_risk": "",
@@ -4082,7 +3817,7 @@
         24.48,
         24.41,
         24.21,
-        24.105
+        24.075
       ],
       "history": [
         [
@@ -4343,7 +4078,7 @@
         ],
         [
           1798727400,
-          24.105
+          24.075
         ]
       ],
       "earnings": {
@@ -4353,7 +4088,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 4,
+      "news_count": 2,
       "noise_count": 3
     },
     {
@@ -5467,10 +5202,12 @@
       "label": "S&P 500",
       "short": "S&P",
       "kind": "index",
-      "price": 7262.82,
-      "change_pct": -0.94,
-      "change_1m_pct": -1.91,
-      "market_ts": 1798732729,
+      "price": 7251.96,
+      "change_pct": -1.08,
+      "change_1w_pct": -1.71,
+      "change_1m_pct": -2.06,
+      "change_3m_pct": -5.22,
+      "market_ts": 1798733844,
       "history": [
         [
           1797345000,
@@ -5518,7 +5255,7 @@
         ],
         [
           1798727400,
-          7262.82
+          7251.96
         ]
       ]
     },
@@ -5527,10 +5264,12 @@
       "label": "Nasdaq",
       "short": "Nasdaq",
       "kind": "index",
-      "price": 24454.014,
-      "change_pct": -1.12,
-      "change_1m_pct": -1.4,
-      "market_ts": 1798732733,
+      "price": 24400.771,
+      "change_pct": -1.33,
+      "change_1w_pct": -2.51,
+      "change_1m_pct": -1.61,
+      "change_3m_pct": -9.16,
+      "market_ts": 1798733844,
       "history": [
         [
           1797345000,
@@ -5578,7 +5317,7 @@
         ],
         [
           1798727400,
-          24454.014
+          24400.771
         ]
       ]
     },
@@ -5589,7 +5328,9 @@
       "kind": "index",
       "price": 3380.7053,
       "change_pct": 0.01,
+      "change_1w_pct": 2.34,
       "change_1m_pct": 2.19,
+      "change_3m_pct": 3.42,
       "market_ts": 1798648500,
       "history": [
         [
@@ -5647,10 +5388,12 @@
       "label": "USD/SEK",
       "short": "USD/SEK",
       "kind": "fx",
-      "price": 10.6367,
-      "change_pct": 0.7,
-      "change_1m_pct": 3.31,
-      "market_ts": 1798732756,
+      "price": 10.6355,
+      "change_pct": 0.69,
+      "change_1w_pct": 1.22,
+      "change_1m_pct": 3.3,
+      "change_3m_pct": 6.44,
+      "market_ts": 1798733848,
       "history": [
         [
           1797292800,
@@ -5698,7 +5441,7 @@
         ],
         [
           1798675200,
-          10.6367
+          10.6355
         ]
       ]
     },
@@ -5707,10 +5450,12 @@
       "label": "EUR/SEK",
       "short": "EUR/SEK",
       "kind": "fx",
-      "price": 11.2431,
-      "change_pct": 0.17,
-      "change_1m_pct": 0.34,
-      "market_ts": 1798732763,
+      "price": 11.2357,
+      "change_pct": 0.11,
+      "change_1w_pct": -0.09,
+      "change_1m_pct": 0.27,
+      "change_3m_pct": -0.85,
+      "market_ts": 1798733850,
       "history": [
         [
           1797292800,
@@ -5758,7 +5503,7 @@
         ],
         [
           1798675200,
-          11.2431
+          11.2357
         ]
       ]
     }

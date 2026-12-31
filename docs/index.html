@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>VectorNews · Private Briefing</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,6 +48,8 @@
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      min-height: 100dvh;
+      min-height: var(--tg-viewport-stable-height, 100dvh);
       overflow-x: hidden;
     }
 
@@ -55,7 +57,7 @@
       background-image:
         radial-gradient(ellipse 95% 340px at 50% -90px, rgba(214, 184, 124, 0.13), transparent 72%),
         radial-gradient(circle at 90% 25%, rgba(52, 211, 153, 0.045), transparent 42%);
-      padding: 14px 16px calc(94px + env(safe-area-inset-bottom, 0px));
+      padding: 14px 16px calc(98px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px), var(--tg-content-safe-area-inset-bottom, 0px)));
     }
 
     .app {
@@ -118,6 +120,7 @@
     }
 
     .time-badge {
+      appearance: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -129,6 +132,20 @@
       font-size: 11px;
       color: var(--text-2);
       font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .time-badge:hover { border-color: var(--border-gold); color: var(--text); }
+    .time-badge:active { transform: scale(0.96); }
+    .time-badge.is-loading .pulse-dot {
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+      animation: dotBlink 0.7s infinite alternate;
+    }
+    @keyframes dotBlink {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
     }
 
     .pulse-dot {
@@ -298,10 +315,10 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -376,10 +393,10 @@
     .cap-badge {
       display: inline-flex;
       align-items: center;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 600;
       white-space: nowrap;
       color: var(--text-2);
@@ -401,10 +418,10 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -421,7 +438,7 @@
 
     .ps-sub {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 10.5px;
       color: var(--text-3);
       margin-top: 3px;
       white-space: nowrap;
@@ -1709,8 +1726,10 @@
       width: 100%;
       height: 185px;
       position: relative;
-      touch-action: pan-y;
+      touch-action: none;
+      -webkit-user-select: none;
       user-select: none;
+      cursor: crosshair;
       margin-bottom: 12px;
     }
 
@@ -1947,8 +1966,8 @@
       right: 0;
       bottom: 0;
       z-index: 50;
-      padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-      background: linear-gradient(180deg, rgba(7, 8, 11, 0), rgba(7, 8, 11, 0.92) 32%);
+      padding: 8px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px), var(--tg-content-safe-area-inset-bottom, 0px)));
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0), rgba(7, 8, 11, 0.94) 32%);
       pointer-events: none;
     }
 
@@ -1960,12 +1979,86 @@
       gap: 4px;
       padding: 5px;
       border-radius: 20px;
-      background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: rgba(16, 18, 24, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       pointer-events: auto;
+    }
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .tabbar {
+        background: var(--glass);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+      }
+    }
+
+    /* ===== RESPONSIVE: COMPACT ANDROID (360-400px) & DESKTOP MOUSE ===== */
+    @media (max-width: 400px) {
+      body {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .ticker-strip-wrap,
+      .market-bar-wrap {
+        margin-left: -12px;
+        margin-right: -12px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .asset-row {
+        grid-template-columns: minmax(0, 1fr) 52px minmax(74px, auto);
+        gap: 7px;
+        padding: 11px 10px;
+      }
+      .asset-row .monogram {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 9.5px;
+      }
+      .asset-info { gap: 8px; }
+      .asset-name { font-size: 13px; }
+      .spark-wrap { width: 52px; }
+      .spark-wrap svg { width: 52px; height: 26px; }
+      .asset-price { font-size: 13px; }
+      .ps-box { padding: 10px 9px; }
+      .ps-sub { font-size: 9.5px; }
+    }
+
+    @media (pointer: fine) {
+      .ticker-strip,
+      .market-bar,
+      .chips,
+      .port-filters,
+      .cal-strip {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(214, 184, 124, 0.28) transparent;
+        padding-bottom: 6px;
+      }
+      .ticker-strip::-webkit-scrollbar,
+      .market-bar::-webkit-scrollbar,
+      .chips::-webkit-scrollbar,
+      .port-filters::-webkit-scrollbar,
+      .cal-strip::-webkit-scrollbar {
+        display: block;
+        height: 4px;
+      }
+      .ticker-strip::-webkit-scrollbar-thumb,
+      .market-bar::-webkit-scrollbar-thumb,
+      .chips::-webkit-scrollbar-thumb,
+      .port-filters::-webkit-scrollbar-thumb,
+      .cal-strip::-webkit-scrollbar-thumb {
+        background: rgba(214, 184, 124, 0.28);
+        border-radius: 999px;
+      }
+      .ticker-strip::-webkit-scrollbar-track,
+      .market-bar::-webkit-scrollbar-track,
+      .chips::-webkit-scrollbar-track,
+      .port-filters::-webkit-scrollbar-track,
+      .cal-strip::-webkit-scrollbar-track {
+        background: transparent;
+      }
     }
 
     .tab-btn {
@@ -2011,10 +2104,10 @@
           <span class="brand-kicker">Private Briefing</span>
         </div>
       </div>
-      <div class="time-badge">
+      <button class="time-badge" id="refresh-btn" type="button" title="Нажми, чтобы обновить сводку">
         <span class="pulse-dot"></span>
         <span id="updated-time">--:--</span>
-      </div>
+      </button>
     </header>
 
     <!-- Live Watchlist Strip -->
@@ -2230,10 +2323,14 @@
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
+    function isInsideTelegram() {
+      return Boolean(tg && tg.platform && tg.platform !== "unknown");
+    }
+
+    if (isInsideTelegram()) {
       try {
+        tg.ready();
+        tg.expand();
         tg.setHeaderColor("#07080b");
         tg.setBackgroundColor("#07080b");
       } catch (_) {}
@@ -2241,7 +2338,7 @@
 
     function haptic(type) {
       try {
-        if (!tg || !tg.HapticFeedback) return;
+        if (!isInsideTelegram() || !tg.HapticFeedback) return;
         if (type === "light") tg.HapticFeedback.impactOccurred("light");
         else tg.HapticFeedback.selectionChanged();
       } catch (_) {}
@@ -2249,8 +2346,25 @@
 
     function openExternal(url, event) {
       if (event) event.preventDefault();
-      if (tg && tg.openLink) tg.openLink(url);
-      else window.open(url, "_blank", "noopener,noreferrer");
+      if (!url) return;
+      if (isInsideTelegram() && typeof tg.openLink === "function") {
+        try {
+          tg.openLink(url);
+          return;
+        } catch (_) {}
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function isLiquidTurnover(asset) {
+      if (!asset) return false;
+      const t = Number(
+        asset.turnover || (asset.volume && asset.price ? Number(asset.volume) * Number(asset.price) : 0)
+      );
+      if (!Number.isFinite(t) || t <= 0) return false;
+      if (asset.currency === "kr") return t >= 2500000;
+      if (asset.currency === "€") return t >= 230000;
+      return t >= 250000;
     }
 
     function escapeHtml(str) {
@@ -2508,7 +2622,7 @@
 
     function syncTelegramBackButton() {
       try {
-        if (!tg || !tg.BackButton) return;
+        if (!isInsideTelegram() || !tg.BackButton) return;
         if (state.tab === "asset") tg.BackButton.show();
         else tg.BackButton.hide();
       } catch (_) {}
@@ -2517,6 +2631,11 @@
     function switchTab(tabName) {
       if (tabName !== "asset") {
         state.selectedTicker = null;
+        if (window.location.hash && window.history && window.history.replaceState) {
+          try {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch (_) {}
+        }
       }
       state.tab = tabName;
       document.querySelectorAll(".tab-panel").forEach((el) => {
@@ -2532,19 +2651,39 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openAssetDetail(ticker) {
+    function openAssetDetail(ticker, fromHistory = false) {
       const asset = state.quoteMap[ticker];
       if (!asset) return;
-      if (state.tab !== "asset") state.prevTab = state.tab;
+      const wasAsset = state.tab === "asset";
+      if (!wasAsset) state.prevTab = state.tab;
       state.selectedTicker = ticker;
       state.chartRange = "1M";
       renderAssetDetail(asset);
       switchTab("asset");
+      if (!fromHistory && window.history) {
+        try {
+          const urlHash = `#${encodeURIComponent(ticker)}`;
+          if (wasAsset && window.history.replaceState) {
+            window.history.replaceState({ view: "asset", ticker }, "", urlHash);
+          } else if (window.history.pushState) {
+            window.history.pushState({ view: "asset", ticker }, "", urlHash);
+          }
+        } catch (_) {}
+      }
     }
 
-    function closeAssetDetail() {
+    function closeAssetDetail(fromHistory = false) {
       haptic();
-      switchTab(state.prevTab || "portfolio");
+      const targetTab = state.prevTab || "portfolio";
+      const hasAssetHistory = Boolean(
+        !fromHistory && window.history && window.history.state && window.history.state.view === "asset"
+      );
+      switchTab(targetTab);
+      if (hasAssetHistory) {
+        try {
+          window.history.back();
+        } catch (_) {}
+      }
     }
 
     function sliceHistory(history, rangeKey) {
@@ -2589,42 +2728,52 @@
 
       showDefaultPrice();
 
-      // Обновляем контекст сравнения с рынком (Alpha) и точный пересчёт в SEK (мультипликативно)
+      // Обновляем контекст сравнения с рынком (Alpha) и точный пересчёт в SEK синхронно с выбранным горизонтом (1Н / 1М / 3М)
       const ctxRow = document.getElementById("asset-context-row");
       const ctxPills = [];
-      const use1M = state.chartRange === "1M" && pts.length >= 15;
-      const horizonTag = use1M ? "1М" : "1Д";
-      const stockRefPct = use1M ? periodPct : asset.change_pct;
+      function pickBenchPct(benchObj) {
+        if (!benchObj) return { pct: null, tag: "1Д", stockPct: asset.change_pct };
+        if (state.chartRange === "1W" && benchObj.change_1w_pct !== null && benchObj.change_1w_pct !== undefined && pts.length >= 4) {
+          return { pct: benchObj.change_1w_pct, tag: "1Н", stockPct: periodPct };
+        }
+        if (state.chartRange === "1M" && benchObj.change_1m_pct !== null && benchObj.change_1m_pct !== undefined && pts.length >= 15) {
+          return { pct: benchObj.change_1m_pct, tag: "1М", stockPct: periodPct };
+        }
+        if (state.chartRange === "3M" && benchObj.change_3m_pct !== null && benchObj.change_3m_pct !== undefined && pts.length >= 25) {
+          return { pct: benchObj.change_3m_pct, tag: "3М", stockPct: periodPct };
+        }
+        return { pct: benchObj.change_pct, tag: "1Д", stockPct: asset.change_pct };
+      }
 
       let idxSym = null;
       if (asset.currency === "kr") idxSym = "^OMX";
       else if (asset.currency === "$") idxSym = (asset.ticker === "BA" || asset.ticker === "T") ? "^GSPC" : "^IXIC";
       const bench = idxSym ? getBenchmarkBySymbol(idxSym) : null;
-      if (bench && stockRefPct !== null && stockRefPct !== undefined) {
-        const bPct = use1M ? bench.change_1m_pct : bench.change_pct;
-        if (bPct !== null && bPct !== undefined) {
-          const alpha = Number(stockRefPct) - Number(bPct);
+      if (bench) {
+        const ref = pickBenchPct(bench);
+        if (ref.pct !== null && ref.pct !== undefined && ref.stockPct !== null && ref.stockPct !== undefined) {
+          const alpha = Number(ref.stockPct) - Number(ref.pct);
           const aObj = formatPct(alpha);
           ctxPills.push(`
             <span class="ctx-pill">
-              <span class="ctx-lbl">vs ${escapeHtml(bench.short || bench.label)} (${horizonTag})</span>
+              <span class="ctx-lbl">vs ${escapeHtml(bench.short || bench.label)} (${ref.tag})</span>
               <span class="ctx-val ${aObj.cls}">${escapeHtml(aObj.text)}</span>
             </span>
           `);
         }
       }
 
-      if ((asset.currency === "$" || asset.currency === "€") && stockRefPct !== null && stockRefPct !== undefined) {
+      if (asset.currency === "$" || asset.currency === "€") {
         const fxSym = asset.currency === "$" ? "SEK=X" : "EURSEK=X";
         const fx = getBenchmarkBySymbol(fxSym);
         if (fx) {
-          const fxPct = use1M ? fx.change_1m_pct : fx.change_pct;
-          if (fxPct !== null && fxPct !== undefined) {
-            const sekPct = ((1 + Number(stockRefPct) / 100) * (1 + Number(fxPct) / 100) - 1) * 100;
+          const ref = pickBenchPct(fx);
+          if (ref.pct !== null && ref.pct !== undefined && ref.stockPct !== null && ref.stockPct !== undefined) {
+            const sekPct = ((1 + Number(ref.stockPct) / 100) * (1 + Number(ref.pct) / 100) - 1) * 100;
             const sObj = formatPct(sekPct);
             ctxPills.push(`
               <span class="ctx-pill fx">
-                <span class="ctx-lbl">В SEK (${horizonTag})</span>
+                <span class="ctx-lbl">В SEK (${ref.tag})</span>
                 <span class="ctx-val ${sObj.cls}">${escapeHtml(sObj.text)}</span>
               </span>
             `);
@@ -2653,29 +2802,45 @@
         asset.turnover || (asset.volume && asset.price ? asset.volume * asset.price : null),
         asset.currency
       );
+      const nowLiveSecVol = Math.floor(Date.now() / 1000);
+      const isOpenLiveVol = Boolean(
+        asset.trading_start && asset.trading_end &&
+        nowLiveSecVol >= asset.trading_start && nowLiveSecVol <= asset.trading_end
+      );
+      const snapTimeVol = state.data && state.data.time ? state.data.time : "";
+      const thinBookNote = !isLiquidTurnover(asset) ? " · тонкий стакан" : "";
+
       if (asset.volume && asset.volume > 0) {
         if (asset.volume_partial) {
           volMain = formatCompactVolume(asset.volume);
-          volSub = turnoverTxt ? `${turnoverTxt} · торги идут` : "торги идут · неполный день";
+          if (isOpenLiveVol) {
+            volSub = turnoverTxt ? `${turnoverTxt} · торги идут` : "торги идут · неполный день";
+          } else {
+            const cutTxt = snapTimeVol ? `неполн. срез ${snapTimeVol}` : "неполная сессия";
+            volSub = turnoverTxt ? `${turnoverTxt} · ${cutTxt}` : cutTxt;
+          }
         } else if (asset.volume_ratio !== null && asset.volume_ratio !== undefined) {
           const vr = Number(asset.volume_ratio);
+          const liquid = isLiquidTurnover(asset);
           const sig = asset.volume_signal || (vr >= 2.5 ? "surge" : (vr >= 1.6 ? "high" : (vr <= 0.6 ? "low" : "normal")));
-          const sigLabel = sig === "surge" ? "Всплеск" : (sig === "high" ? "Высокий" : (sig === "low" ? "Низкий" : "Обычный"));
+          const sigLabel = sig === "surge"
+            ? (liquid ? "Всплеск" : "Выше средн.")
+            : (sig === "high" ? "Высокий" : (sig === "low" ? "Низкий" : "Обычный"));
           volMain = `${sigLabel} · ${vr.toFixed(1)}×`;
-          if (sig === "surge") volCls = "color:#fbbf24;";
-          else if (sig === "high") volCls = "color:var(--gold-bright);";
-          else if (sig === "low") volCls = "color:var(--text-2);";
+          if (sig === "surge" && liquid) volCls = "color:#fbbf24;";
+          else if (sig === "high" && liquid) volCls = "color:var(--gold-bright);";
+          else if (sig === "low" || !liquid) volCls = "color:var(--text-2);";
           const fillPct = Math.max(4, Math.min(100, (vr / 3.0) * 100));
           volMeterHtml = `
             <div class="vol-meter-track" title="Риска = средний объём за 20 дней (1.0×)">
-              <div class="vol-meter-fill ${sig}" style="width:${fillPct.toFixed(0)}%;"></div>
+              <div class="vol-meter-fill ${liquid ? sig : "low"}" style="width:${fillPct.toFixed(0)}%;"></div>
               <div class="vol-meter-tick"></div>
             </div>
           `;
-          volSub = `${formatCompactVolume(asset.volume)}${turnoverTxt ? ` (${turnoverTxt})` : ""}`;
+          volSub = `${formatCompactVolume(asset.volume)}${turnoverTxt ? ` (${turnoverTxt})` : ""}${thinBookNote}`;
         } else {
           volMain = formatCompactVolume(asset.volume);
-          volSub = turnoverTxt ? `${turnoverTxt} · за сессию` : "оборот за сессию";
+          volSub = turnoverTxt ? `${turnoverTxt} · за сессию${thinBookNote}` : `оборот за сессию${thinBookNote}`;
         }
       }
 
@@ -2773,19 +2938,59 @@
         hintEl.textContent = `Цена на ${formatDateShort(pt.ts)}`;
       }
 
+      let isPointerDown = false;
+      function toggleTgVerticalSwipes(enable) {
+        try {
+          if (!isInsideTelegram()) return;
+          if (enable && typeof tg.enableVerticalSwipes === "function") tg.enableVerticalSwipes();
+          if (!enable && typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
+        } catch (_) {}
+      }
+
       function clearScrub() {
+        isPointerDown = false;
         lastIdx = -1;
         scrubLine.style.display = "none";
         scrubDot.style.display = "none";
         endDot.style.display = "block";
+        toggleTgVerticalSwipes(true);
         showDefaultPrice();
       }
 
-      stage.onpointerdown = (e) => { scrubAtClientX(e.clientX); };
-      stage.onpointermove = (e) => { if (e.buttons > 0 || e.pointerType === "touch") scrubAtClientX(e.clientX); };
+      stage.onpointerdown = (e) => {
+        isPointerDown = true;
+        if (e.pointerType !== "mouse") {
+          toggleTgVerticalSwipes(false);
+          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        scrubAtClientX(e.clientX);
+      };
+      stage.onpointermove = (e) => {
+        if (e.pointerType === "mouse" || isPointerDown || e.buttons > 0) {
+          scrubAtClientX(e.clientX);
+        }
+      };
       stage.onpointerup = clearScrub;
       stage.onpointercancel = clearScrub;
-      stage.onpointerleave = clearScrub;
+      stage.onlostpointercapture = clearScrub;
+      stage.onpointerleave = (e) => {
+        if (e.pointerType === "mouse" || !isPointerDown) clearScrub();
+      };
+      // Страховка для старых Android WebView: не даём странице скроллиться во время ведения пальца по графику
+      stage.ontouchstart = (e) => {
+        if (e.touches && e.touches.length === 1) {
+          toggleTgVerticalSwipes(false);
+          scrubAtClientX(e.touches[0].clientX);
+        }
+      };
+      stage.ontouchmove = (e) => {
+        if (e.touches && e.touches.length === 1) {
+          e.preventDefault();
+          scrubAtClientX(e.touches[0].clientX);
+        }
+      };
+      stage.ontouchend = clearScrub;
+      stage.ontouchcancel = clearScrub;
     }
 
     function renderAssetDetail(asset) {
@@ -3503,10 +3708,13 @@
               let volBadgeHtml = "";
               if (!asset.volume_partial && asset.volume_ratio !== null && asset.volume_ratio !== undefined) {
                 const vr = Number(asset.volume_ratio);
-                if (vr >= 2.5) {
+                const liquid = isLiquidTurnover(asset);
+                if (vr >= 2.5 && liquid) {
                   volBadgeHtml = `<span class="vol-badge surge">🔥 ${vr.toFixed(1)}× об.</span>`;
-                } else if (vr >= 1.6) {
+                } else if (vr >= 1.6 && liquid) {
                   volBadgeHtml = `<span class="vol-badge high">⚡ ${vr.toFixed(1)}× об.</span>`;
+                } else if (!liquid && Math.abs(Number(asset.change_pct || 0)) >= 3) {
+                  volBadgeHtml = `<span class="vol-badge thin">тонкий стакан</span>`;
                 } else if (vr <= 0.55 && Math.abs(Number(asset.change_pct || 0)) >= 3) {
                   volBadgeHtml = `<span class="vol-badge thin">тонкий об. ${vr.toFixed(1)}×</span>`;
                 }
@@ -3570,41 +3778,34 @@
       });
     }
 
-    async function init() {
-      document.getElementById("asset-back-btn").addEventListener("click", closeAssetDetail);
-      document.getElementById("brand-home").addEventListener("click", () => {
-        haptic();
-        switchTab("briefing");
+    function enableDesktopHorizontalScroll() {
+      const selectors = ".ticker-strip, .market-bar, .chips, .port-filters, .cal-strip";
+      document.querySelectorAll(selectors).forEach((el) => {
+        el.addEventListener(
+          "wheel",
+          (e) => {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
+              e.preventDefault();
+              el.scrollLeft += e.deltaY;
+            }
+          },
+          { passive: false }
+        );
       });
+    }
 
-      try {
-        if (tg && tg.BackButton) {
-          tg.BackButton.onClick(closeAssetDetail);
-        }
-      } catch (_) {}
+    let lastLoadedAt = 0;
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          haptic();
-          switchTab(btn.getAttribute("data-tab"));
-        });
-      });
-
-      document.querySelectorAll(".stat-tile").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          haptic();
-          const toneKey = btn.getAttribute("data-tone");
-          state.tone = state.tone === toneKey ? null : toneKey;
-          syncToneButtons();
-          renderImportantCards();
-        });
-      });
-
+    async function loadData(isManual = false) {
+      const refreshBtn = document.getElementById("refresh-btn");
+      if (refreshBtn) refreshBtn.classList.add("is-loading");
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("no data");
         state.data = await res.json();
+        lastLoadedAt = Date.now();
 
+        state.quoteMap = {};
         (state.data.portfolio || []).forEach((a) => {
           state.quoteMap[a.ticker] = a;
         });
@@ -3624,10 +3825,80 @@
         renderImportantCards();
         renderNoiseCards();
         renderPortfolio();
+
+        if (state.tab === "asset" && state.selectedTicker && state.quoteMap[state.selectedTicker]) {
+          renderAssetDetail(state.quoteMap[state.selectedTicker]);
+        }
+        if (isManual) haptic("light");
       } catch (err) {
-        document.getElementById("edition-title").textContent = "Сводка готовится";
-        document.getElementById("important-cards").innerHTML =
-          `<div class="empty-state">Как только бот соберёт свежие новости, здесь откроется полный брифинг и котировки 14 компаний.</div>`;
+        if (!state.data) {
+          document.getElementById("edition-title").textContent = "Сводка готовится";
+          document.getElementById("important-cards").innerHTML =
+            `<div class="empty-state">Как только бот соберёт свежие новости, здесь откроется полный брифинг и котировки 14 компаний.</div>`;
+        }
+      } finally {
+        if (refreshBtn) refreshBtn.classList.remove("is-loading");
+      }
+    }
+
+    async function init() {
+      document.getElementById("asset-back-btn").addEventListener("click", () => closeAssetDetail(false));
+      document.getElementById("brand-home").addEventListener("click", () => {
+        haptic();
+        switchTab("briefing");
+      });
+      document.getElementById("refresh-btn").addEventListener("click", () => {
+        haptic();
+        loadData(true);
+      });
+
+      try {
+        if (isInsideTelegram() && tg.BackButton) {
+          tg.BackButton.onClick(() => closeAssetDetail(false));
+        }
+      } catch (_) {}
+
+      // Поддержка системной кнопки/жеста «Назад» в браузерах на Android и ноутбуках
+      window.addEventListener("popstate", (e) => {
+        const st = e.state;
+        if (st && st.view === "asset" && st.ticker && state.quoteMap[st.ticker]) {
+          openAssetDetail(st.ticker, true);
+        } else if (state.tab === "asset") {
+          closeAssetDetail(true);
+        }
+      });
+
+      // Автообновление данных при возврате в свёрнутое приложение на Android/iOS (если прошло > 10 минут)
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && lastLoadedAt && Date.now() - lastLoadedAt > 10 * 60 * 1000) {
+          loadData(false);
+        }
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic();
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.querySelectorAll(".stat-tile").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic();
+          const toneKey = btn.getAttribute("data-tone");
+          state.tone = state.tone === toneKey ? null : toneKey;
+          syncToneButtons();
+          renderImportantCards();
+        });
+      });
+
+      enableDesktopHorizontalScroll();
+      await loadData(false);
+
+      // Если страницу открыли сразу по прямой ссылке с #TICKER
+      const hashTicker = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).toUpperCase();
+      if (hashTicker && state.quoteMap[hashTicker]) {
+        openAssetDetail(hashTicker, true);
       }
     }
 

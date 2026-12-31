@@ -25,9 +25,14 @@ on:
 permissions:
   contents: write # Нужно, чтобы бот сам сохранял обновлённый файл памяти seen.json
 
+concurrency:
+  group: vectornews-bot-main
+  cancel-in-progress: false # Очередь вместо обрыва: текущий запуск всегда завершит отправку и сохранит память
+
 jobs:
   send-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Скачать код бота
         uses: actions/checkout@v4
@@ -62,4 +67,20 @@ jobs:
           [ -f seen.json ] && git add seen.json
           [ -f weekly_archive.json ] && git add weekly_archive.json
           [ -f docs/data.json ] && git add docs/data.json
-          git diff --staged --quiet || (git commit -m "Update news data" && git push)
+          if git diff --staged --quiet; then
+            echo "Изменений в данных нет."
+            exit 0
+          fi
+          git commit -m "Update news data"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Попытка $attempt: на GitHub появился новый коммит, аккуратно синхронизируюсь..."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              git merge -X ours --no-edit origin/main
+            fi
+          done
+          git push origin HEAD:main
