@@ -1,9 +1,9 @@
 {
   "date": "1 января",
-  "time": "15:44",
+  "time": "21:05",
   "tz": "CET",
-  "edition": "Перед открытием США",
-  "updated_ts": 1798814670,
+  "edition": "Вечерний брифинг",
+  "updated_ts": 1798833927,
   "earnings_updated_date": "2027-01-01",
   "market_context": [
     {
@@ -202,7 +202,7 @@
       "change_1w_pct": 1.41,
       "change_1m_pct": 3.39,
       "change_3m_pct": 6.5,
-      "market_ts": 1798812030,
+      "market_ts": 1798833601,
       "history": [
         [
           1797379200,
@@ -264,7 +264,7 @@
       "change_1w_pct": 0.06,
       "change_1m_pct": 0.26,
       "change_3m_pct": -0.98,
-      "market_ts": 1798812030,
+      "market_ts": 1798833601,
       "history": [
         [
           1797379200,
@@ -317,41 +317,141 @@
       ]
     }
   ],
-  "fresh_count": 6,
-  "fresh_noise_count": 0,
+  "fresh_count": 9,
+  "fresh_noise_count": 1,
   "top": [
     {
-      "id": "n1798814670_1",
-      "news_key": "SPCE:spce stock slips after-hours as branson's virgin galactic delays first delta flight to early q2 2027",
-      "company": "Virgin Galactic",
-      "ticker": "SPCE",
-      "tone": "Риск",
+      "id": "n1798833927_0",
+      "news_key": "ACHR:achr stock rises overnight: archer aviation's defense ambitions have barclays turning bullish with 69% upside",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "tone": "Позитив",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Virgin Galactic перенесла первый коммерческий полет Delta на 2027 год"
+      "short_line": "Barclays повысил прогноз по акциям Archer Aviation"
     },
     {
-      "id": "n1798814670_2",
-      "news_key": "PLTR:palantir crosses a $500 billion valuation as its biggest pentagon contract surges. so what's the catch?",
+      "id": "n1798833927_5",
+      "news_key": "PLTR:palantir awarded $926m u.s. army ngc2 product delivery task",
       "company": "Palantir",
       "ticker": "PLTR",
       "tone": "Позитив",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Капитализация Palantir превысила 500 млрд долларов благодаря контракту Maven"
+      "short_line": "Palantir получила контракт армии США на $926 млн"
     },
     {
-      "id": "n1798814670_4",
-      "news_key": "ORCL:oracle's bbb- rating leaves thin cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
-      "company": "Oracle",
-      "ticker": "ORCL",
+      "id": "n1798833927_7",
+      "news_key": "T:at&t, verizon, and t-mobile customers hit with 2027 price hike",
+      "company": "AT&T",
+      "ticker": "T",
       "tone": "Риск",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Рейтинг BBB- оставляет слабый запас при капзатратах"
+      "short_line": "Операторы связи повышают тарифы для абонентов"
     }
   ],
   "important": [
+    {
+      "id": "n1798833927_4",
+      "news_key": "SPCX:is bloom energy (be) undervalued as spacex data center plans refocus attention?",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "SpaceX планирует масштабный дата-центр в Техасе",
+      "summary": "SpaceX представила проект крупного дата-центра в Техасе мощностью до 4,3 ГВт, что привлекло внимание рынка к потенциальным поставщикам оборудования вроде Bloom Energy.",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-undervalued-spacex-data-180706576.html",
+      "published_ts": 1798826826,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798833927_5",
+      "news_key": "PLTR:palantir awarded $926m u.s. army ngc2 product delivery task",
+      "company": "Palantir",
+      "ticker": "PLTR",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Palantir получила контракт армии США на $926 млн",
+      "summary": "Компания Palantir получила контракт армии США NGC2 Product Delivery на сумму 926 миллионов долларов. Сделка укрепляет позиции поставщика в оборонном секторе.",
+      "source": "OrangeSlices AI",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQZUY0ckh4R0VoREZiREtYbXBMSWhiNHgzWGhLX0dJNEZCM3dwbmg4ejJlZWI5bndpU3pQVFpNa0xLS3A3cTMxbUxLRzJ0T3ljd1lxbWZkSlJMRm5BeTRwNTY3S0szY0I5YjBsamgwcGx0VlN6cHVGcXpUMHNYUlI1V1J6d0djcE9HUWc?oc=5",
+      "published_ts": 1798825079,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798833927_7",
+      "news_key": "T:at&t, verizon, and t-mobile customers hit with 2027 price hike",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Операторы связи повышают тарифы для абонентов",
+      "summary": "AT&T, Verizon и T-Mobile объявили о повышении тарифов для клиентов, что может повлиять на потребительские расходы.",
+      "source": "thestreet.com",
+      "link": "https://www.thestreet.com/retail/att-verizon-t-mobile-customers-face-rising-federal-universal-service-charge",
+      "published_ts": 1798823820,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798833927_3",
+      "news_key": "SPCE:virgin galactic (spce): last $5.4m of old notes due feb. 1",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Virgin Galactic готовится к погашению старых нот",
+      "summary": "У Virgin Galactic подходит срок погашения последних старых долговых нот на сумму 5,4 миллиона долларов, запланированный на 1 февраля.",
+      "source": "FourWeekMBA",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8zVF9aTHJlejdqZElrdkNnSDhYMnlZNGhCM3BvR0lDaU9mUlN5NkNweWpwMi1QNjlmZU1kUUtYcGlzVHlRUmFYV01WZm5BY1RtamN1aGFMLUJ0MzM3S0xoMVNPdk5QQVc2TmVBQ3d4Y05idWM?oc=5",
+      "published_ts": 1798818470,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798833927_2",
+      "news_key": "EVTL:vertical aerospace completes aircraft-level critical design review for valo",
+      "company": "Vertical Aerospace",
+      "ticker": "EVTL",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Vertical Aerospace завершила критический этап проектирования Valo",
+      "summary": "Vertical Aerospace отчиталась об успешном завершении критического анализа конструкции воздушного судна на уровне всего аппарата для модели Valo.",
+      "source": "CompositesWorld",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNQjh0OTZpSTFCb08tNUxiTU9ydGFBSURaT0VDQzRrTlo3RWR2QTU3c0YtV0Jic1VGSlVYSTVwZ3pQbFFOdFRweFF1eGZLLTJRT3RyR3MxbUc0Qk1kLWVaeE1OZG1fSFBEVEhNcTN4cXJodjFwR1pnTGVSUTdKRFdic2R1U3JHZUNkRVVsVS1DSzY3MXBwdFY3YlFWTGEwaktWSDBnRDhheFctVE1WdXBOekpR?oc=5",
+      "published_ts": 1798818300,
+      "edition_date": "1 января"
+    },
     {
       "id": "n1798814670_5",
       "news_key": "T:exclusive: elon musk's starlink mobile poses 'zero risk' to at&t, verizon and t-mobile in 2027, telecom a",
@@ -410,6 +510,26 @@
       "source": "Aerospace Global News",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9fT0t4Nk1VR0pETTM1QWhyemhjVlZyWU53NjVBaEZRdFdaVERqQ1JMWmpQWXhYckgyX3V1SF9WbDF5aV9GMm5xQ2p5bUFFRnpMRTZ2Tzl0ZGRuR29mRVIzMTlaUW9IODhnZ1c1aTVlRTM2OWUxaGRj?oc=5",
       "published_ts": 1798803300,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798833927_0",
+      "news_key": "ACHR:achr stock rises overnight: archer aviation's defense ambitions have barclays turning bullish with 69% upside",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Barclays повысил прогноз по акциям Archer Aviation",
+      "summary": "Аналитики Barclays улучшили оценки перспектив Archer Aviation на фоне оборонных амбиций компании, заложив потенциал роста котировок на 69%.",
+      "source": "Stocktwits",
+      "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPYUU0dUxsY3h1WURjWFRNOHVHUlpNZE96NUNGVTlPV0ZMejc1dHRHZVRBQVpfdk1kczJZUjNiODNneUctZkFUN0lzSDRTbWFrZ0JZVnlhYTd2d0gzRktiSjA0bWxPZzJFVW5jclVQQzRBN2NjeW9Hd1hUOUlIQndSSHJnTGpvWXQ2Yi1xQjNjZjU3WlJfLUhnNTJJUk1zdlVuOXQzN3hWeFVNdEFaVVE5cmdQQVVzWUlNME9HSTlnYmF6YnplaFBUcTBlT0diQklyVjdGdE5MM0gzYXNoNlpJY3ZTZHFrZTN1V1VHR0VWZU03eDFrUXNiRDhyTHJWRkM1?oc=5",
+      "published_ts": 1798789466,
       "edition_date": "1 января"
     },
     {
@@ -940,126 +1060,6 @@
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMlhuVlp1QjU3dk9zd3c2XzgzbFRxeFFmYlFDallJZFJYZmN4QndqUFpBR0dCYkFSQXV1aUdkWXFqaFFTQW0xbTZwVmhuRHhnU1J1ak9lMGFiUVh5d19xWEFsSHhCc0dlVDZtZzFRdXVlZTc5RG9GajM2NkhMVWpTNVVLTWFRYy1yT1dzOThyYTQwQkUweVJlQXd2a1Y5TzU1QTJCWEN3cjd5Y2VtQjRvcTViWQ?oc=5",
       "published_ts": 1798656917,
       "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798661597_3",
-      "news_key": "PLTR:palantir ceo alex karp warns the ai boom could spark a backlash if only billionaires get rich. what it means for pltr stock.",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "speech",
-      "highlights": [
-        "Алекс Карп предупредил о рисках общественной реакции на ИИ-бум",
-        "Глава Palantir указал на опасность концентрации богатства только у миллиардеров"
-      ],
-      "short_line": "Глава Palantir предупредил о рисках неравенства от ИИ",
-      "summary": "Генеральный директор Palantir Алекс Карп заявил, что бум искусственного интеллекта может вызвать негативную общественную реакцию, если выгоду от него получат исключительно миллиардеры.",
-      "source": "Barchart.com",
-      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPd0lpTkRjY2UtSFkwRDRUYnJDNDlTOGtyOGY3NU9Lc3I5Q0VpSHhMeF90eDBzOUlJbm51NmltM2c1R1VHOWhFWW5TZjdOc2VDb3NOUXByRFg3aUctTjE0SHkxelFhaGZSdFNVMV9CUkduSUNaM00yR3dvRF9zMXBwT0xxdllpZjluVDhfamQ3dkhNTkNnQndidE1GalRJWmxMaUY5V3Byd2dtbV95M1B2Qk8tQzUwTS1JcFFibXRfcEw2SDd0Y2hMMkdRWFp6M2dTUUdTZ0NTeVJIaWpxbHQ1TkRFTVNXMy13VXlkZjZUeEJ2b1VaMjg0cTBn?oc=5",
-      "published_ts": 1798655343,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798708342_1001",
-      "news_key": "UMAC:northland securities maintains unusual machines(umac.us) with buy rating, cuts target price to $24",
-      "company": "Unusual Machines",
-      "ticker": "UMAC",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Аналитики Northland Securities подтвердили рейтинг акций UMAC",
-      "summary": "Инвестиционная компания Northland Securities сохранила рекомендацию покупать акции Unusual Machines и снизила целевую цену до 24 долларов.",
-      "source": "Moomoo",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa1dabVJ3V2VSOFJuaTBYb09IR242MnVGX1RkUzhWdk9zaU9MZUx0VzR5SXM5R09RWlpzaVBBUmZ2OGVLZVBkZy0zTEFLTGZYTGZxRldsYmU4UUo1ODJqZ05jVHZnakJ0LXMyOXpUOWNGNlh4bXlOMWFseEFtaHdaVlR4RGFYMS1yekpZWUI5OU1IQmphNFFDQkMteGU3dk9lZzNiZEloMnVOUlhXN2RGdVhkeV8waDlELWRV?oc=5",
-      "published_ts": 1798654620,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798794816_6",
-      "news_key": "ORCL:judge temporarily freezes tax break for $43b oracle, openai data center near saline",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Суд заморозил налоговые льготы для дата-центра Oracle и OpenAI",
-      "summary": "Суд временно заморозил налоговые льготы для строящегося дата-центра Oracle и OpenAI стоимостью 43 млрд долларов возле Салина. Это решение создает юридические препятствия для реализации крупного инфраструктурного проекта.",
-      "source": "MLive.com",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOblI2VDR4cVJYREJpZ1VNb2E2Yzg1ejkxTkpaWUJqQWVXaTdoZHppMDBwcmRxSEltRWhsWGEtd3c3VnloTWZpaXNJQ2lQSC1ReHktVUgwejBoNXphRVJ2NWM1V2Q0ZjRCZVlEcVNVdGtrMmRTS2U5YnZmWTlmNld3a1RLN1dZaGVJYWVjRDJqemUybnlVTVpOdW1DSGFiSHRZd0JWUGN5SFNCZGZYYS1lZXVZMFdocHJ3THg5MmxQQ0VXS0ZGbXNVNUpTdw?oc=5",
-      "published_ts": 1798653960,
-      "edition_date": "1 января"
-    },
-    {
-      "id": "n1798747530_0",
-      "news_key": "BA:ba deadline alert: faruqi & faruqi, llp reminds boeing (nyse: ba) investors of securities class action lawsuit deadline on february 2, 2027",
-      "company": "Boeing",
-      "ticker": "BA",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Напоминание о дедлайне судебного иска по Boeing",
-      "summary": "Юридическая фирма Faruqi & Faruqi напомнила инвесторам о приближении срока подачи заявок на участие в коллективном судебном иск по ценным бумагам Boeing до 2 февраля 2027 года.",
-      "source": "Morningstar",
-      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOeUtBWXpiZkwtYjAwLTJxTDNvSXZDbXRkM3RqdERNQmYyRDYzamJQTGdBVzM4a2RmZXV6WjVOdmR4bU9salJ2a1RfUEE0M3ZkbzlhV1o2Vmw3SklCS1IwZFJuc3E2QnFkakJKcHgtbExXREUtSDBrRXlhNi1naU9uTEdSSHBEQ2l3cGZ4TGFmNWdDdWEyOUwzNEJpeEQ4RDRhNW5qZU9ZT0dtb1k4SVJGclNydlZuTzIxTGJmYTlqZnJOU3lfdkozQUFaOGRjNGlpZk85NTlqRk02Z19ZREZzYlhScDl0djVqeWlldm5jU2JEUVhTczA2TkE1OU9KelRLVEhLZU9jS2RkcHZvemlaR0RnOWZsVXJEcFFkYg?oc=5",
-      "published_ts": 1798646220,
-      "edition_date": "31 декабря"
-    },
-    {
-      "id": "n1798814670_4",
-      "news_key": "ORCL:oracle's bbb- rating leaves thin cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Рейтинг BBB- оставляет слабый запас при капзатратах",
-      "summary": "Кредитный рейтинг Oracle на уровне BBB- оставляет минимальный запас прочности на фоне планируемых капитальных затрат в размере 90 миллиардов долларов на ИИ. Это создает риски для долговой нагрузки компании при замедлении рыночного спроса.",
-      "source": "BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9VMllwa0c1ZUZkT05BcWFXa1pSQ1hweTdKNWZIM0FHeGNfcjA4R2ZaNnNGczV1NFZvZEhtU25BeGs3bTl2WVZQUUI5MmhsWEprQTFhSWlqb1FxOXBKV2VOQVBZX0pOWE4yV1NxaWgtdGROZDdkU0E?oc=5",
-      "published_ts": 1798639500,
-      "edition_date": "1 января"
-    },
-    {
-      "id": "n1798641929_7",
-      "news_key": "CATL:catl sues pentagon over chinese military links",
-      "company": "CATL",
-      "ticker": "CATL",
-      "currency": "€",
-      "group": "Аккумуляторы (€)",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Судебный иск против Пентагона",
-      "summary": "CATL подала в суд на Пентагон из-за обвинений в связях с китайскими военными структурами.",
-      "source": "Electrifying.com",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNUDE1eFloVVlwQ1dob2ZYWGtaMGhEZXMxNWZIY3NvU3R6R2pmclZEcU5XYmFXT05nZklCdTRpckRUWTAtZTVtdVoyX2dZYmNpMW15QklqUGl3bUM4SDZQaW1seHJ0YVZ3b3o3ak9RSkxZaE4tYVlZeGhDcUlzbm5aQUkxZzJzeHhnc1FibjBtZ3hnZWs?oc=5",
-      "published_ts": 1798635639,
-      "edition_date": "30 декабря"
     }
   ],
   "noise": [
@@ -1315,6 +1315,26 @@
       "edition_date": "30 декабря"
     },
     {
+      "id": "n1798833927_1000",
+      "news_key": "UMAC:unusual machines (nyseam:umac) stock forecast & analyst predictions",
+      "company": "Unusual Machines",
+      "ticker": "UMAC",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Обзор прогнозов аналитиков по акциям Unusual Machines",
+      "summary": "Опубликованы текущие рыночные прогнозы аналитиков в отношении акций Unusual Machines.",
+      "source": "Simply Wall St",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9valFCYW9NenZJNjRtYW45RjBNSzJuNkItNEJENi0tS2h0WHZrNWlCeXRSYlVDNF9sTUZua0dTd1B1SzRYS2VXYW9vYmVkdVJ4RW9ULXRna2pTRWtlMmNUczNzRnpLbGNzLWpiWjE0aVZhYnVEY3h1cVFkaWxTQQ?oc=5",
+      "published_ts": 1798617600,
+      "edition_date": "1 января"
+    },
+    {
       "id": "n1798641929_1002",
       "news_key": "SPCE:form 4 virgin galactic holdings inc: michael a. colglazier (director, ceo and president) for: 28 december",
       "company": "Virgin Galactic",
@@ -1381,22 +1401,6 @@
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNN05PZjJPamowU0lKRU1kRjM5Q1pTaW90cEtIaFJ6Y2YzYjhEcFRPc0hXS1RaZGRMVWRBSVRqUWlUUXNuc3RQLVNZanhZZlJGeVFNa0UxRTJwaGV3anVDdlJ2NE5uZHFLcUgzNjdCUmRMX3NGRG5DeGx6RkFrcDZPV2JMcWxHaU83?oc=5",
       "published_ts": 1798569124,
       "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798575065_1004",
-      "news_key": "ORCL:wall street sees 74% upside for oracle despite openai concerns - tradingview",
-      "company": "Oracle",
-      "ticker": "ORCL",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "short_line": "Прогнозы аналитиков и давление продаж на акции Oracle",
-      "summary": "Аналитики прогнозируют значительный потенциал роста акций Oracle, несмотря на опасения по поводу конкуренции с OpenAI и сезонные продажи для налоговой оптимизации. Разрыв между прогнозами и рыночным давлением создает неопределенность для краткосрочной динамики котировок.",
-      "source": "TradingView",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbXZwUmE5cXNONl9HSkMtNi1GZGphQkF1aG9vMTRFV2hhR1hqVjlMblFYWXQxOHRmU1IzcDFYZTBPT2N2SHk4eUMzQUk2SUcydFpRRjdneXdONFplR05VWEwzNnpKSFhfRmdsOWFLUC1KNWNEakJ2Vnd5R05WeXlhY0c1VS0xTDFTVGFtOHlYZnNoLXZ4MDBUZUJ1UTBwT0pYV0tXcy1VOUNTSVpIalM4MngxVUtINEd5MUh1cDRn?oc=5",
-      "published_ts": 1798568770,
-      "edition_date": "29 декабря"
     }
   ],
   "portfolio": [
@@ -1697,7 +1701,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 2,
+      "news_count": 3,
       "noise_count": 2
     },
     {
@@ -1997,7 +2001,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 4,
+      "news_count": 3,
       "noise_count": 2
     },
     {
@@ -2597,7 +2601,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 0,
+      "news_count": 1,
       "noise_count": 0
     },
     {
@@ -2897,7 +2901,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 2,
+      "news_count": 3,
       "noise_count": 4
     },
     {
@@ -3197,7 +3201,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 7,
       "noise_count": 0
     },
     {
@@ -3797,8 +3801,8 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 1,
-      "noise_count": 2
+      "news_count": 0,
+      "noise_count": 3
     },
     {
       "ticker": "XTND",
@@ -4397,8 +4401,8 @@
         "period": "период до фев 2027",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
-      "noise_count": 2
+      "news_count": 4,
+      "noise_count": 1
     },
     {
       "ticker": "T",
@@ -4697,7 +4701,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 5,
+      "news_count": 6,
       "noise_count": 3
     },
     {
@@ -5597,7 +5601,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 3,
+      "news_count": 2,
       "noise_count": 0
     }
   ],
