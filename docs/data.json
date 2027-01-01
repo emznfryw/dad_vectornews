@@ -1,9 +1,9 @@
 {
   "date": "1 января",
-  "time": "10:13",
+  "time": "12:35",
   "tz": "CET",
-  "edition": "Утренний брифинг",
-  "updated_ts": 1798794816,
+  "edition": "Дневной брифинг",
+  "updated_ts": 1798803331,
   "earnings_updated_date": "2027-01-01",
   "market_context": [
     {
@@ -202,7 +202,7 @@
       "change_1w_pct": 1.41,
       "change_1m_pct": 3.39,
       "change_3m_pct": 6.5,
-      "market_ts": 1798794030,
+      "market_ts": 1798801230,
       "history": [
         [
           1797379200,
@@ -264,7 +264,7 @@
       "change_1w_pct": 0.06,
       "change_1m_pct": 0.26,
       "change_3m_pct": -0.98,
-      "market_ts": 1798794030,
+      "market_ts": 1798801230,
       "history": [
         [
           1797379200,
@@ -317,38 +317,38 @@
       ]
     }
   ],
-  "fresh_count": 9,
-  "fresh_noise_count": 1,
+  "fresh_count": 5,
+  "fresh_noise_count": 0,
   "top": [
     {
-      "id": "n1798794816_0",
-      "news_key": "ACHR:archer aviation to cut 20% of workforce after acquiring boeing's units – firm eyes up to $190m in annual savings",
-      "company": "Archer Aviation",
-      "ticker": "ACHR",
+      "id": "n1798803331_1",
+      "news_key": "SPCX:dod gave spacex $2.84b no-bid deal days before naming elon musk to new war panel",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "tone": "Риск",
+      "is_official": false,
+      "event_type": "news",
+      "short_line": "SpaceX получила оборонный контракт на 2.84 млрд"
+    },
+    {
+      "id": "n1798803331_2",
+      "news_key": "PLTR:palantir deepens u.s. defense ties, with pentagon ai revenue set to double in 2027, analyst says",
+      "company": "Palantir",
+      "ticker": "PLTR",
       "tone": "Позитив",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Archer сократит 20% штата после приобретения активов Boeing"
+      "short_line": "Аналитик прогнозирует рост доходов Palantir от Пентагона"
     },
     {
-      "id": "n1798794816_4",
-      "news_key": "ORCL:broadcom reportedly agrees to lend oracle up to $15.7 billion for openai's chips as nvidia pushes back. that's more openai risk for broadcom",
+      "id": "n1798803331_3",
+      "news_key": "ORCL:oracle cut 21,000 jobs in 2026 as its $90 billion ai buildout burned $24.4 billion in cash",
       "company": "Oracle",
       "ticker": "ORCL",
       "tone": "Риск",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Broadcom согласилась предоставить Oracle кредит на чипы"
-    },
-    {
-      "id": "n1798794816_8",
-      "news_key": "CATL:catl says new test rig can recreate -50°c cold and gale-force wind",
-      "company": "CATL",
-      "ticker": "CATL",
-      "tone": "Позитив",
-      "is_official": false,
-      "event_type": "news",
-      "short_line": "CATL создала испытательный стенд для экстремальных условий"
+      "short_line": "Oracle сократила 21000 сотрудников в ходе масштабных расходов"
     }
   ],
   "important": [
@@ -539,6 +539,26 @@
       "edition_date": "31 декабря"
     },
     {
+      "id": "n1798803331_1",
+      "news_key": "SPCX:dod gave spacex $2.84b no-bid deal days before naming elon musk to new war panel",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "SpaceX получила оборонный контракт на 2.84 млрд",
+      "summary": "Министерство обороны США заключило со SpaceX контракт на сумму 2,84 миллиарда долларов без проведения открытого тендера. Сделка была заключена за несколько дней до назначения Илона Маска в новый военный совет.",
+      "source": "Military.com",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOLWp3ck1yTEZkbHVLVXZqYm53a1BYQUNENW56aVdScU5vMGlPd1Z5TXBZT2RmdGdyRXJYTi04YWdFTHRtSGZ2Z2gzR3J1SnBMempjcTJHdkNPWkg3ZHY3VW9jNEhjNmgyX0JiV3AwRk1SR3ZuRlQydDJWWEp4OHZuWl9BQklPaUc0ZVVUN1BHckNnak5XNXFXdC1WekFxejJnLWhCQnY0WQ?oc=5",
+      "published_ts": 1798728331,
+      "edition_date": "1 января"
+    },
+    {
       "id": "n1798728344_3",
       "news_key": "PLTR:palantir stock closes at a record high, up 20% this year",
       "company": "Palantir",
@@ -699,6 +719,26 @@
       "edition_date": "31 декабря"
     },
     {
+      "id": "n1798803331_3",
+      "news_key": "ORCL:oracle cut 21,000 jobs in 2026 as its $90 billion ai buildout burned $24.4 billion in cash",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Oracle сократила 21000 сотрудников в ходе масштабных расходов",
+      "summary": "В ходе масштабного инвестирования в инфраструктуру ИИ на сумму 90 миллиардов долларов Oracle сократила 21 000 рабочих мест в 2026 году. Капитальные затраты компании привели к сжиганию 24,4 миллиарда долларов наличными.",
+      "source": "BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhWWRrYThfam1PMlBnckxuOE5NTUtkM05JNmkyeXhtcUxOdTRuemM4dVp1ZlNUUU1DMThhdVRHTFBOZkxxa0ZnTHdYUXhvY0dRd1lDai12UGhxOGhJVjRUQy14aEJYRkNaYWlzYlhSNE5uT0tqQWc?oc=5",
+      "published_ts": 1798713300,
+      "edition_date": "1 января"
+    },
+    {
       "id": "n1798728344_0",
       "news_key": "BA:faa orders boeing 757-200 wing inspections after 13 crack findings",
       "company": "Boeing",
@@ -776,6 +816,26 @@
       "source": "ABC News - Breaking News, Latest News and Videos",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYjVhSG5zbDZpT1QxeTdRTTBPNDl3RjB6TWszZGxtTzFuZEJTdF9JMDN3b2JwTU9QMXRPZ3FnSDZ2Wm55cFpwNlpMVWk1OVotNGItRERJUzVaNEZBai1uSUFuVjFGMGNUc0I5RFBLWVRTMEljZVFIODd0NFI3dTgwVkNaMnVFYVpMOV84anFkVV9pV1A3cUJzNF9tM3VwRm9TMW1iX1hSTXlPZTDSAbABQVVfeXFMTlhGUlNyYkgyTzEzRFF4N3ZRMWROVVQxdXFVbTFxZzA3aW5nQ0d6bXpfbWtHYVZaeE1MdmdhZi1yWXVRR3VSZm1DMzAtQmxBNExqNE1WVnJpbkdMV1hoYlFQRlliX29GTjFXb2MwcDhiV3RvVTJjVjhsYWs5WWh3UzdwbGxIaTBBdXpOU1hhSjYtZG9JUElaY2NITEpaVFVkY0FUdkhkUzFDd1RQb2xNS1M?oc=5",
       "published_ts": 1798678528,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798803331_2",
+      "news_key": "PLTR:palantir deepens u.s. defense ties, with pentagon ai revenue set to double in 2027, analyst says",
+      "company": "Palantir",
+      "ticker": "PLTR",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Аналитик прогнозирует рост доходов Palantir от Пентагона",
+      "summary": "Аналитики MarketWatch сообщили об укреплении оборонных позиций Palantir в США. Ожидается, что выручка компании от контрактов с Пентагоном в области искусственного интеллекта удвоится к 2027 году.",
+      "source": "MarketWatch",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQODNGTWx2VkpWaGM2UllTcy1GQ0x4bGkwXzh1anJYeHBPaldHSHdFeTRaOXhSQjdLTHNaeE54WXh1QlNFdkdKTHNzQml3bllwdEp2dG1mbU9XU1Eza3NtT3lqMmZGQmw4VVRHYUJwVG8yOEVpRWVHMTc1OTcxeGlhUkpuTXdYdU95Rko4LVUxWFJzR19XcVdpZlN2c1JvbU84U1l5SlZwejFlbG1NVmdVRjJUREZMY1ZhN0o5Sm1NLUJPeDVQYUFJX1dxRFhFOGhGQ2c?oc=5",
+      "published_ts": 1798661460,
       "edition_date": "1 января"
     },
     {
@@ -987,23 +1047,6 @@
       "source": "ELE Times",
       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOU2p5X0pscTk4ZkNUNmswYlRJMGJ4MGtGeVg4VHBxbzFDY1cyZ2RLellEWUlvSE4tanF2SjNCaU4waTBvWVRpSUNCV0JiWWZpUXZFc0tCRTFGb2JmcWJJU2F4Z2s5SVBxd2VWbW1mZmFKVkZiRmNrRENQNnN3WmJCWjIwWk1FcnZPdnJNN1B2cTZDekRFaVBlS1dBRU1ObHVEcXFWeXFLTFE5QXozOFNMUFJkUjByMm9YZTRhbWpZVGlKNHB5LTY0Z0dEVXBfRGVaR0lFZWptMHJpdlhLWEVRY1BR?oc=5",
       "published_ts": 1798617185,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798619148_6",
-      "news_key": "CATL:tinci materials and catl sign three-year agreement, expected to purchase 2.25 million tons of electrolyte",
-      "company": "CATL",
-      "ticker": "CATL",
-      "currency": "€",
-      "group": "Аккумуляторы (€)",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_top": false,
-      "short_line": "Заключение трехлетнего контракта на поставку электролита",
-      "summary": "CATL подписала трехлетнее соглашение с Tinci Materials на закупку до 2.25 миллионов тонн электролита. Контракт гарантирует стабильные поставки сырья для растущего производства аккумуляторов.",
-      "source": "Gasgoo",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQaVRCWk9zYnA0d3VtSmVNbFVzdGdhZjl0T2UxQ0s5SmNVVWZCR3M2MjREWWhiV2hSb3FtR2lTbG54UEM1QjdycGd5NlZkbUlOMFVEQUVoWnhDcVFudGlfck5OM1V1dGpwd3c2dkRUZEZFLUNmQm1nOW04emdIUEFMRDI4emtEZ0FXT0YxRy1WcmVOVEk2cXdrcXl1NkU0ZW5Id2hkV3BYVWRPSXVrenVGb19zeEtkV1NmeUt2NDVVQUtNQjVxMHg0ZGhtZUFTOFY5U3FFcGF2LW5Jb3VqZkpncmJ0aXo5c0RGR20zTzNqZWFoSDNNYUE?oc=5",
-      "published_ts": 1798615358,
       "edition_date": "30 декабря"
     }
   ],
@@ -1366,7 +1409,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 82585272.0,
-      "market_cap_usd": 2560368609,
+      "market_cap_usd": 2588504500,
       "cap_tier": "mid",
       "price_risk": "",
       "sparkline": [
@@ -1666,7 +1709,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 1008982468.0,
-      "market_cap_usd": 127259534757,
+      "market_cap_usd": 125983689852,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -1966,7 +2009,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 2030976.0,
-      "market_cap_usd": 425168521,
+      "market_cap_usd": 446078428,
       "cap_tier": "small",
       "price_risk": "",
       "sparkline": [
@@ -2266,7 +2309,7 @@
       "volume_partial": false,
       "volume_signal": "high",
       "turnover": 1089092.8,
-      "market_cap_usd": 43357577,
+      "market_cap_usd": 39799256,
       "cap_tier": "micro",
       "price_risk": "below_1",
       "sparkline": [
@@ -2566,7 +2609,7 @@
       "volume_partial": false,
       "volume_signal": "high",
       "turnover": 16306727.0,
-      "market_cap_usd": 159266084,
+      "market_cap_usd": 165333376,
       "cap_tier": "micro",
       "price_risk": "near_1",
       "sparkline": [
@@ -2866,7 +2909,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 8476487046.0,
-      "market_cap_usd": 2050740589500,
+      "market_cap_usd": 2068939164864,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -3142,7 +3185,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 5,
+      "news_count": 6,
       "noise_count": 0
     },
     {
@@ -3166,7 +3209,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 3179890890.0,
-      "market_cap_usd": 513030165445,
+      "market_cap_usd": 507295550053,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -3442,7 +3485,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 7,
       "noise_count": 1
     },
     {
@@ -3466,7 +3509,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 22335336.0,
-      "market_cap_usd": 599061074,
+      "market_cap_usd": 584525810,
       "cap_tier": "small",
       "price_risk": "",
       "sparkline": [
@@ -3766,7 +3809,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 5070069.0,
-      "market_cap_usd": 582283826,
+      "market_cap_usd": 574415134,
       "cap_tier": "small",
       "price_risk": "",
       "sparkline": [
@@ -4066,7 +4109,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 2162870432.0,
-      "market_cap_usd": 356076075428,
+      "market_cap_usd": 348604200140,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -4342,7 +4385,7 @@
         "period": "период до фев 2027",
         "source": "Календарь биржи"
       },
-      "news_count": 5,
+      "news_count": 6,
       "noise_count": 2
     },
     {
@@ -4366,7 +4409,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 614846472.0,
-      "market_cap_usd": 163090020483,
+      "market_cap_usd": 163494218152,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -5266,7 +5309,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 66596.95,
-      "market_cap_usd": 151527315616,
+      "market_cap_usd": 150750043386,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -5542,7 +5585,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 5,
       "noise_count": 0
     }
   ],
