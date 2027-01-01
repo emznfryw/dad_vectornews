@@ -1,9 +1,9 @@
 {
   "date": "1 января",
-  "time": "12:35",
+  "time": "15:44",
   "tz": "CET",
-  "edition": "Дневной брифинг",
-  "updated_ts": 1798803331,
+  "edition": "Перед открытием США",
+  "updated_ts": 1798814670,
   "earnings_updated_date": "2027-01-01",
   "market_context": [
     {
@@ -202,7 +202,7 @@
       "change_1w_pct": 1.41,
       "change_1m_pct": 3.39,
       "change_3m_pct": 6.5,
-      "market_ts": 1798801230,
+      "market_ts": 1798812030,
       "history": [
         [
           1797379200,
@@ -264,7 +264,7 @@
       "change_1w_pct": 0.06,
       "change_1m_pct": 0.26,
       "change_3m_pct": -0.98,
-      "market_ts": 1798801230,
+      "market_ts": 1798812030,
       "history": [
         [
           1797379200,
@@ -317,41 +317,101 @@
       ]
     }
   ],
-  "fresh_count": 5,
+  "fresh_count": 6,
   "fresh_noise_count": 0,
   "top": [
     {
-      "id": "n1798803331_1",
-      "news_key": "SPCX:dod gave spacex $2.84b no-bid deal days before naming elon musk to new war panel",
-      "company": "SpaceX",
-      "ticker": "SPCX",
+      "id": "n1798814670_1",
+      "news_key": "SPCE:spce stock slips after-hours as branson's virgin galactic delays first delta flight to early q2 2027",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
       "tone": "Риск",
       "is_official": false,
       "event_type": "news",
-      "short_line": "SpaceX получила оборонный контракт на 2.84 млрд"
+      "short_line": "Virgin Galactic перенесла первый коммерческий полет Delta на 2027 год"
     },
     {
-      "id": "n1798803331_2",
-      "news_key": "PLTR:palantir deepens u.s. defense ties, with pentagon ai revenue set to double in 2027, analyst says",
+      "id": "n1798814670_2",
+      "news_key": "PLTR:palantir crosses a $500 billion valuation as its biggest pentagon contract surges. so what's the catch?",
       "company": "Palantir",
       "ticker": "PLTR",
       "tone": "Позитив",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Аналитик прогнозирует рост доходов Palantir от Пентагона"
+      "short_line": "Капитализация Palantir превысила 500 млрд долларов благодаря контракту Maven"
     },
     {
-      "id": "n1798803331_3",
-      "news_key": "ORCL:oracle cut 21,000 jobs in 2026 as its $90 billion ai buildout burned $24.4 billion in cash",
+      "id": "n1798814670_4",
+      "news_key": "ORCL:oracle's bbb- rating leaves thin cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
       "company": "Oracle",
       "ticker": "ORCL",
       "tone": "Риск",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Oracle сократила 21000 сотрудников в ходе масштабных расходов"
+      "short_line": "Рейтинг BBB- оставляет слабый запас при капзатратах"
     }
   ],
   "important": [
+    {
+      "id": "n1798814670_5",
+      "news_key": "T:exclusive: elon musk's starlink mobile poses 'zero risk' to at&t, verizon and t-mobile in 2027, telecom a",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Starlink Mobile не угрожает сотовым операторам",
+      "summary": "Аналитики телекоммуникационного сектора оценили риски от нового сервиса Starlink Mobile как нулевые для позиций AT&T, Verizon и T-Mobile на горизонте 2027 года. Это снижает опасения инвесторов насчет будущей конкуренции в мобильном сегменте.",
+      "source": "Benzinga",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQa1AwOXlHeDdmenlTQWl2QzNUdlg4ekJZdVVPWVJQdW13Y0lMdTRwWmk0MENQd3I5WTdGcGktNElSQnY0OHNnTnlMMWVZNkFxcVh6RkV0REloUXFWQW1CSGs1QWRvOWd1V2ptaFJxMnAtdEVRbWszeXMxcDIzazlGY3NQSWN3MjE3SE5kLTRsRWwwUGNyTmVFQ0xVMVFlemFwN3d5Z0dhalBPSTRLRlpucDJsQjRHS0MtTnZpOURzWmZSQ1JGakdWQnoycjg4MmxBNDdCMi1ndVU5SExvMXpwRm1SRVNaXzZ3NDZKR1hoRTRPdw?oc=5",
+      "published_ts": 1798808409,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798814670_2",
+      "news_key": "PLTR:palantir crosses a $500 billion valuation as its biggest pentagon contract surges. so what's the catch?",
+      "company": "Palantir",
+      "ticker": "PLTR",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Капитализация Palantir превысила 500 млрд долларов благодаря контракту Maven",
+      "summary": "Акции Palantir закрылись на рекордном уровне с рыночной стоимостью 513 миллиардов долларов после того, как аналитики William Blair отметили рост ключевого контракта Maven с Пентагоном до 1 миллиарда долларов.",
+      "source": "Yahoo Finance",
+      "link": "https://www.tikr.com/blog/palantir-crosses-a-500-billion-valuation-as-its-biggest-pentagon-contract-surges-so-whats-the-catch?ref=yahoofinance&tlnk=yf-270101-9g5r7whh",
+      "published_ts": 1798804044,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798814670_0",
+      "news_key": "BA:will the boeing 777x be certified in 2027?",
+      "company": "Boeing",
+      "ticker": "BA",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Нейтрально",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Обсуждение возможных сроков сертификации самолета Boeing 777X",
+      "summary": "Экспертное сообщество обсуждает перспективы получения сертификата летной годности для широкофюзеляжного самолета Boeing 777X к 2027 году.",
+      "source": "Aerospace Global News",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9fT0t4Nk1VR0pETTM1QWhyemhjVlZyWU53NjVBaEZRdFdaVERqQ1JMWmpQWXhYckgyX3V1SF9WbDF5aV9GMm5xQ2p5bUFFRnpMRTZ2Tzl0ZGRuR29mRVIzMTlaUW9IODhnZ1c1aTVlRTM2OWUxaGRj?oc=5",
+      "published_ts": 1798803300,
+      "edition_date": "1 января"
+    },
     {
       "id": "n1798794816_1",
       "news_key": "SPCX:elon musk's starlink is getting too big for europe's telecom giants, warns ericsson ceo — says spacex's service is going to have 'enormous scale'",
@@ -393,6 +453,26 @@
       "source": "Stocktwits",
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRGNaUWNQbGlWYlozT1BwOVRobVl5MHl0OE11Z3BzREpGaFAzd2ZIdkRnZkNxcmFqWHhrYjlHTlBKNmdyUmNtb3F4VW5aVzM5bWRqV0dTQTJjRUlYQ0VFa1EzS3pxbVk0ZTdqTXZGdzRraldGeF9mT05IWHlURS1vQ3dscXNaRldhX2dZVzJuTWFSQktiaDdnUXhtaU9QalQ0UG4zQlY5V2NSUQ?oc=5",
       "published_ts": 1798758179,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798814670_1",
+      "news_key": "SPCE:spce stock slips after-hours as branson's virgin galactic delays first delta flight to early q2 2027",
+      "company": "Virgin Galactic",
+      "ticker": "SPCE",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Virgin Galactic перенесла первый коммерческий полет Delta на 2027 год",
+      "summary": "Virgin Galactic перенесла запуск своего первого суборбитального полета класса Delta на начало второго квартала 2027 года, что вызвало снижение котировок в послебиржевые часы.",
+      "source": "Stocktwits",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOM0JKR1Etd1gtWmVCLXpIcXh4bGhvOVRSWUZZT0x3ek5BT1IwQVBTc0tESVQ1UmlmSjBtajFlSkM3TDZrWTR5ZXNsVG8zUVEyNHdqZV9NdHlQWmdiVTVCbzBVSjRtZkVwSGVQZldjb1JpZlpBbzFjNHRZQ21LRElPaVVXYXZoMFZEaUR5NGFfMHAyc2ZUbXdGdkRxQ2U1dUVuQjJkYlgtTjI1dE9qRW4zUzN5V2ZGbkdjaDFVenRhR0NkQVN6YjFfci1yU0dDNlRqTHVBNFRwbEhYLWtIVVhlN1Y4QVhoSGJNUUJ6dFlIUlEySlktekp3?oc=5",
+      "published_ts": 1798753890,
       "edition_date": "1 января"
     },
     {
@@ -557,26 +637,6 @@
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOLWp3ck1yTEZkbHVLVXZqYm53a1BYQUNENW56aVdScU5vMGlPd1Z5TXBZT2RmdGdyRXJYTi04YWdFTHRtSGZ2Z2gzR3J1SnBMempjcTJHdkNPWkg3ZHY3VW9jNEhjNmgyX0JiV3AwRk1SR3ZuRlQydDJWWEp4OHZuWl9BQklPaUc0ZVVUN1BHckNnak5XNXFXdC1WekFxejJnLWhCQnY0WQ?oc=5",
       "published_ts": 1798728331,
       "edition_date": "1 января"
-    },
-    {
-      "id": "n1798728344_3",
-      "news_key": "PLTR:palantir stock closes at a record high, up 20% this year",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Годовой объем контракта Maven превысил 1 млрд долларов",
-      "summary": "Акции Palantir закрылись на историческом максимуме на фоне данных инвестиционной компании William Blair о том, что ключевой военный контракт Maven превысил отметку в 1 миллиард долларов годового регулярного дохода. Рост спроса на военное программное обеспечение искусственного интеллекта поддерживает рекордную динамику котировок.",
-      "source": "Yahoo Finance",
-      "link": "https://finance.yahoo.com/video/palantir-stock-closes-at-a-record-high-up-20-this-year-144127963.html",
-      "published_ts": 1798728087,
-      "edition_date": "31 декабря"
     },
     {
       "id": "n1798728344_1",
@@ -965,21 +1025,24 @@
       "edition_date": "31 декабря"
     },
     {
-      "id": "n1798641929_5",
-      "news_key": "ORCL:oracle's bbb- rating leaves no cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
+      "id": "n1798814670_4",
+      "news_key": "ORCL:oracle's bbb- rating leaves thin cushion as $90 billion ai capex looms; meta's aa- can absorb a cut",
       "company": "Oracle",
       "ticker": "ORCL",
       "currency": "$",
       "group": "Технологии и телеком",
       "tone": "Риск",
       "is_noise": false,
-      "is_top": false,
-      "short_line": "Риск снижения кредитного рейтинга из-за капзатрат",
-      "summary": "Кредитный рейтинг Oracle BBB- не имеет запаса прочности на фоне масштабных капитальных затрат на искусственный интеллект в размере 90 млрд долларов.",
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Рейтинг BBB- оставляет слабый запас при капзатратах",
+      "summary": "Кредитный рейтинг Oracle на уровне BBB- оставляет минимальный запас прочности на фоне планируемых капитальных затрат в размере 90 миллиардов долларов на ИИ. Это создает риски для долговой нагрузки компании при замедлении рыночного спроса.",
       "source": "BigGo Finance",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9VMllwa0c1ZUZkT05BcWFXa1pSQ1hweTdKNWZIM0FHeGNfcjA4R2ZaNnNGczV1NFZvZEhtU25BeGs3bTl2WVZQUUI5MmhsWEprQTFhSWlqb1FxOXBKV2VOQVBZX0pOWE4yV1NxaWgtdGROZDdkU0E?oc=5",
       "published_ts": 1798639500,
-      "edition_date": "30 декабря"
+      "edition_date": "1 января"
     },
     {
       "id": "n1798641929_7",
@@ -996,57 +1059,6 @@
       "source": "Electrifying.com",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNUDE1eFloVVlwQ1dob2ZYWGtaMGhEZXMxNWZIY3NvU3R6R2pmclZEcU5XYmFXT05nZklCdTRpckRUWTAtZTVtdVoyX2dZYmNpMW15QklqUGl3bUM4SDZQaW1seHJ0YVZ3b3o3ak9RSkxZaE4tYVlZeGhDcUlzbm5aQUkxZzJzeHhnc1FibjBtZ3hnZWs?oc=5",
       "published_ts": 1798635639,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798630306_3",
-      "news_key": "CATL:catl and entech expand partnership to sodium-ion storage",
-      "company": "CATL",
-      "ticker": "CATL",
-      "currency": "€",
-      "group": "Аккумуляторы (€)",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Партнерство CATL и Entech в сфере батарей",
-      "summary": "CATL и Entech расширили партнерство в области систем хранения энергии на основе натрий-ионных аккумуляторов. Соглашение расширяет присутствие технологий компании на европейском рынке.",
-      "source": "TaiyangNews",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQVm1OVVFVdEpTLThTVXczTWtMOUVUWVlZZnl0dlVJLXRFNVZZUVJZdEx4dUV1QXFoUDFEMUw4WDl1VEFqdmh1TTkyeHVrZFNHeS1LWHZoZnVQaXl5Z3ozT0ZUdEVKT1JRYld5Q09DZ2JKRWdXRzNrd0s3RnlsZVJkdDZ4UEZ4ZlpQMWJQNEl3MXM5TkE?oc=5",
-      "published_ts": 1798629980,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798619148_3",
-      "news_key": "PLTR:key facts: palantir revenue up 96%; ark sold about $4 million; burry reportedly bet against it",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_top": false,
-      "short_line": "Финансовые показатели и сделки крупных инвесторов",
-      "summary": "Выручка компании выросла на 96%, при этом фонды ARK сократили позицию, а инвестор Майкл Бьюри открыл короткие позиции по акциям. Изменения в составе акционеров отражают рост рыночной оценки компании.",
-      "source": "TradingView",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPTy10WE5yTXNtNmdoNlRha1B0VWxJZW5ZdlhaODQxa1hzWjNkREY5ZWkwazc2X1JIa2xiZ0ZiSzVPdTRDN2Fvek9KRlhCME9hdHNKbmdEN2tJdVc5NHhyWHk1VnFzWndhVTRUdXRXM0tYcFBYZzhBbnktTThxejlQSENBYmxHeWE0NmFqS1E4T1FVSlBiTFlUc0J0QUhMeGx1QUdacUpIUFhNbi1HVVdBcUZxMlNVc1Bsa1RqQXBpTExkQXJuMzlkYXljZjVqSkZwR1pEUENFVUJjQTFPYjFHM3p0NDl6dw?oc=5",
-      "published_ts": 1798617600,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798619148_5",
-      "news_key": "CATL:catl advances solid-state ev battery development towards 2027 production: 500 wh/kg energy density could transform e-mobility",
-      "company": "CATL",
-      "ticker": "CATL",
-      "currency": "€",
-      "group": "Аккумуляторы (€)",
-      "tone": "Позитив",
-      "is_noise": false,
-      "is_top": true,
-      "short_line": "Прогресс в разработке твердотельных батарей",
-      "summary": "CATL продвигает разработку твердотельных аккумуляторов с плотностью энергии 500 Вт·ч/кг с планами на серийное производство к 2027 году. Новая технология существенно повысит запас хода электромобилей.",
-      "source": "ELE Times",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOU2p5X0pscTk4ZkNUNmswYlRJMGJ4MGtGeVg4VHBxbzFDY1cyZ2RLellEWUlvSE4tanF2SjNCaU4waTBvWVRpSUNCV0JiWWZpUXZFc0tCRTFGb2JmcWJJU2F4Z2s5SVBxd2VWbW1mZmFKVkZiRmNrRENQNnN3WmJCWjIwWk1FcnZPdnJNN1B2cTZDekRFaVBlS1dBRU1ObHVEcXFWeXFLTFE5QXozOFNMUFJkUjByMm9YZTRhbWpZVGlKNHB5LTY0Z0dEVXBfRGVaR0lFZWptMHJpdlhLWEVRY1BR?oc=5",
-      "published_ts": 1798617185,
       "edition_date": "30 декабря"
     }
   ],
@@ -1985,7 +1997,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 3,
+      "news_count": 4,
       "noise_count": 2
     },
     {
@@ -2885,7 +2897,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 1,
+      "news_count": 2,
       "noise_count": 4
     },
     {
@@ -3485,7 +3497,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 7,
+      "news_count": 6,
       "noise_count": 1
     },
     {
@@ -4685,7 +4697,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 4,
+      "news_count": 5,
       "noise_count": 3
     },
     {
@@ -5585,7 +5597,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 5,
+      "news_count": 3,
       "noise_count": 0
     }
   ],
