@@ -1,22 +1,22 @@
 {
-  "date": "31 декабря",
-  "time": "21:05",
+  "date": "1 января",
+  "time": "10:13",
   "tz": "CET",
-  "edition": "Вечерний брифинг",
-  "updated_ts": 1798747530,
-  "earnings_updated_date": "2026-12-31",
+  "edition": "Утренний брифинг",
+  "updated_ts": 1798794816,
+  "earnings_updated_date": "2027-01-01",
   "market_context": [
     {
       "symbol": "^GSPC",
       "label": "S&P 500",
       "short": "S&P",
       "kind": "index",
-      "price": 7252.33,
-      "change_pct": -1.08,
-      "change_1w_pct": -1.71,
-      "change_1m_pct": -2.05,
-      "change_3m_pct": -5.22,
-      "market_ts": 1798747529,
+      "price": 7265.61,
+      "change_pct": -0.9,
+      "change_1w_pct": -1.53,
+      "change_1m_pct": -1.87,
+      "change_3m_pct": -5.23,
+      "market_ts": 1798752626,
       "history": [
         [
           1797345000,
@@ -64,7 +64,7 @@
         ],
         [
           1798727400,
-          7252.33
+          7265.61
         ]
       ]
     },
@@ -73,12 +73,12 @@
       "label": "Nasdaq",
       "short": "Nasdaq",
       "kind": "index",
-      "price": 24439.21,
-      "change_pct": -1.18,
-      "change_1w_pct": -2.36,
-      "change_1m_pct": -1.46,
-      "change_3m_pct": -9.02,
-      "market_ts": 1798747528,
+      "price": 24493.168,
+      "change_pct": -0.96,
+      "change_1w_pct": -2.14,
+      "change_1m_pct": -1.24,
+      "change_3m_pct": -8.85,
+      "market_ts": 1798755359,
       "history": [
         [
           1797345000,
@@ -126,7 +126,7 @@
         ],
         [
           1798727400,
-          24439.21
+          24493.168
         ]
       ]
     },
@@ -197,17 +197,13 @@
       "label": "USD/SEK",
       "short": "USD/SEK",
       "kind": "fx",
-      "price": 10.6528,
-      "change_pct": 0.85,
-      "change_1w_pct": 1.39,
-      "change_1m_pct": 3.47,
-      "change_3m_pct": 6.62,
-      "market_ts": 1798747529,
+      "price": 10.6584,
+      "change_pct": 0.67,
+      "change_1w_pct": 1.41,
+      "change_1m_pct": 3.39,
+      "change_3m_pct": 6.5,
+      "market_ts": 1798794030,
       "history": [
-        [
-          1797292800,
-          10.5361
-        ],
         [
           1797379200,
           10.5368
@@ -250,7 +246,11 @@
         ],
         [
           1798675200,
-          10.6528
+          10.5877
+        ],
+        [
+          1798761600,
+          10.6584
         ]
       ]
     },
@@ -259,17 +259,13 @@
       "label": "EUR/SEK",
       "short": "EUR/SEK",
       "kind": "fx",
-      "price": 11.231,
-      "change_pct": 0.07,
-      "change_1w_pct": -0.14,
-      "change_1m_pct": 0.23,
-      "change_3m_pct": -0.89,
-      "market_ts": 1798747529,
+      "price": 11.224,
+      "change_pct": 0.04,
+      "change_1w_pct": 0.06,
+      "change_1m_pct": 0.26,
+      "change_3m_pct": -0.98,
+      "market_ts": 1798794030,
       "history": [
-        [
-          1797292800,
-          11.3192
-        ],
         [
           1797379200,
           11.3375
@@ -312,46 +308,173 @@
         ],
         [
           1798675200,
-          11.231
+          11.2195
+        ],
+        [
+          1798761600,
+          11.224
         ]
       ]
     }
   ],
-  "fresh_count": 4,
+  "fresh_count": 9,
   "fresh_noise_count": 1,
   "top": [
     {
-      "id": "n1798747530_0",
-      "news_key": "BA:ba deadline alert: faruqi & faruqi, llp reminds boeing (nyse: ba) investors of securities class action lawsuit deadline on february 2, 2027",
-      "company": "Boeing",
-      "ticker": "BA",
-      "tone": "Риск",
-      "is_official": false,
-      "event_type": "news",
-      "short_line": "Напоминание о дедлайне судебного иска по Boeing"
-    },
-    {
-      "id": "n1798747530_2",
-      "news_key": "PLTR:palantir tests record close as michael burry's short faces pressure: short seller tracker",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "tone": "Риск",
-      "is_official": false,
-      "event_type": "news",
-      "short_line": "Шорт-позиция Майкла Бьюрри по Palantir испытывает давление"
-    },
-    {
-      "id": "n1798728344_4",
-      "news_key": "ORCL:oracle ramps up data center expansion: is more revenue growth ahead?",
-      "company": "Oracle",
-      "ticker": "ORCL",
+      "id": "n1798794816_0",
+      "news_key": "ACHR:archer aviation to cut 20% of workforce after acquiring boeing's units – firm eyes up to $190m in annual savings",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
       "tone": "Позитив",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Ускорение расширения дата-центров и рост доходов облака Oracle"
+      "short_line": "Archer сократит 20% штата после приобретения активов Boeing"
+    },
+    {
+      "id": "n1798794816_4",
+      "news_key": "ORCL:broadcom reportedly agrees to lend oracle up to $15.7 billion for openai's chips as nvidia pushes back. that's more openai risk for broadcom",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "tone": "Риск",
+      "is_official": false,
+      "event_type": "news",
+      "short_line": "Broadcom согласилась предоставить Oracle кредит на чипы"
+    },
+    {
+      "id": "n1798794816_8",
+      "news_key": "CATL:catl says new test rig can recreate -50°c cold and gale-force wind",
+      "company": "CATL",
+      "ticker": "CATL",
+      "tone": "Позитив",
+      "is_official": false,
+      "event_type": "news",
+      "short_line": "CATL создала испытательный стенд для экстремальных условий"
     }
   ],
   "important": [
+    {
+      "id": "n1798794816_1",
+      "news_key": "SPCX:elon musk's starlink is getting too big for europe's telecom giants, warns ericsson ceo — says spacex's service is going to have 'enormous scale'",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "speech",
+      "highlights": [
+        "Фрагментированный рынок Европы насчитывает 44 оператора с более чем 500 тыс. клиентов каждый",
+        "Starlink обладает потенциалом для доминирования на глобальном рынке благодаря огромному масштабу"
+      ],
+      "short_line": "Глава Ericsson предупредил о масштабах экспансии Starlink в Европе",
+      "summary": "Глава Ericsson Пер Нарвингер заявил, что европейские телекоммуникационные компании с трудом смогут конкурировать с быстро масштабируемым спутниковым интернетом Starlink от SpaceX.",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/technology/articles/elon-musk-starlink-getting-too-003004334.html",
+      "published_ts": 1798763404,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798794816_7",
+      "news_key": "T:asts stock eyes weekly comeback: at&t says ast spacemobile satellite offering will 'come to fruition' next year",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "AT&T подтвердила запуск спутникового сервиса AST SpaceMobile",
+      "summary": "Руководство AT&T заявило, что коммерческое спутниковое предложение совместно с AST SpaceMobile будет запущено в следующем году. Сервис расширит покрытие мобильной связи за счет космической группировки.",
+      "source": "Stocktwits",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRGNaUWNQbGlWYlozT1BwOVRobVl5MHl0OE11Z3BzREpGaFAzd2ZIdkRnZkNxcmFqWHhrYjlHTlBKNmdyUmNtb3F4VW5aVzM5bWRqV0dTQTJjRUlYQ0VFa1EzS3pxbVk0ZTdqTXZGdzRraldGeF9mT05IWHlURS1vQ3dscXNaRldhX2dZVzJuTWFSQktiaDdnUXhtaU9QalQ0UG4zQlY5V2NSUQ?oc=5",
+      "published_ts": 1798758179,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798794816_8",
+      "news_key": "CATL:catl says new test rig can recreate -50°c cold and gale-force wind",
+      "company": "CATL",
+      "ticker": "CATL",
+      "currency": "€",
+      "group": "Аккумуляторы (€)",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "CATL создала испытательный стенд для экстремальных условий",
+      "summary": "CATL объявила о создании нового испытательного стенда, способного воссоздавать морозы до -50°C и штормовой ветер. Установка позволит повысить надежность и качество тестирования тяговых батарей.",
+      "source": "MLQ.ai",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdFJVbFQ4U3Azb3l6NENoa0VBMDllZC03aHJITVV6cVFCTVdkYWpBcEYyM29nWmkwNUptVG1objBoV0xSLTNNdmZySzVJZEwtLU5DNkE2QXdHSmRJaTM2b19zc21zOEtfSW5kNWNsaURrMV9aZ0R3d1c4akliOHEydmxsb3RsZGxnZ1V3MlJQSXFtOEZFYlJpUkhobUI3QUU?oc=5",
+      "published_ts": 1798752354,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798794816_4",
+      "news_key": "ORCL:broadcom reportedly agrees to lend oracle up to $15.7 billion for openai's chips as nvidia pushes back. that's more openai risk for broadcom",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Broadcom согласилась предоставить Oracle кредит на чипы",
+      "summary": "Broadcom согласилась выдать Oracle кредит на сумму до 15,7 млрд долларов для закупки чипов OpenAI на фоне давления со стороны Nvidia. Сделка увеличивает финансовую нагрузку и риски для обеих компаний.",
+      "source": "Yahoo Finance",
+      "link": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-chips-as-nvidia-pushes-back-thats-more-openai-risk-for-broadcom?ref=yahoofinance&tlnk=yf-261231-7gmvh9jw",
+      "published_ts": 1798752025,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798794816_5",
+      "news_key": "ORCL:introducing oracle cloud universal credits",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Нейтрально",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Oracle представила универсальные кредиты облачной платформы",
+      "summary": "Компания Oracle официально представила программу Oracle Cloud Universal Credits для гибкого управления облачными ресурсами. Нововведение направлено на расширение корпоративных продаж облачной инфраструктуры.",
+      "source": "Oracle",
+      "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNSDlhdk5YWW9TNExINndvNTlQdnkwVm9Bay1EbGtZN2JuZ0hRMDA5TlAxakQwd0p2N1Rjc1lhbkc0RHFmY19EZkdtMjdrcnlaQktVNkdCWHJndHJGTERLM21SMGk1cnI2YmZGR2daRzhoUHVwb3E2Z1ItUk5QOTdDcW80VTNPR3pwN1djS25taG1FYUtYYTZIMjkyYlFSQXlNOXpkZE5rdWV3SEk4anJ6VkVFekdzZjZoTkhaOWpJeG85THpNd2ItWU05MGlmbFR1Q3BwTlFrU3p5aWJFRGhWQ2EwTHdUbFg5SUlfS2xNanZDQXdhbFY3TFp2enUyakpyTVpZUmY1MFlUOXdEM1N1dWpoVC12RU4wUE1VYkZaN2Y?oc=5",
+      "published_ts": 1798749041,
+      "edition_date": "1 января"
+    },
+    {
+      "id": "n1798794816_0",
+      "news_key": "ACHR:archer aviation to cut 20% of workforce after acquiring boeing's units – firm eyes up to $190m in annual savings",
+      "company": "Archer Aviation",
+      "ticker": "ACHR",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Archer сократит 20% штата после приобретения активов Boeing",
+      "summary": "Archer Aviation сокращает 20% персонала после интеграции приобретенных подразделений Boeing. Ожидается, что реорганизация принесет компании до 190 млн долларов ежегодной экономии.",
+      "source": "Stocktwits",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNWjdjbEZscDZaMGd5M0phSU9SNXZkX2ZtbFpRWDBKZW5yc0FUWkVGWS1hTy01LU9nbGZ1cEJka2xWZkNyTm1vZ0dqUmpWRVgyMVNOVl9jM29TeGJUU2FWNkFIYTdYR1A2UTExTnRDVUluN2VGeTZkbGY1WXI1MUVpaS1kbjFFenlSZmI5SFluNzRsT2cxU0l4WFNJaXBpRVdhUHQwbC1vdXpmVy1MVGViX0ZpMW5hdFBFY0thZWdSV05mTU5TeFRFWVZJRV9XckpkN001MW0tU0JWTWZjZDZEc3hTWTExUQ?oc=5",
+      "published_ts": 1798747013,
+      "edition_date": "1 января"
+    },
     {
       "id": "n1798747530_1",
       "news_key": "SPCX:amazon's starlink rival is running late. its next ride is a spacex rocket.",
@@ -371,6 +494,29 @@
       "link": "https://finance.yahoo.com/technology/articles/amazon-starlink-rival-running-next-194617230.html",
       "published_ts": 1798746377,
       "edition_date": "31 декабря"
+    },
+    {
+      "id": "n1798794816_2",
+      "news_key": "SPCX:elon musk says spacex's starship could outlaunch the entire world in just one day by 2030",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "speech",
+      "highlights": [
+        "Starship сможет доставлять на орбиту больше грузов за один день, чем все остальные провайдеры за год",
+        "Прогноз привязан к 2030 году после успешного возврата первой ступени Booster"
+      ],
+      "short_line": "Илон Маск прогнозирует колоссальный рост частоты запусков Starship к 2030 году",
+      "summary": "Илон Маск заявил, что к 2030 году система Starship сможет совершать больше запусков в сутки, чем вся остальная космическая индустрия за целый год. Прогноз опирается на успешный прогресс испытаний и возврата ступеней.",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/technology/articles/elon-musk-says-spacex-starship-190004215.html",
+      "published_ts": 1798743604,
+      "edition_date": "1 января"
     },
     {
       "id": "n1798747530_2",
@@ -613,24 +759,24 @@
       "edition_date": "31 декабря"
     },
     {
-      "id": "n1798708342_4",
-      "news_key": "ORCL:oracle could borrow $15.7 billion at 5.5% for openai's chips",
-      "company": "Oracle",
-      "ticker": "ORCL",
+      "id": "n1798794816_3",
+      "news_key": "PLTR:alleged russian agent was stalking palantir employees, sources say",
+      "company": "Palantir",
+      "ticker": "PLTR",
       "currency": "$",
-      "group": "Технологии и телеком",
+      "group": "Дроны, роботы и ИИ",
       "tone": "Риск",
       "is_noise": false,
       "is_official": false,
-      "is_top": true,
+      "is_top": false,
       "event_type": "news",
       "highlights": [],
-      "short_line": "Oracle может привлечь до 15.7 млрд долларов кредита",
-      "summary": "Согласно квартальному отчету, Oracle может занять до 15.7 миллиардов долларов под 5.5% для приобретения чипов под нужды OpenAI. По состоянию на 30 ноября средства по данной кредитной линии еще не использовались.",
-      "source": "Yahoo Finance",
-      "link": "https://finance.yahoo.com/technology/ai/articles/oracle-could-borrow-15-7-220739716.html",
-      "published_ts": 1798668459,
-      "edition_date": "31 декабря"
+      "short_line": "Предполагаемый агент РФ следил за сотрудниками Palantir",
+      "summary": "По данным источников ABC News, за сотрудниками компании Palantir вел слежку предполагаемый российский агент. Ситуация затрагивает вопросы корпоративной безопасности.",
+      "source": "ABC News - Breaking News, Latest News and Videos",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYjVhSG5zbDZpT1QxeTdRTTBPNDl3RjB6TWszZGxtTzFuZEJTdF9JMDN3b2JwTU9QMXRPZ3FnSDZ2Wm55cFpwNlpMVWk1OVotNGItRERJUzVaNEZBai1uSUFuVjFGMGNUc0I5RFBLWVRTMEljZVFIODd0NFI3dTgwVkNaMnVFYVpMOV84anFkVV9pV1A3cUJzNF9tM3VwRm9TMW1iX1hSTXlPZTDSAbABQVVfeXFMTlhGUlNyYkgyTzEzRFF4N3ZRMWROVVQxdXFVbTFxZzA3aW5nQ0d6bXpfbWtHYVZaeE1MdmdhZi1yWXVRR3VSZm1DMzAtQmxBNExqNE1WVnJpbkdMV1hoYlFQRlliX29GTjFXb2MwcDhiV3RvVTJjVjhsYWs5WWh3UzdwbGxIaTBBdXpOU1hhSjYtZG9JUElaY2NITEpaVFVkY0FUdkhkUzFDd1RQb2xNS1M?oc=5",
+      "published_ts": 1798678528,
+      "edition_date": "1 января"
     },
     {
       "id": "n1798661597_2",
@@ -717,6 +863,26 @@
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa1dabVJ3V2VSOFJuaTBYb09IR242MnVGX1RkUzhWdk9zaU9MZUx0VzR5SXM5R09RWlpzaVBBUmZ2OGVLZVBkZy0zTEFLTGZYTGZxRldsYmU4UUo1ODJqZ05jVHZnakJ0LXMyOXpUOWNGNlh4bXlOMWFseEFtaHdaVlR4RGFYMS1yekpZWUI5OU1IQmphNFFDQkMteGU3dk9lZzNiZEloMnVOUlhXN2RGdVhkeV8waDlELWRV?oc=5",
       "published_ts": 1798654620,
       "edition_date": "31 декабря"
+    },
+    {
+      "id": "n1798794816_6",
+      "news_key": "ORCL:judge temporarily freezes tax break for $43b oracle, openai data center near saline",
+      "company": "Oracle",
+      "ticker": "ORCL",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Суд заморозил налоговые льготы для дата-центра Oracle и OpenAI",
+      "summary": "Суд временно заморозил налоговые льготы для строящегося дата-центра Oracle и OpenAI стоимостью 43 млрд долларов возле Салина. Это решение создает юридические препятствия для реализации крупного инфраструктурного проекта.",
+      "source": "MLive.com",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOblI2VDR4cVJYREJpZ1VNb2E2Yzg1ejkxTkpaWUJqQWVXaTdoZHppMDBwcmRxSEltRWhsWGEtd3c3VnloTWZpaXNJQ2lQSC1ReHktVUgwejBoNXphRVJ2NWM1V2Q0ZjRCZVlEcVNVdGtrMmRTS2U5YnZmWTlmNld3a1RLN1dZaGVJYWVjRDJqemUybnlVTVpOdW1DSGFiSHRZd0JWUGN5SFNCZGZYYS1lZXVZMFdocHJ3THg5MmxQQ0VXS0ZGbXNVNUpTdw?oc=5",
+      "published_ts": 1798653960,
+      "edition_date": "1 января"
     },
     {
       "id": "n1798747530_0",
@@ -842,6 +1008,26 @@
     }
   ],
   "noise": [
+    {
+      "id": "n1798794816_1000",
+      "news_key": "BA:boeing's series a preferred stock shares cross 6% yield mark",
+      "company": "Boeing",
+      "ticker": "BA",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Доходность привилегированных акций Boeing превысила 6%",
+      "summary": "Акции серии A с фиксированной ставкой дивидендов торгуются на отметках, обеспечивающих инвесторам доходность выше 6% годовых.",
+      "source": "Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTG83eTdqZXRBNE9lUWNOREZ6ZjZ2SkEwUV8zUndmTlk1NTVoY04wNVQtLTJ1ODNuR05KVUVPS1RpTjZmUWd5dEhlY09teHhoY1BubzVNVGxXRGttMTBVUlJtSlZpQ3VmY3pVaFV1WmtGVmcyUmVENzU5ZXdRMHY1aEtBM0xjYWxwQzFQTmo3T1hLdw?oc=5",
+      "published_ts": 1798747440,
+      "edition_date": "1 января"
+    },
     {
       "id": "n1798747530_1000",
       "news_key": "UMAC:unusual machines (nyseamerican:umac) shares down 5.3% - here's why",
@@ -1167,19 +1353,19 @@
       "profile": "Американский разработчик электрических аппаратов вертикального взлёта и посадки (аэротакси Midnight). Ключевые ориентиры: сертификация FAA, запуск серийного производства, оборонные и авиационные контракты, а также запас наличных.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747526,
+      "market_ts": 1798750803,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 2.745,
-      "change_pct": 0.55,
+      "price": 2.76,
+      "change_pct": 1.1,
       "low_52w": 2.57,
       "high_52w": 9.29,
-      "volume": 23603808,
+      "volume": 29922200,
       "avg_volume_20d": 22733795,
-      "volume_ratio": 1.04,
+      "volume_ratio": 1.32,
       "volume_partial": false,
       "volume_signal": "normal",
-      "turnover": 64792452.96,
+      "turnover": 82585272.0,
       "market_cap_usd": 2560368609,
       "cap_tier": "mid",
       "price_risk": "",
@@ -1189,13 +1375,9 @@
         2.84,
         2.86,
         2.73,
-        2.745
+        2.76
       ],
       "history": [
-        [
-          1790775000,
-          4.97
-        ],
         [
           1790861400,
           5.03
@@ -1450,7 +1632,7 @@
         ],
         [
           1798727400,
-          2.745
+          2.76
         ]
       ],
       "earnings": {
@@ -1460,7 +1642,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 1,
+      "news_count": 2,
       "noise_count": 2
     },
     {
@@ -1471,19 +1653,19 @@
       "profile": "Один из двух крупнейших производителей гражданских самолётов в мире и крупный оборонно-космический подрядчик США. Для динамики бизнеса важны темпы поставок лайнеров 737/787, проверки регулятора FAA и новые заказы авиакомпаний.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747519,
+      "market_ts": 1798750802,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 158.62,
-      "change_pct": -1.23,
+      "price": 158.98,
+      "change_pct": -1.0,
       "low_52w": 147.97,
       "high_52w": 254.35,
-      "volume": 3947528,
+      "volume": 6346600,
       "avg_volume_20d": 7761060,
-      "volume_ratio": 0.51,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 626156891.36,
+      "volume_ratio": 0.82,
+      "volume_partial": false,
+      "volume_signal": "normal",
+      "turnover": 1008982468.0,
       "market_cap_usd": 127259534757,
       "cap_tier": "large",
       "price_risk": "",
@@ -1493,13 +1675,9 @@
         161.74,
         160.87,
         160.59,
-        158.62
+        158.98
       ],
       "history": [
-        [
-          1790775000,
-          186.05
-        ],
         [
           1790861400,
           192.28
@@ -1754,7 +1932,7 @@
         ],
         [
           1798727400,
-          158.62
+          158.98
         ]
       ],
       "earnings": {
@@ -1765,7 +1943,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 3,
-      "noise_count": 1
+      "noise_count": 2
     },
     {
       "ticker": "EVEX",
@@ -1775,19 +1953,19 @@
       "profile": "Дочерняя компания авиапроизводителя Embraer, создающая электрические аэротакси eVTOL и софт для управления воздушным движением. В фокусе: лётные испытания прототипа, сертификация и перевод предзаказов в твёрдые контракты.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747507,
+      "market_ts": 1798750802,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 1.255,
-      "change_pct": 2.87,
+      "price": 1.28,
+      "change_pct": 4.92,
       "low_52w": 1.04,
       "high_52w": 4.78,
-      "volume": 975818,
+      "volume": 1586700,
       "avg_volume_20d": 1372590,
-      "volume_ratio": 0.71,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 1224651.59,
+      "volume_ratio": 1.16,
+      "volume_partial": false,
+      "volume_signal": "normal",
+      "turnover": 2030976.0,
       "market_cap_usd": 425168521,
       "cap_tier": "small",
       "price_risk": "",
@@ -1797,13 +1975,9 @@
         1.22,
         1.21,
         1.22,
-        1.255
+        1.28
       ],
       "history": [
-        [
-          1790775000,
-          1.93
-        ],
         [
           1790861400,
           1.79
@@ -2058,7 +2232,7 @@
         ],
         [
           1798727400,
-          1.255
+          1.28
         ]
       ],
       "earnings": {
@@ -2079,19 +2253,19 @@
       "profile": "Британский разработчик электрического аэротакси VX4, ориентированный на рынок Европы и США. Главные факторы для компании — успешные испытания, привлечение финансирования и сроки сертификации.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747512,
+      "market_ts": 1798750802,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 0.2344,
-      "change_pct": -8.79,
+      "price": 0.236,
+      "change_pct": -8.17,
       "low_52w": 0.23,
       "high_52w": 6.85,
-      "volume": 3114595,
+      "volume": 4614800,
       "avg_volume_20d": 1862580,
-      "volume_ratio": 1.67,
+      "volume_ratio": 2.48,
       "volume_partial": false,
       "volume_signal": "high",
-      "turnover": 730061.07,
+      "turnover": 1089092.8,
       "market_cap_usd": 43357577,
       "cap_tier": "micro",
       "price_risk": "below_1",
@@ -2101,13 +2275,9 @@
         0.283,
         0.271,
         0.257,
-        0.2344
+        0.236
       ],
       "history": [
-        [
-          1790775000,
-          0.599
-        ],
         [
           1790861400,
           0.612
@@ -2362,7 +2532,7 @@
         ],
         [
           1798727400,
-          0.2344
+          0.236
         ]
       ],
       "earnings": {
@@ -2383,19 +2553,19 @@
       "profile": "Американская компания суборбитальных туристических полётов, строящая новое поколение космопланов класса Delta. Инвесторы следят за графиком первых полётов Delta, расходом денежных средств и дополнительными выпусками акций.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747508,
+      "market_ts": 1798750803,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 1.072,
-      "change_pct": 2.1,
+      "price": 1.09,
+      "change_pct": 3.81,
       "low_52w": 0.927,
       "high_52w": 8.9,
-      "volume": 13286552,
+      "volume": 14960300,
       "avg_volume_20d": 7771205,
-      "volume_ratio": 1.71,
+      "volume_ratio": 1.93,
       "volume_partial": false,
       "volume_signal": "high",
-      "turnover": 14243183.74,
+      "turnover": 16306727.0,
       "market_cap_usd": 159266084,
       "cap_tier": "micro",
       "price_risk": "near_1",
@@ -2405,13 +2575,9 @@
         1.12,
         1.08,
         1.05,
-        1.072
+        1.09
       ],
       "history": [
-        [
-          1790775000,
-          2.99
-        ],
         [
           1790861400,
           2.99
@@ -2666,7 +2832,7 @@
         ],
         [
           1798727400,
-          1.072
+          1.09
         ]
       ],
       "earnings": {
@@ -2687,19 +2853,19 @@
       "profile": "Мировой лидер космических запусков (Falcon 9, сверхтяжёлая ракета Starship) и оператор спутникового интернета Starlink. Ключевые события: испытания многоразовой системы Starship, рост абонентской базы Starlink и государственные контракты.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "market_ts": 1798747525,
+      "market_ts": 1798750800,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 151.26,
-      "change_pct": 0.17,
+      "price": 152.34,
+      "change_pct": 0.89,
       "low_52w": 104.83,
       "high_52w": 225.64,
-      "volume": 40386006,
+      "volume": 55641900,
       "avg_volume_20d": 110925895,
-      "volume_ratio": 0.36,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 6108787267.56,
+      "volume_ratio": 0.5,
+      "volume_partial": false,
+      "volume_signal": "low",
+      "turnover": 8476487046.0,
       "market_cap_usd": 2050740589500,
       "cap_tier": "large",
       "price_risk": "",
@@ -2709,13 +2875,9 @@
         154.47,
         154.5,
         151.0,
-        151.26
+        152.34
       ],
       "history": [
-        [
-          1790775000,
-          150.86
-        ],
         [
           1790861400,
           148.07
@@ -2970,7 +3132,7 @@
         ],
         [
           1798727400,
-          151.26
+          152.34
         ]
       ],
       "earnings": {
@@ -2980,7 +3142,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 3,
+      "news_count": 5,
       "noise_count": 0
     },
     {
@@ -2991,19 +3153,19 @@
       "profile": "Разработчик платформ анализа больших данных и корпоративного ИИ (AIP) для оборонных ведомств и крупного бизнеса. Главные ориентиры: рост коммерческого сегмента в США, крупные государственные контракты и маржинальность.",
       "currency": "$",
       "exchange": "Nasdaq",
-      "market_ts": 1798747526,
+      "market_ts": 1798750801,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 209.925,
-      "change_pct": -1.41,
+      "price": 210.54,
+      "change_pct": -1.12,
       "low_52w": 106.37,
       "high_52w": 216.19,
-      "volume": 9858437,
+      "volume": 15103500,
       "avg_volume_20d": 17769610,
-      "volume_ratio": 0.55,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 2069532387.23,
+      "volume_ratio": 0.85,
+      "volume_partial": false,
+      "volume_signal": "normal",
+      "turnover": 3179890890.0,
       "market_cap_usd": 513030165445,
       "cap_tier": "large",
       "price_risk": "",
@@ -3013,13 +3175,9 @@
         206.82,
         208.53,
         212.92,
-        209.925
+        210.54
       ],
       "history": [
-        [
-          1790775000,
-          187.05
-        ],
         [
           1790861400,
           190.04
@@ -3274,7 +3432,7 @@
         ],
         [
           1798727400,
-          209.925
+          210.54
         ]
       ],
       "earnings": {
@@ -3284,7 +3442,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 5,
+      "news_count": 6,
       "noise_count": 1
     },
     {
@@ -3295,19 +3453,19 @@
       "profile": "Американский производитель комплектующих для FPV-дронов (моторы, видеошлемы, контроллеры), делающий ставку на замещение китайских деталей в США. В фокусе: оборонные заказы, расширение производства в США и финансовая подушка.",
       "currency": "$",
       "exchange": "NYSE American",
-      "market_ts": 1798747524,
+      "market_ts": 1798750800,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 11.005,
-      "change_pct": -4.64,
+      "price": 11.26,
+      "change_pct": -2.43,
       "low_52w": 7.94,
       "high_52w": 34.926,
-      "volume": 1365177,
+      "volume": 1983600,
       "avg_volume_20d": 2549930,
-      "volume_ratio": 0.54,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 15023772.89,
+      "volume_ratio": 0.78,
+      "volume_partial": false,
+      "volume_signal": "normal",
+      "turnover": 22335336.0,
       "market_cap_usd": 599061074,
       "cap_tier": "small",
       "price_risk": "",
@@ -3317,13 +3475,9 @@
         12.32,
         11.85,
         11.54,
-        11.005
+        11.26
       ],
       "history": [
-        [
-          1790775000,
-          24.48
-        ],
         [
           1790861400,
           21.78
@@ -3578,7 +3732,7 @@
         ],
         [
           1798727400,
-          11.005
+          11.26
         ]
       ],
       "earnings": {
@@ -3599,19 +3753,19 @@
       "profile": "Разработчик автономных дронов и операционной системы физического ИИ (XOS) для обороны, безопасности и сложных операций. Важны объём портфеля заказов (backlog), новые контракты с армиями и масштабирование поставок.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747527,
+      "market_ts": 1798750802,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 2.14,
-      "change_pct": -3.6,
+      "price": 2.19,
+      "change_pct": -1.35,
       "low_52w": 0.8,
       "high_52w": 7.15,
-      "volume": 2000640,
+      "volume": 2315100,
       "avg_volume_20d": 5386185,
-      "volume_ratio": 0.37,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 4281369.6,
+      "volume_ratio": 0.43,
+      "volume_partial": false,
+      "volume_signal": "low",
+      "turnover": 5070069.0,
       "market_cap_usd": 582283826,
       "cap_tier": "small",
       "price_risk": "",
@@ -3621,13 +3775,9 @@
         3.03,
         2.6,
         2.22,
-        2.14
+        2.19
       ],
       "history": [
-        [
-          1790775000,
-          3.56
-        ],
         [
           1790861400,
           3.29
@@ -3882,7 +4032,7 @@
         ],
         [
           1798727400,
-          2.14
+          2.19
         ]
       ],
       "earnings": {
@@ -3903,19 +4053,19 @@
       "profile": "Крупнейший поставщик корпоративных баз данных и быстрорастущей облачной инфраструктуры (OCI) для обучения ИИ-моделей. Главные драйверы: темпы роста облачного сегмента, портфель контрактов и капитальные расходы на дата-центры.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747527,
+      "market_ts": 1798750995,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 110.19,
-      "change_pct": -2.85,
+      "price": 111.04,
+      "change_pct": -2.1,
       "low_52w": 92.27,
       "high_52w": 250.25,
-      "volume": 12889096,
+      "volume": 19478300,
       "avg_volume_20d": 36306325,
-      "volume_ratio": 0.36,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 1420249488.24,
+      "volume_ratio": 0.54,
+      "volume_partial": false,
+      "volume_signal": "low",
+      "turnover": 2162870432.0,
       "market_cap_usd": 356076075428,
       "cap_tier": "large",
       "price_risk": "",
@@ -3925,13 +4075,9 @@
         117.71,
         115.26,
         113.42,
-        110.19
+        111.04
       ],
       "history": [
-        [
-          1790775000,
-          137.3
-        ],
         [
           1790861400,
           138.07
@@ -4186,7 +4332,7 @@
         ],
         [
           1798727400,
-          110.19
+          111.04
         ]
       ],
       "earnings": {
@@ -4196,7 +4342,7 @@
         "period": "период до фев 2027",
         "source": "Календарь биржи"
       },
-      "news_count": 3,
+      "news_count": 5,
       "noise_count": 2
     },
     {
@@ -4207,19 +4353,19 @@
       "profile": "Один из крупнейших телекоммуникационных операторов США (мобильная связь 5G и оптоволоконный интернет). Ключевые показатели: приток абонентов, свободный денежный поток, дивидендная устойчивость и судебные/регуляторные расходы.",
       "currency": "$",
       "exchange": "NYSE",
-      "market_ts": 1798747526,
+      "market_ts": 1798750994,
       "trading_start": 1798727400,
       "trading_end": 1798750800,
-      "price": 24.155,
-      "change_pct": -0.23,
+      "price": 24.27,
+      "change_pct": 0.25,
       "low_52w": 19.89,
       "high_52w": 29.44,
-      "volume": 10888638,
+      "volume": 25333600,
       "avg_volume_20d": 42535900,
-      "volume_ratio": 0.26,
-      "volume_partial": true,
-      "volume_signal": "partial",
-      "turnover": 263015050.89,
+      "volume_ratio": 0.6,
+      "volume_partial": false,
+      "volume_signal": "low",
+      "turnover": 614846472.0,
       "market_cap_usd": 163090020483,
       "cap_tier": "large",
       "price_risk": "",
@@ -4229,13 +4375,9 @@
         24.48,
         24.41,
         24.21,
-        24.155
+        24.27
       ],
       "history": [
-        [
-          1790775000,
-          24.4
-        ],
         [
           1790861400,
           24.3
@@ -4490,7 +4632,7 @@
         ],
         [
           1798727400,
-          24.155
+          24.27
         ]
       ],
       "earnings": {
@@ -4500,7 +4642,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 3,
+      "news_count": 4,
       "noise_count": 3
     },
     {
@@ -4524,7 +4666,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 138831.97,
-      "market_cap_usd": 7148751,
+      "market_cap_usd": 7110725,
       "cap_tier": "micro",
       "price_risk": "",
       "sparkline": [
@@ -4824,7 +4966,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 169418.7,
-      "market_cap_usd": 21112239,
+      "market_cap_usd": 20999940,
       "cap_tier": "micro",
       "price_risk": "",
       "sparkline": [
@@ -5124,7 +5266,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 66596.95,
-      "market_cap_usd": 151557637251,
+      "market_cap_usd": 151527315616,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -5400,7 +5542,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 5,
+      "news_count": 6,
       "noise_count": 0
     }
   ],
