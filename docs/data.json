@@ -1,10 +1,10 @@
 {
-  "date": "1 января",
-  "time": "21:05",
+  "date": "2 января",
+  "time": "10:06",
   "tz": "CET",
-  "edition": "Вечерний брифинг",
-  "updated_ts": 1798833927,
-  "earnings_updated_date": "2027-01-01",
+  "edition": "Утренний брифинг",
+  "updated_ts": 1798880776,
+  "earnings_updated_date": "2027-01-02",
   "market_context": [
     {
       "symbol": "^GSPC",
@@ -200,9 +200,9 @@
       "price": 10.6584,
       "change_pct": 0.67,
       "change_1w_pct": 1.41,
-      "change_1m_pct": 3.39,
-      "change_3m_pct": 6.5,
-      "market_ts": 1798833601,
+      "change_1m_pct": 3.3,
+      "change_3m_pct": 6.13,
+      "market_ts": 1798867223,
       "history": [
         [
           1797379200,
@@ -249,7 +249,7 @@
           10.5877
         ],
         [
-          1798761600,
+          1798867223,
           10.6584
         ]
       ]
@@ -262,9 +262,9 @@
       "price": 11.224,
       "change_pct": 0.04,
       "change_1w_pct": 0.06,
-      "change_1m_pct": 0.26,
-      "change_3m_pct": -0.98,
-      "market_ts": 1798833601,
+      "change_1m_pct": 0.32,
+      "change_3m_pct": -0.63,
+      "market_ts": 1798867223,
       "history": [
         [
           1797379200,
@@ -311,24 +311,24 @@
           11.2195
         ],
         [
-          1798761600,
+          1798867223,
           11.224
         ]
       ]
     }
   ],
-  "fresh_count": 9,
-  "fresh_noise_count": 1,
+  "fresh_count": 4,
+  "fresh_noise_count": 0,
   "top": [
     {
-      "id": "n1798833927_0",
-      "news_key": "ACHR:achr stock rises overnight: archer aviation's defense ambitions have barclays turning bullish with 69% upside",
-      "company": "Archer Aviation",
-      "ticker": "ACHR",
+      "id": "n1798880776_0",
+      "news_key": "BA:ups orders 20 boeing 777, 777-8 freighters",
+      "company": "Boeing",
+      "ticker": "BA",
       "tone": "Позитив",
       "is_official": false,
       "event_type": "news",
-      "short_line": "Barclays повысил прогноз по акциям Archer Aviation"
+      "short_line": "UPS заказала 20 самолетов Boeing 777 и 777-8"
     },
     {
       "id": "n1798833927_5",
@@ -352,6 +352,66 @@
     }
   ],
   "important": [
+    {
+      "id": "n1798880776_0",
+      "news_key": "BA:ups orders 20 boeing 777, 777-8 freighters",
+      "company": "Boeing",
+      "ticker": "BA",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "UPS заказала 20 самолетов Boeing 777 и 777-8",
+      "summary": "Компания UPS оформила заказ на 20 грузовых самолетов Boeing моделей 777 и 777-8. Крупный контракт укрепляет производственный портфель подразделения коммерческих судов.",
+      "source": "Aerospace Manufacturing and Design",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZDBuN0RqR2paMVpveVAtN0pUYzExWlFzWkVRVXlvcnlFN1F5TkRNT3dYeVNVNWJEQnVYRF9zc25rQnlwbldQbnlGekdSZFpNVDdteWlDRGNVMW1MRVU1QktoSmZSUjNoRzE3ejBCc1kwNlpjWU1NM1hWTTVSVEc3T2hhUE9keGNwVGlZN2M4M2lvSmktV0VvVmdKTQ?oc=5",
+      "published_ts": 1798876800,
+      "edition_date": "2 января"
+    },
+    {
+      "id": "n1798880776_3",
+      "news_key": "T:at&t landline exit: 289,000 customers, 19 states",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Нейтрально",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "AT&T сворачивает наземную телефонную сеть в 19 штатах",
+      "summary": "АТ&T осуществляет выход из бизнеса стационарных телефонов, затрагивающий 289 тысяч клиентов в 19 штатах. Мера направлена на оптимизацию инфраструктуры и сокращение расходов на устаревшие технологии.",
+      "source": "shattered.io",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVDdVOHVDRGpKbUl2WHFOd25KV0VoNi1WMVk1VDFMN2RaMjFDQW1xVkIta19KMVR5ZkRYT05fek9yT2xOY0lMNHFrSnNteWZ2ZzZJTDMyaUJ5ck1uVU1fNHJ3SEo2MlJmTk9TSEtia01uN0JqQlB3bDQ4SXN2N2RXOTBqb0YwbFI0emhr?oc=5",
+      "published_ts": 1798860058,
+      "edition_date": "2 января"
+    },
+    {
+      "id": "n1798880776_1",
+      "news_key": "SPCX:spacex got a no-bid pentagon deal worth up to $2.84 billion days before elon musk joined war panel",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Позитив",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "SpaceX получила оборонный контракт Пентагона на 2.84 млрд",
+      "summary": "SpaceX заключила с Пентагоном крупный контракт без проведения торгов на сумму до 2.84 млрд долларов. Сделка заключена в преддверии кадровых изменений в оборонных комитетах.",
+      "source": "Fortune",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPU1pnUFM3dWFwQ3dFM0gwaXZIMkgxNllXN3NnOE1KS0thZ1FjMUJNcG9VWHZacGxyWVdEODV5Yjd2d0FLVzZFMU5tWGc0SzQ2TDF1V1R5d1VveHZzSHNpU3R4al81OEFWVWQzdTNQMWIzcFBlYzk5Z1pzaUtqbDI1UUNFOXAzVmVaZklJ?oc=5",
+      "published_ts": 1798844820,
+      "edition_date": "2 января"
+    },
     {
       "id": "n1798833927_4",
       "news_key": "SPCX:is bloom energy (be) undervalued as spacex data center plans refocus attention?",
@@ -739,26 +799,6 @@
       "edition_date": "31 декабря"
     },
     {
-      "id": "n1798803331_1",
-      "news_key": "SPCX:dod gave spacex $2.84b no-bid deal days before naming elon musk to new war panel",
-      "company": "SpaceX",
-      "ticker": "SPCX",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "SpaceX получила оборонный контракт на 2.84 млрд",
-      "summary": "Министерство обороны США заключило со SpaceX контракт на сумму 2,84 миллиарда долларов без проведения открытого тендера. Сделка была заключена за несколько дней до назначения Илона Маска в новый военный совет.",
-      "source": "Military.com",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOLWp3ck1yTEZkbHVLVXZqYm53a1BYQUNENW56aVdScU5vMGlPd1Z5TXBZT2RmdGdyRXJYTi04YWdFTHRtSGZ2Z2gzR3J1SnBMempjcTJHdkNPWkg3ZHY3VW9jNEhjNmgyX0JiV3AwRk1SR3ZuRlQydDJWWEp4OHZuWl9BQklPaUc0ZVVUN1BHckNnak5XNXFXdC1WekFxejJnLWhCQnY0WQ?oc=5",
-      "published_ts": 1798728331,
-      "edition_date": "1 января"
-    },
-    {
       "id": "n1798728344_1",
       "news_key": "SPCE:virgin galactic (spce) may sell $250m of stock; worth $159m",
       "company": "Virgin Galactic",
@@ -1017,49 +1057,6 @@
       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQODNGTWx2VkpWaGM2UllTcy1GQ0x4bGkwXzh1anJYeHBPaldHSHdFeTRaOXhSQjdLTHNaeE54WXh1QlNFdkdKTHNzQml3bllwdEp2dG1mbU9XU1Eza3NtT3lqMmZGQmw4VVRHYUJwVG8yOEVpRWVHMTc1OTcxeGlhUkpuTXdYdU95Rko4LVUxWFJzR19XcVdpZlN2c1JvbU84U1l5SlZwejFlbG1NVmdVRjJUREZMY1ZhN0o5Sm1NLUJPeDVQYUFJX1dxRFhFOGhGQ2c?oc=5",
       "published_ts": 1798661460,
       "edition_date": "1 января"
-    },
-    {
-      "id": "n1798661597_2",
-      "news_key": "SPCX:musk says he cut off anthropic at spacex, tesla over 'tainted data' dispute",
-      "company": "SpaceX",
-      "ticker": "SPCX",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": true,
-      "event_type": "speech",
-      "highlights": [
-        "Илон Маск заявил о прекращении использования моделей Anthropic",
-        "Причиной назван спор вокруг использования 'загрязненных данных' в SpaceX и Tesla"
-      ],
-      "short_line": "Маск заявил об отказе от моделей Anthropic в SpaceX",
-      "summary": "Илон Маск сообщил об отключении продуктов Anthropic в SpaceX и Tesla из-за спора вокруг использования спорных данных при обучении ИИ.",
-      "source": "Reuters",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPOGU0OFkwd29QRjd0blh2REdMOC1sZGItYWcyeU02NlZ3OEdWaHZIbU9DOUE3ZzZSa3k1Tm9EdGMtUm9JLVdiTDhVaE1IazFWc001WnJ5enl5c3V4ZnhpX2FHQmlFanJyc1NwaXpabVVMV3dIcWplRmdZemdxWmlUTUtKaXNxanFhMDhSMEdfRjF5WjVMRXhaYTgyOEQ1ZmxucVg1UHNGWHNuNXhCWkx0NS04VHVzNzRSYWlEN2J4SWUwU3Bw?oc=5",
-      "published_ts": 1798660116,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798661597_1",
-      "news_key": "BA:icelandair expands a321xlr order as it reshapes boeing-heavy fleet",
-      "company": "Boeing",
-      "ticker": "BA",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Нейтрально",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Icelandair расширяет заказ на самолеты Airbus",
-      "summary": "Авиакомпания Icelandair расширила свой заказ на самолеты A321XLR в рамках обновления флота, состоящего преимущественно из техники Boeing.",
-      "source": "FlightGlobal",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMlhuVlp1QjU3dk9zd3c2XzgzbFRxeFFmYlFDallJZFJYZmN4QndqUFpBR0dCYkFSQXV1aUdkWXFqaFFTQW0xbTZwVmhuRHhnU1J1ak9lMGFiUVh5d19xWEFsSHhCc0dlVDZtZzFRdXVlZTc5RG9GajM2NkhMVWpTNVVLTWFRYy1yT1dzOThyYTQwQkUweVJlQXd2a1Y5TzU1QTJCWEN3cjd5Y2VtQjRvcTViWQ?oc=5",
-      "published_ts": 1798656917,
-      "edition_date": "30 декабря"
     }
   ],
   "noise": [
@@ -1425,7 +1422,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 82585272.0,
-      "market_cap_usd": 2588504500,
+      "market_cap_usd": 2588504395,
       "cap_tier": "mid",
       "price_risk": "",
       "sparkline": [
@@ -1725,7 +1722,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 1008982468.0,
-      "market_cap_usd": 125983689852,
+      "market_cap_usd": 125983687500,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -2025,7 +2022,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 2030976.0,
-      "market_cap_usd": 446078428,
+      "market_cap_usd": 446078430,
       "cap_tier": "small",
       "price_risk": "",
       "sparkline": [
@@ -2325,7 +2322,7 @@
       "volume_partial": false,
       "volume_signal": "high",
       "turnover": 1089092.8,
-      "market_cap_usd": 39799256,
+      "market_cap_usd": 39799259,
       "cap_tier": "micro",
       "price_risk": "below_1",
       "sparkline": [
@@ -2625,7 +2622,7 @@
       "volume_partial": false,
       "volume_signal": "high",
       "turnover": 16306727.0,
-      "market_cap_usd": 165333376,
+      "market_cap_usd": 165333374,
       "cap_tier": "micro",
       "price_risk": "near_1",
       "sparkline": [
@@ -2925,7 +2922,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 8476487046.0,
-      "market_cap_usd": 2068939164864,
+      "market_cap_usd": 2068939125000,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -3201,7 +3198,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 7,
+      "news_count": 6,
       "noise_count": 0
     },
     {
@@ -3225,7 +3222,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 3179890890.0,
-      "market_cap_usd": 507295550053,
+      "market_cap_usd": 507295544922,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -3525,7 +3522,7 @@
       "volume_partial": false,
       "volume_signal": "normal",
       "turnover": 22335336.0,
-      "market_cap_usd": 584525810,
+      "market_cap_usd": 584525757,
       "cap_tier": "small",
       "price_risk": "",
       "sparkline": [
@@ -3825,7 +3822,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 5070069.0,
-      "market_cap_usd": 574415134,
+      "market_cap_usd": 574415161,
       "cap_tier": "small",
       "price_risk": "",
       "sparkline": [
@@ -4125,7 +4122,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 2162870432.0,
-      "market_cap_usd": 348604200140,
+      "market_cap_usd": 348604187500,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -4425,7 +4422,7 @@
       "volume_partial": false,
       "volume_signal": "low",
       "turnover": 614846472.0,
-      "market_cap_usd": 163494218152,
+      "market_cap_usd": 163494218750,
       "cap_tier": "large",
       "price_risk": "",
       "sparkline": [
@@ -4701,7 +4698,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 7,
       "noise_count": 3
     },
     {
