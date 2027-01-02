@@ -1,5 +1,21 @@
 [
   {
+    "news_key": "T:is at&t (t) undervalued as fcc breach costs raise new questions?",
+    "ticker": "T",
+    "company": "AT&T",
+    "group": "Технологии и телеком",
+    "tone": "Риск",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "AT&T урегулировала утечку данных с FCC",
+    "summary": "AT&T заключила мировое соглашение (Consent Decree) с FCC в связи с прошлогодней утечкой данных, предусматривающее расходы на кибербезопасность и добровольный платеж в Минфин США.",
+    "source": "Yahoo Finance",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/t-t-undervalued-fcc-breach-100525382.html",
+    "published_ts": 1798884325,
+    "edition_date": "2 января"
+  },
+  {
     "news_key": "BA:ups orders 20 boeing 777, 777-8 freighters",
     "ticker": "BA",
     "company": "Boeing",
@@ -526,6 +542,22 @@
     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOOWZlUkw4dWVPRlJha2xmclVxcEFuYUlWMlY1VTloNjhNVWlmZmZDWHV6dmVUUW5mMlRxQ3E2cERiTjN3TmgyTjFGY2szb2M3WVo5T2s3WFVjMk90X3pWZXpRU1E0YWdPdDNteU5SRm83Q0NkSUV2Qm5rZ3dLYkZhbkN0QnB5dw?oc=5",
     "published_ts": 1798689735,
     "edition_date": "31 декабря"
+  },
+  {
+    "news_key": "BA:safety order issued over fears wings on boeing planes could break off mid-flight",
+    "ticker": "BA",
+    "company": "Boeing",
+    "group": "Авиация и космос",
+    "tone": "Риск",
+    "is_official": false,
+    "is_top": true,
+    "event_type": "news",
+    "short_line": "Выпущено предписание по безопасности из-за крыльев",
+    "summary": "Регуляторы выпустили новое предписание по безопасности из-за риска разрушения крыльев самолетов Boeing в полете. Это может потребовать дополнительных проверок и модификаций парка воздушных судов.",
+    "source": "The Daily Beast",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYndkWWZ2Q21nTmVEb2FEWWI4aXB0RkYwcHM1SU1oSFVWTEVnam5NWVRiNU1RVVFtSjVxcnJueHZYNzdwakhjYnl6OFZIQzlUeFhtUlU3Wlk5REM3TWYwWUYwQ2VVUmlXQVlxNklWYzZXbWI0ZGQteHU5Ymk2cWs5aW5HT2VTeFpPYUJYVVVrMkNQanNNWUM2RzJTSTJLU1Zvc3UtM1QwLVhnNG1pNmZF?oc=5",
+    "published_ts": 1798678920,
+    "edition_date": "2 января"
   },
   {
     "news_key": "PLTR:alleged russian agent was stalking palantir employees, sources say",

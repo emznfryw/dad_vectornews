@@ -1,9 +1,9 @@
 {
   "date": "2 января",
-  "time": "10:06",
+  "time": "12:22",
   "tz": "CET",
-  "edition": "Утренний брифинг",
-  "updated_ts": 1798880776,
+  "edition": "Дневной брифинг",
+  "updated_ts": 1798888929,
   "earnings_updated_date": "2027-01-02",
   "market_context": [
     {
@@ -317,18 +317,28 @@
       ]
     }
   ],
-  "fresh_count": 4,
-  "fresh_noise_count": 0,
+  "fresh_count": 5,
+  "fresh_noise_count": 4,
   "top": [
     {
-      "id": "n1798880776_0",
-      "news_key": "BA:ups orders 20 boeing 777, 777-8 freighters",
+      "id": "n1798888929_0",
+      "news_key": "BA:safety order issued over fears wings on boeing planes could break off mid-flight",
       "company": "Boeing",
       "ticker": "BA",
-      "tone": "Позитив",
+      "tone": "Риск",
       "is_official": false,
       "event_type": "news",
-      "short_line": "UPS заказала 20 самолетов Boeing 777 и 777-8"
+      "short_line": "Выпущено предписание по безопасности из-за крыльев"
+    },
+    {
+      "id": "n1798888929_4",
+      "news_key": "T:is at&t (t) undervalued as fcc breach costs raise new questions?",
+      "company": "AT&T",
+      "ticker": "T",
+      "tone": "Риск",
+      "is_official": false,
+      "event_type": "news",
+      "short_line": "AT&T урегулировала утечку данных с FCC"
     },
     {
       "id": "n1798833927_5",
@@ -339,19 +349,29 @@
       "is_official": false,
       "event_type": "news",
       "short_line": "Palantir получила контракт армии США на $926 млн"
-    },
-    {
-      "id": "n1798833927_7",
-      "news_key": "T:at&t, verizon, and t-mobile customers hit with 2027 price hike",
-      "company": "AT&T",
-      "ticker": "T",
-      "tone": "Риск",
-      "is_official": false,
-      "event_type": "news",
-      "short_line": "Операторы связи повышают тарифы для абонентов"
     }
   ],
   "important": [
+    {
+      "id": "n1798888929_4",
+      "news_key": "T:is at&t (t) undervalued as fcc breach costs raise new questions?",
+      "company": "AT&T",
+      "ticker": "T",
+      "currency": "$",
+      "group": "Технологии и телеком",
+      "tone": "Риск",
+      "is_noise": false,
+      "is_official": false,
+      "is_top": true,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "AT&T урегулировала утечку данных с FCC",
+      "summary": "AT&T заключила мировое соглашение (Consent Decree) с FCC в связи с прошлогодней утечкой данных, предусматривающее расходы на кибербезопасность и добровольный платеж в Минфин США.",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/t-t-undervalued-fcc-breach-100525382.html",
+      "published_ts": 1798884325,
+      "edition_date": "2 января"
+    },
     {
       "id": "n1798880776_0",
       "news_key": "BA:ups orders 20 boeing 777, 777-8 freighters",
@@ -1019,47 +1039,67 @@
       "edition_date": "31 декабря"
     },
     {
-      "id": "n1798794816_3",
-      "news_key": "PLTR:alleged russian agent was stalking palantir employees, sources say",
-      "company": "Palantir",
-      "ticker": "PLTR",
+      "id": "n1798888929_0",
+      "news_key": "BA:safety order issued over fears wings on boeing planes could break off mid-flight",
+      "company": "Boeing",
+      "ticker": "BA",
       "currency": "$",
-      "group": "Дроны, роботы и ИИ",
+      "group": "Авиация и космос",
       "tone": "Риск",
-      "is_noise": false,
-      "is_official": false,
-      "is_top": false,
-      "event_type": "news",
-      "highlights": [],
-      "short_line": "Предполагаемый агент РФ следил за сотрудниками Palantir",
-      "summary": "По данным источников ABC News, за сотрудниками компании Palantir вел слежку предполагаемый российский агент. Ситуация затрагивает вопросы корпоративной безопасности.",
-      "source": "ABC News - Breaking News, Latest News and Videos",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYjVhSG5zbDZpT1QxeTdRTTBPNDl3RjB6TWszZGxtTzFuZEJTdF9JMDN3b2JwTU9QMXRPZ3FnSDZ2Wm55cFpwNlpMVWk1OVotNGItRERJUzVaNEZBai1uSUFuVjFGMGNUc0I5RFBLWVRTMEljZVFIODd0NFI3dTgwVkNaMnVFYVpMOV84anFkVV9pV1A3cUJzNF9tM3VwRm9TMW1iX1hSTXlPZTDSAbABQVVfeXFMTlhGUlNyYkgyTzEzRFF4N3ZRMWROVVQxdXFVbTFxZzA3aW5nQ0d6bXpfbWtHYVZaeE1MdmdhZi1yWXVRR3VSZm1DMzAtQmxBNExqNE1WVnJpbkdMV1hoYlFQRlliX29GTjFXb2MwcDhiV3RvVTJjVjhsYWs5WWh3UzdwbGxIaTBBdXpOU1hhSjYtZG9JUElaY2NITEpaVFVkY0FUdkhkUzFDd1RQb2xNS1M?oc=5",
-      "published_ts": 1798678528,
-      "edition_date": "1 января"
-    },
-    {
-      "id": "n1798803331_2",
-      "news_key": "PLTR:palantir deepens u.s. defense ties, with pentagon ai revenue set to double in 2027, analyst says",
-      "company": "Palantir",
-      "ticker": "PLTR",
-      "currency": "$",
-      "group": "Дроны, роботы и ИИ",
-      "tone": "Позитив",
       "is_noise": false,
       "is_official": false,
       "is_top": true,
       "event_type": "news",
       "highlights": [],
-      "short_line": "Аналитик прогнозирует рост доходов Palantir от Пентагона",
-      "summary": "Аналитики MarketWatch сообщили об укреплении оборонных позиций Palantir в США. Ожидается, что выручка компании от контрактов с Пентагоном в области искусственного интеллекта удвоится к 2027 году.",
-      "source": "MarketWatch",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQODNGTWx2VkpWaGM2UllTcy1GQ0x4bGkwXzh1anJYeHBPaldHSHdFeTRaOXhSQjdLTHNaeE54WXh1QlNFdkdKTHNzQml3bllwdEp2dG1mbU9XU1Eza3NtT3lqMmZGQmw4VVRHYUJwVG8yOEVpRWVHMTc1OTcxeGlhUkpuTXdYdU95Rko4LVUxWFJzR19XcVdpZlN2c1JvbU84U1l5SlZwejFlbG1NVmdVRjJUREZMY1ZhN0o5Sm1NLUJPeDVQYUFJX1dxRFhFOGhGQ2c?oc=5",
-      "published_ts": 1798661460,
-      "edition_date": "1 января"
+      "short_line": "Выпущено предписание по безопасности из-за крыльев",
+      "summary": "Регуляторы выпустили новое предписание по безопасности из-за риска разрушения крыльев самолетов Boeing в полете. Это может потребовать дополнительных проверок и модификаций парка воздушных судов.",
+      "source": "The Daily Beast",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYndkWWZ2Q21nTmVEb2FEWWI4aXB0RkYwcHM1SU1oSFVWTEVnam5NWVRiNU1RVVFtSjVxcnJueHZYNzdwakhjYnl6OFZIQzlUeFhtUlU3Wlk5REM3TWYwWUYwQ2VVUmlXQVlxNklWYzZXbWI0ZGQteHU5Ymk2cWs5aW5HT2VTeFpPYUJYVVVrMkNQanNNWUM2RzJTSTJLU1Zvc3UtM1QwLVhnNG1pNmZF?oc=5",
+      "published_ts": 1798678920,
+      "edition_date": "2 января"
     }
   ],
   "noise": [
+    {
+      "id": "n1798888929_1003",
+      "news_key": "UMAC:unusual machines, inc. price, umacc price, live charts, and marketcap - coinbase singapore",
+      "company": "Unusual Machines",
+      "ticker": "UMAC",
+      "currency": "$",
+      "group": "Дроны, роботы и ИИ",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Констатация текущих котировок Unusual Machines",
+      "summary": "Биржевые агрегаторы фиксируют текущие котировки и рыночную капитализацию Unusual Machines без новых корпоративных релизов.",
+      "source": "Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOb1Z3Z0NEREs3ZlpQR0VkZGNBUzZVNWhSNlpmeXhuOWNGOHNTcVQ0WHZVM2lpcmhmTk02U0RmYkd2ZC1sa0laY0EtUFJuZ014aHhOOGpwZjlGbS1TSFkxSVpYZnVBbVFtSFZoU29lN084R1NhWk9Dc1dWTURmaW1MTThVeGZwcnlSZDZIdEY1bFBpVVhPZ1RYNWtiS3JhQ296TlBFX3pFek8?oc=5",
+      "published_ts": 1798885955,
+      "edition_date": "2 января"
+    },
+    {
+      "id": "n1798888929_1002",
+      "news_key": "SPCX:is spacex stock a buy below $160?",
+      "company": "SpaceX",
+      "ticker": "SPCX",
+      "currency": "$",
+      "group": "Авиация и космос",
+      "tone": "Нейтрально",
+      "is_noise": true,
+      "is_official": false,
+      "is_top": false,
+      "event_type": "news",
+      "highlights": [],
+      "short_line": "Инвестиционный обзор привлекательности акций SpaceX",
+      "summary": "Опубликован авторский материал с оценкой целесообразности покупки акций SpaceX при текущих ценовых уровнях.",
+      "source": "The Motley Fool",
+      "link": "https://www.fool.com/investing/2027/01/01/is-spacex-stock-a-buy-below-160/",
+      "published_ts": 1798826402,
+      "edition_date": "2 января"
+    },
     {
       "id": "n1798794816_1000",
       "news_key": "BA:boeing's series a preferred stock shares cross 6% yield mark",
@@ -1364,40 +1404,6 @@
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNSGZRT0RxZWhPVm5vcnQxbVNIdkhhT2dJQ2NXeDNtVm44TnZBY2s5dk44eFFYOVprWTQxNHBFUTZ5SE9UMGNzR2RodlhQakVYb2VqcXlSc1JGYUpuMExBT3ZRc2hxS3BHNXVXVGNvZXdWUk9zbFJ5SnMyRVlXS05hd0RwNGo5c2xfQXNZUlV4b2JFZHpMNTd1c2tQZXVFTVhldkk5dEM2QmxXQVBMY1hCTE1uOWYyMGZDUFpDeUJ0bw?oc=5",
       "published_ts": 1798578380,
       "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798619148_1004",
-      "news_key": "T:at&t: the bogeymen are all lined up to make the broker rich (nyse:t)",
-      "company": "AT&T",
-      "ticker": "T",
-      "currency": "$",
-      "group": "Технологии и телеком",
-      "tone": "Нейтрально",
-      "is_noise": true,
-      "is_top": false,
-      "short_line": "Авторский аналитический материал об акциях компании",
-      "summary": "В публикации представлен частный взгляд аналитика на перспективы инвестиций в акции телекоммуникационного оператора AT&T.",
-      "source": "Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWkhsY2RGTURVVHVYY3BYODZJbFZVck1YWDFZbTg4d3d1ejJCdmJpNmFWQ2Q3OF9YaTNSbERBYVJySmdMczFmM1lsUHZ4QVFnZjYxRW1DbkFlV0NOaUhxank3SlRxTGJXWHlrTERvMjkxSzVZWUpQZ196QzYxZ09KN0QwOEdaalJoMnFURnR6R0h5Y0wxOU9WX0t6RE9SakR4OFh0THBR?oc=5",
-      "published_ts": 1798577416,
-      "edition_date": "30 декабря"
-    },
-    {
-      "id": "n1798619148_1000",
-      "news_key": "ACHR:archer shares are down 62% in 2026; david moade...",
-      "company": "Archer Aviation",
-      "ticker": "ACHR",
-      "currency": "$",
-      "group": "Авиация и космос",
-      "tone": "Риск",
-      "is_noise": true,
-      "is_top": false,
-      "short_line": "Падение котировок акций за отчетный период",
-      "summary": "Акции компании снизились в цене на 62% на фоне давления избыточного предложения бумаг на рынке.",
-      "source": "Pluang",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNN05PZjJPamowU0lKRU1kRjM5Q1pTaW90cEtIaFJ6Y2YzYjhEcFRPc0hXS1RaZGRMVWRBSVRqUWlUUXNuc3RQLVNZanhZZlJGeVFNa0UxRTJwaGV3anVDdlJ2NE5uZHFLcUgzNjdCUmRMX3NGRG5DeGx6RkFrcDZPV2JMcWxHaU83?oc=5",
-      "published_ts": 1798569124,
-      "edition_date": "30 декабря"
     }
   ],
   "portfolio": [
@@ -1699,7 +1705,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 3,
-      "noise_count": 2
+      "noise_count": 1
     },
     {
       "ticker": "BA",
@@ -1998,7 +2004,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 3,
+      "news_count": 4,
       "noise_count": 2
     },
     {
@@ -3199,7 +3205,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 6,
-      "noise_count": 0
+      "noise_count": 1
     },
     {
       "ticker": "PLTR",
@@ -3498,7 +3504,7 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 6,
+      "news_count": 4,
       "noise_count": 1
     },
     {
@@ -3799,7 +3805,7 @@
         "source": "Календарь биржи"
       },
       "news_count": 0,
-      "noise_count": 3
+      "noise_count": 4
     },
     {
       "ticker": "XTND",
@@ -4698,8 +4704,8 @@
         "period": "период до дек 2026",
         "source": "Календарь биржи"
       },
-      "news_count": 7,
-      "noise_count": 3
+      "news_count": 8,
+      "noise_count": 2
     },
     {
       "ticker": "ACTI",
